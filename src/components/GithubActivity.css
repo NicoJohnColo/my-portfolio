@@ -1,0 +1,679 @@
+/* ============================================================
+   COMIC GITHUB REPOSITORY & CONTRIBUTION ACTIVITY SECTION
+   ============================================================ */
+
+.comic-github-section {
+  position: relative;
+  background-color: #FFFDF7;
+  padding: 4.25rem 2rem;
+  box-sizing: border-box;
+  font-family: 'Outfit', -apple-system, sans-serif;
+  color: #111111;
+  border-top: 3.5px solid #111111;
+}
+
+.comic-github-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.github-dots-screen {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(#00C2FF 16%, transparent 16%),
+    radial-gradient(#00C2FF 16%, transparent 16%);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+  opacity: 0.07;
+}
+
+.comic-github-container {
+  position: relative;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   Section Header
+   ============================================================ */
+
+.comic-github-section .comic-section-header {
+  text-align: center;
+  margin-bottom: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.comic-github-section .comic-header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #FFFFFF;
+  border: 2px solid #111111;
+  box-shadow: 2.5px 2.5px 0 #111111;
+  padding: 0.18rem 0.65rem;
+  margin-bottom: 0.55rem;
+}
+
+.comic-github-section .badge-issue {
+  background-color: #FF2E63;
+  color: #FFFFFF;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.84rem;
+  padding: 0.05rem 0.4rem;
+  letter-spacing: 0.08em;
+}
+
+.comic-github-section .badge-rule {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  color: #111111;
+}
+
+.comic-github-section .comic-section-title {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(2.1rem, 3.6vw, 2.85rem);
+  letter-spacing: 0.05em;
+  margin: 0 0 0.35rem;
+  color: #111111;
+  line-height: 1;
+}
+
+.comic-github-section .title-highlight {
+  color: #FF2E63;
+  text-shadow:
+    2px 2px 0 #111111,
+    -1px -1px 0 #111111,
+    1px -1px 0 #111111,
+    -1px 1px 0 #111111;
+}
+
+.comic-github-section .comic-section-subtitle {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: #555555;
+  max-width: 680px;
+  margin: 0 0 1.15rem;
+}
+
+/* Language Filter Tabs (same look as the Projects category tabs) */
+.comic-github-section .comic-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 0.1rem;
+}
+
+.comic-github-section .comic-filter-btn {
+  background-color: #FFFFFF;
+  border: 1.5px solid #111111;
+  box-shadow: 2px 2px 0px #111111;
+  padding: 0.22rem 0.75rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  color: #111111;
+  outline: none;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.comic-github-section .comic-filter-btn:hover {
+  transform: translateY(-1px);
+  background-color: #FFE600;
+  box-shadow: 3px 3px 0px #111111;
+}
+
+.comic-github-section .comic-filter-btn:focus-visible {
+  outline: 2px dashed #FF2E63;
+  outline-offset: 2px;
+}
+
+.comic-github-section .comic-filter-btn.active {
+  background-color: #FF2E63;
+  color: #FFFFFF;
+  box-shadow: 2.5px 2.5px 0px #111111;
+  transform: translateY(-1px) rotate(1deg);
+}
+
+.comic-github-section .filter-star {
+  color: #FFE600;
+  font-size: 0.8rem;
+}
+
+.comic-github-section .comic-filter-btn.active .filter-star {
+  color: #FFFFFF;
+}
+
+
+/* ============================================================
+   AUTHENTIC REAL-LIFE GITHUB CARD WRAPPER (Static, Not Animated)
+   ============================================================ */
+
+.gh-real-card-wrapper {
+  background: #FFFFFF;
+  border: 2.5px solid #111111;
+  box-shadow: 5px 5px 0px #111111;
+  padding: 1.5rem 1.75rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  color: #1f2328;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  box-sizing: border-box;
+}
+
+/* Custom Clean Scrollbar for GitHub Card */
+.gh-real-card-wrapper::-webkit-scrollbar {
+  width: 6px;
+}
+.gh-real-card-wrapper::-webkit-scrollbar-track {
+  background: #f6f8fa;
+  border-radius: 4px;
+}
+.gh-real-card-wrapper::-webkit-scrollbar-thumb {
+  background: #d0d7de;
+  border-radius: 4px;
+}
+
+/* ============================================================
+   1. Real GitHub Header & User Identity
+   ============================================================ */
+
+.gh-real-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #d0d7de;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.gh-identity-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gh-avatar-link {
+  display: block;
+  text-decoration: none;
+}
+
+.gh-user-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #d0d7de;
+  object-fit: cover;
+  display: block;
+}
+
+.gh-user-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.gh-name-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.gh-user-fullname {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1f2328;
+  line-height: 1.25;
+}
+
+.gh-user-login {
+  color: #656d76;
+  font-size: 0.85rem;
+  text-decoration: none;
+  font-weight: 400;
+}
+
+.gh-user-login:hover {
+  color: #0969da;
+  text-decoration: underline;
+}
+
+.gh-user-bio {
+  margin: 2px 0 0 0;
+  font-size: 0.8rem;
+  color: #656d76;
+  line-height: 1.35;
+}
+
+.gh-identity-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.gh-stat-pills {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: #656d76;
+}
+
+.gh-stat-item strong {
+  color: #1f2328;
+  font-weight: 600;
+}
+
+/* Authentic GitHub Standard Button */
+.gh-btn-follow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #f6f8fa;
+  border: 1px solid rgba(31, 35, 40, 0.15);
+  box-shadow: 0 1px 0 rgba(31, 35, 40, 0.04);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #24292f;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.gh-btn-follow:hover {
+  background-color: #f3f4f6;
+  border-color: rgba(31, 35, 40, 0.25);
+}
+
+.gh-octicon {
+  display: inline-block;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+/* ============================================================
+   2. Real-Life GitHub 52-Week Contribution Calendar
+   ============================================================ */
+
+.gh-calendar-container {
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  padding: 10px 14px;
+  background: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.gh-calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  color: #1f2328;
+}
+
+.gh-contrib-summary strong {
+  font-weight: 600;
+}
+
+.gh-contrib-setting {
+  color: #656d76;
+  font-size: 0.75rem;
+  cursor: default;
+}
+
+.gh-heatmap-scroll-area {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.gh-heatmap-scroll-area::-webkit-scrollbar {
+  height: 4px;
+}
+.gh-heatmap-scroll-area::-webkit-scrollbar-thumb {
+  background: #d0d7de;
+  border-radius: 4px;
+}
+
+.gh-heatmap-layout {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.gh-days-legend {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 16px;
+  height: 78px;
+  font-size: 9px;
+  color: #656d76;
+}
+
+.gh-heatmap-matrix-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gh-months-header {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 9px;
+  color: #656d76;
+  padding-left: 2px;
+}
+
+.gh-squares-grid {
+  display: flex;
+  gap: 3px;
+}
+
+.gh-week-column {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gh-day-cell {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  outline: 1px solid rgba(27, 31, 35, 0.06);
+  outline-offset: -1px;
+  cursor: pointer;
+}
+
+/* GitHub Heatmap Color Scale */
+.gh-day-cell.level-0 { background-color: #ebedf0; }
+.gh-day-cell.level-1 { background-color: #9be9a8; }
+.gh-day-cell.level-2 { background-color: #40c463; }
+.gh-day-cell.level-3 { background-color: #30a14e; }
+.gh-day-cell.level-4 { background-color: #216e39; }
+
+.gh-day-cell:hover {
+  outline: 1.5px solid #1f2328;
+}
+
+.gh-calendar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: #656d76;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gh-learn-link {
+  color: #0969da;
+  text-decoration: none;
+}
+
+.gh-learn-link:hover {
+  text-decoration: underline;
+}
+
+.gh-legend-block {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.gh-legend-text {
+  font-size: 0.72rem;
+  color: #656d76;
+  margin: 0 3px;
+}
+
+.gh-legend-cell {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  outline: 1px solid rgba(27, 31, 35, 0.06);
+  outline-offset: -1px;
+  display: inline-block;
+}
+
+.gh-legend-cell.level-0 { background-color: #ebedf0; }
+.gh-legend-cell.level-1 { background-color: #9be9a8; }
+.gh-legend-cell.level-2 { background-color: #40c463; }
+.gh-legend-cell.level-3 { background-color: #30a14e; }
+.gh-legend-cell.level-4 { background-color: #216e39; }
+
+/* ============================================================
+   3. Real-Life Pinned Repositories Grid
+   ============================================================ */
+
+.gh-pinned-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.gh-pinned-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1f2328;
+}
+
+.gh-pinned-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gh-view-all-link {
+  font-size: 0.78rem;
+  color: #0969da;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.gh-view-all-link:hover {
+  text-decoration: underline;
+}
+
+.gh-pinned-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.gh-repo-card {
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 86px;
+  box-sizing: border-box;
+}
+
+.gh-repo-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gh-repo-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.repo-icon {
+  color: #656d76;
+  flex-shrink: 0;
+}
+
+.gh-repo-name {
+  color: #0969da;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gh-repo-name:hover {
+  text-decoration: underline;
+}
+
+.gh-public-badge {
+  font-size: 0.7rem;
+  color: #656d76;
+  border: 1px solid #d0d7de;
+  border-radius: 2em;
+  padding: 0 6px;
+  line-height: 1.4;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.gh-repo-desc {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #656d76;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gh-repo-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.72rem;
+  color: #656d76;
+  margin-top: 2px;
+}
+
+.gh-meta-lang {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gh-lang-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.gh-lang-name {
+  color: #656d76;
+}
+
+.gh-meta-metric {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #656d76;
+  text-decoration: none;
+}
+
+.gh-meta-metric:hover {
+  color: #0969da;
+}
+
+/* ============================================================
+   Real GitHub Tooltip (Static positioning, no bouncy animation)
+   ============================================================ */
+
+.gh-real-tooltip {
+  position: fixed;
+  transform: translate(-50%, -100%);
+  background-color: #24292f;
+  color: #FFFFFF;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  pointer-events: none;
+  z-index: 10000;
+  white-space: nowrap;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.gh-real-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 4px;
+  border-style: solid;
+  border-color: #24292f transparent transparent transparent;
+}
+
+/* ============================================================
+   Responsive Adjustments
+   ============================================================ */
+
+@media (max-width: 900px) {
+  .gh-pinned-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .comic-github-section {
+    height: auto;
+    min-height: calc(100vh - 78px);
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  .gh-real-card-wrapper {
+    max-height: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .gh-identity-left {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .gh-identity-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

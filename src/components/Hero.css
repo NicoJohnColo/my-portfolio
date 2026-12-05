@@ -1,260 +1,1737 @@
-/* ============================================
-   FILE: src/components/Hero.css
-   ============================================ */
+/* ============================================================
+   COMIC BOOK WORLD HERO - STYLESHEET
+   Creative Developer Portfolio Hero Concept
+   ============================================================ */
 
-.hero-section {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+:root {
+  --comic-yellow: #FFE600;
+  --comic-yellow-deep: #F5C800;
+  --comic-blue: #00C2FF;
+  --comic-blue-deep: #0099DD;
+  --comic-red: #FF2E63;
+  --comic-pink: #E91E63;
+  --comic-black: #111111;
+  --comic-white: #FFFFFF;
+  --comic-paper: #FDFBF7;
+  --comic-border-thick: 3.5px solid #111111;
+  --comic-border-xl: 4.5px solid #111111;
+  --comic-shadow-sm: 3px 3px 0px #111111;
+  --comic-shadow: 5px 5px 0px #111111;
+  --comic-shadow-lg: 8px 8px 0px #111111;
+  --comic-shadow-pop: 10px 10px 0px #111111;
 }
 
-.background-animations {
+/* ============================================================
+   HERO CONTAINER
+   ============================================================ */
+.comic-hero-section {
+  position: relative;
+  height: 100%;
+  min-height: calc(100vh - 72px);
+  max-height: calc(100vh - 72px);
+  width: 100%;
+  overflow: hidden;
+  padding: clamp(0.45rem, 1.2vh, 1rem) 1.5rem clamp(0.5rem, 1.2vh, 1rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  background-color: var(--comic-yellow);
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  user-select: none;
+}
+
+/* ============================================================
+   1. DUAL-TONE DIAGONAL SPLIT CANVAS & SPEEDLINES
+   ============================================================ */
+.comic-canvas-bg {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
 }
 
-.arrow-left,
-.arrow-right {
+/* Left Half: Vivid Sky Blue */
+.comic-half.comic-blue-side {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #00C2FF 0%, #00B0F0 60%, #0099E0 100%);
+  clip-path: polygon(0 0, 48% 0, 32% 100%, 0 100%);
+  z-index: 2;
+}
+
+
+
+.comic-dots-screen.blue-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.28) 20%, transparent 20%);
+  background-size: 14px 14px;
+  background-position: 0 0;
+  opacity: 0.6;
+}
+
+/* Right Half: Electric Yellow + Dense Pop-Art Halftone Screen */
+.comic-half.comic-yellow-side {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, #FFE600 0%, #FFDF00 50%, #FFD000 100%);
+  z-index: 1;
+}
+
+.halftone-screen-matrix {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(#111111 20%, transparent 20%),
+    radial-gradient(#111111 20%, transparent 20%);
+  background-size: 18px 18px;
+  background-position: 0 0, 9px 9px;
+  opacity: 0.14;
+}
+
+.yellow-sunburst-glow {
   position: absolute;
   top: 50%;
-  transform: translateY(-50%);
-  width: 33.333%;
-  height: 24rem;
-}
-
-.arrow-left {
-  left: 0;
-}
-
-.arrow-right {
-  right: 0;
-}
-
-.arrow-left svg,
-.arrow-right svg {
-  width: 100%;
-  height: 100%;
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
-}
-
-.hero-content {
-  position: relative;
-  z-index: 10;
-  text-align: center;
-  padding: 0 1.5rem;
-}
-
-.profile-wrapper {
-  margin-bottom: 2rem;
-  display: flex;
-  justify-content: center;
-}
-
-.profile-outer {
-  width: 12rem;
-  height: 12rem;
-  border-radius: 50%;
-  background: linear-gradient(to bottom right, var(--muted-overlay-strong), var(--muted-overlay));
-  padding: 4px;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.06);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.profile-outer:hover {
-  transform: scale(1.05);
-  box-shadow: 0 25px 50px -12px rgba(150, 150, 150, 0.4);
-}
-
-.profile-inner {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background-color: var(--surface);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.profile-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-}
-
-.profile-placeholder {
-  width: 8rem;
-  height: 8rem;
-  background: linear-gradient(to bottom right, #d1d5db, #9ca3af);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text);
-  font-size: 3rem;
-  font-weight: 700;
-}
-
-.hero-title {
-  font-size: 4rem;
-  font-weight: 900;
-  margin-bottom: 1rem;
-  letter-spacing: -0.025em;
-  line-height: 1;
-  animation: fadeInUp 0.6s ease-out;
-}
-
-.hero-subtitle {
-  font-size: 1.5rem;
-  color: var(--muted);
-  margin-bottom: 1.5rem;
-  font-family: 'Courier New', monospace;
-  letter-spacing: 0.05em;
-  animation: fadeInUp 0.6s ease-out 0.2s both;
-}
-
-.hero-description {
-  color: var(--muted);
-  max-width: 48rem;
-  margin: 0 auto 2rem;
-  line-height: 1.75;
-  animation: fadeInUp 0.6s ease-out 0.4s both;
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.slide-indicators {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-bottom: 2rem;
-}
-
-.indicator {
-  width: 0.5rem;
-  height: 0.5rem;
-  background-color: var(--muted);
-  border-radius: 9999px;
-  border: none;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  padding: 0;
-}
-
-.indicator:hover {
-  background-color: #6b7280;
-}
-
-.indicator.active {
-  width: 2rem;
-  height: 0.5rem;
-  background-color: var(--accent);
-}
-
-.cta-button {
-  padding: 1rem 2rem;
-  background: linear-gradient(to right, var(--accent), rgba(0,0,0,0.25));
-  color: var(--bg);
-  border: none;
-  border-radius: 9999px;
-  font-size: 1.125rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 10px 15px -3px rgba(17, 24, 39, 0.5);
-  font-family: inherit;
-}
-
-.cta-button:hover {
-  background: linear-gradient(to right, #6b7280, #374151);
-  box-shadow: 0 20px 25px -5px rgba(31, 41, 55, 0.5);
-  transform: scale(1.05);
-}
-
-.cta-button:active {
-  transform: scale(0.98);
-}
-
-.gradient-overlay {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle, transparent, rgba(0, 0, 0, 0.5), #000);
+  right: 15%;
+  transform: translate(50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.45) 0%, rgba(255, 230, 0, 0) 70%);
   pointer-events: none;
 }
 
-/* Responsive */
-@media (max-width: 1024px) {
-  .hero-title {
-    font-size: 3rem;
+/* High-Impact Comic Slash Line */
+.comic-diagonal-slash {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.slash-ink-shadow {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 48%;
+  width: 16px;
+  background-color: #111111;
+  transform: rotate(10.5deg);
+  transform-origin: top left;
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.25);
+}
+
+.slash-white-gutter {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 47.6%;
+  width: 8px;
+  background-color: #FFFFFF;
+  transform: rotate(10.5deg);
+  transform-origin: top left;
+}
+
+/* ============================================================
+   2. COMIC STICKERS & ACTION CAPTIONS LAYER
+   ============================================================ */
+.comic-stickers-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+
+
+/* Top-Right Availability Badge */
+.recruit-badge-sticker {
+  position: absolute;
+  top: 24px;
+  right: 2.5%;
+  background: var(--comic-black);
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 4px 4px 0px #111111;
+  transform: rotate(2deg);
+  padding: 0.45rem 0.95rem;
+  cursor: pointer;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+}
+
+.recruit-badge-sticker:hover {
+  transform: rotate(0deg) scale(1.05);
+  background-color: var(--comic-red);
+}
+
+.recruit-text {
+  font-family: 'Bangers', cursive;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--comic-yellow);
+  letter-spacing: 0.08em;
+}
+
+.recruit-tag {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.78rem;
+  color: #FFFFFF;
+  letter-spacing: 0.1em;
+  margin-top: 2px;
+}
+
+/* ============================================================
+   3. INTERACTIVE 3D FOLDING COMIC STAGE
+   ============================================================ */
+.comic-stage-3d {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  z-index: 10;
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Top Meta Control Bar */
+.comic-meta-bar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.35rem;
+  padding: 0 0.25rem;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.comic-meta-bar.meta-bar-closed {
+  justify-content: center;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto 0.45rem auto;
+}
+
+.comic-meta-bar.meta-bar-open {
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto 0.35rem auto;
+}
+
+.meta-comic-issue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.08em;
+  background-color: #FFFFFF;
+  border: var(--comic-border-thick);
+  box-shadow: var(--comic-shadow-sm);
+  padding: 0.22rem 0.85rem;
+}
+
+.meta-comic-issue.centered-header {
+  margin: 0 auto;
+}
+
+.issue-label {
+  background-color: var(--comic-red);
+  color: #FFFFFF;
+  padding: 0.05rem 0.35rem;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.issue-rule {
+  font-size: 0.95rem;
+  color: var(--comic-black);
+}
+
+/* 3D Origami Toggle Button */
+.origami-toggle-btn {
+  background-color: #FFFFFF;
+  border: var(--comic-border-thick);
+  box-shadow: var(--comic-shadow-sm);
+  padding: 0.25rem 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  color: var(--comic-black);
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.origami-toggle-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--comic-shadow);
+  background-color: var(--comic-blue);
+  color: #FFFFFF;
+}
+
+.origami-toggle-btn.active {
+  background-color: var(--comic-yellow);
+  border-color: var(--comic-black);
+}
+
+/* Close Issue Button in Top Meta Bar */
+.close-issue-btn {
+  background-color: var(--comic-red);
+  border: var(--comic-border-thick);
+  box-shadow: var(--comic-shadow-sm);
+  padding: 0.25rem 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  color: #FFFFFF;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.close-issue-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--comic-shadow);
+  background-color: #FF1744;
+}
+
+/* ============================================================
+   COMIC BOOK 3D WRAPPER (MANAGES CLOSED BOOK VS OPENED SPREAD)
+   ============================================================ */
+.comic-book-wrapper {
+  position: relative;
+  width: 100%;
+  height: clamp(390px, calc(100vh - 185px), 590px);
+  perspective: 2400px;
+  transform-style: preserve-3d;
+  transition: width 0.75s cubic-bezier(0.25, 1, 0.3, 1), max-width 0.75s cubic-bezier(0.25, 1, 0.3, 1);
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+/* CLOSED COVER STATE: Compact single comic book proportions */
+.comic-book-wrapper.book-state-closed {
+  width: clamp(320px, 92vw, 460px);
+  max-width: 460px;
+  height: clamp(390px, calc(100vh - 185px), 575px);
+}
+
+/* OPEN SPREAD STATE: Full 1100px gatefold 3-panel width */
+.comic-book-wrapper.book-state-opened {
+  width: 100%;
+  max-width: 1100px;
+}
+
+/* ============================================================
+   AUTHENTIC POP-ART COMIC BOOK FRONT COVER
+   ============================================================ */
+.comic-front-cover-card {
+  width: 100%;
+  height: 100%;
+  background-color: var(--comic-yellow);
+  border: var(--comic-border-xl);
+  box-shadow: 12px 14px 0px #111111;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+/* CLOSED STATE: Facing front with tactile hover depth */
+.comic-book-wrapper.book-state-closed .comic-front-cover-card {
+  position: relative;
+  transform: rotateY(0deg) translateZ(0);
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+  transition: transform 0.75s cubic-bezier(0.25, 1, 0.3, 1), box-shadow 0.3s ease, opacity 0.3s ease;
+}
+
+.comic-book-wrapper.book-state-closed .comic-front-cover-card:hover {
+  transform: rotateY(-3.5deg) translateZ(12px) translateY(-3px);
+  box-shadow: 16px 20px 0px #111111;
+}
+
+/* OPENED STATE: Swings open 3D on the left spine and fades away */
+.comic-book-wrapper.book-state-opened .comic-front-cover-card {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(-135deg) scale(0.96) translateZ(20px);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: transform 0.75s cubic-bezier(0.25, 1, 0.3, 1), opacity 0.35s ease 0.4s, visibility 0.75s;
+}
+
+/* Left Physical Comic Book Spine & Metal Staples */
+.cover-spine-edge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 22px;
+  background: linear-gradient(90deg, #182026 0%, #111111 65%, rgba(17,17,17,0.3) 100%);
+  z-index: 15;
+  pointer-events: none;
+}
+
+.spine-staple {
+  position: absolute;
+  left: 3px;
+  width: 13px;
+  height: 28px;
+  background: linear-gradient(180deg, #FAFAFA 0%, #C0C0C0 40%, #707070 70%, #333333 100%);
+  border: 1.5px solid #111111;
+  border-radius: 2px;
+  box-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+}
+
+.spine-staple.staple-top {
+  top: 14%;
+}
+
+.spine-staple.staple-bottom {
+  bottom: 14%;
+}
+
+.spine-crease-shadow {
+  position: absolute;
+  top: 0;
+  right: -8px;
+  bottom: 0;
+  width: 8px;
+  background: linear-gradient(90deg, rgba(0,0,0,0.35) 0%, transparent 100%);
+}
+
+/* Front Cover Artwork Canvas */
+.cover-face-body {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem 1.35rem 1.25rem 2.15rem;
+  background: linear-gradient(160deg, #FFE600 0%, #FFDF00 55%, #FFD000 100%);
+  overflow: hidden;
+  box-sizing: border-box;
+  gap: 0.5rem;
+}
+
+.cover-halftone-matrix {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(#111111 18%, transparent 18%),
+    radial-gradient(#111111 18%, transparent 18%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.cover-sunburst-glow {
+  position: absolute;
+  top: 45%;
+  left: 55%;
+  transform: translate(-50%, -50%);
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.45) 0%, rgba(255, 230, 0, 0) 70%);
+  pointer-events: none;
+}
+
+/* Header Meta Bar: Comics Code Seal, Publisher Banner & Price */
+.cover-header-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  position: relative;
+  z-index: 5;
+}
+
+
+
+.cover-publisher-banner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background-color: var(--comic-black);
+  color: #FFFFFF;
+  border: 2px solid #111111;
+  padding: 0.18rem 0.45rem;
+  box-shadow: 2.5px 2.5px 0px #111;
+}
+
+.pub-badge {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  color: var(--comic-yellow);
+}
+
+.pub-edition {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #FFFFFF;
+  text-transform: uppercase;
+}
+
+/* Giant Pop-Art Comic Title Masthead */
+.cover-masthead-box {
+  text-align: center;
+  margin: 0.25rem 0 0.35rem;
+  position: relative;
+  z-index: 5;
+}
+
+.cover-hero-title {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(2.4rem, 4.4vw, 3.4rem);
+  line-height: 0.92;
+  color: var(--comic-red);
+  letter-spacing: 0.04em;
+  margin: 0;
+  text-shadow: 
+    2.5px 2.5px 0 #111111,
+    -1px -1px 0 #111111,
+    1px -1px 0 #111111,
+    -1px 1px 0 #111111,
+    5px 5px 0 var(--comic-yellow);
+}
+
+.cover-hero-sub-banner {
+  display: inline-block;
+  background-color: #FFFFFF;
+  color: var(--comic-black);
+  border: 2px solid #111111;
+  box-shadow: 2px 2px 0px #111;
+  padding: 0.12rem 0.65rem;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  margin-top: 3px;
+}
+
+/* Center Artwork Frame */
+.cover-center-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0.35rem 0 0.5rem;
+  z-index: 5;
+}
+
+.cover-avatar-sunburst {
+  position: absolute;
+  width: clamp(140px, 18vh, 165px);
+  height: clamp(140px, 18vh, 165px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #00C2FF 35%, #FFE600 80%);
+  opacity: 0.85;
+  filter: blur(1px);
+}
+
+.cover-avatar-frame {
+  position: relative;
+  width: clamp(120px, 15vh, 142px);
+  height: clamp(120px, 15vh, 142px);
+  border-radius: 50%;
+  border: 3.5px solid #111111;
+  box-shadow: 4px 4px 0px #111111;
+  overflow: hidden;
+  background-color: #FFFFFF;
+  z-index: 2;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.comic-front-cover-card:hover .cover-avatar-frame {
+  transform: scale(1.04) rotate(2deg);
+}
+
+.cover-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+
+/* Speech Dialogue Balloon */
+.cover-speech-balloon {
+  position: relative;
+  background-color: #FFFFFF;
+  border: 2.5px solid #111111;
+  box-shadow: 3px 3px 0 #111111;
+  padding: clamp(0.45rem, 1vh, 0.65rem) 0.8rem;
+  margin: 0.35rem 0;
+  font-size: clamp(0.82rem, 1.2vh, 0.9rem);
+  line-height: 1.38;
+  color: #222222;
+  z-index: 5;
+}
+
+.cover-speech-balloon p {
+  margin: 0;
+  font-weight: 500;
+  font-style: italic;
+  text-align: center;
+}
+
+.cover-balloon-pointer {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 9px solid #111111;
+}
+
+.cover-balloon-pointer::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: -5px;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 7px solid #FFFFFF;
+}
+
+
+
+/* Stylized Open CTA Button Prompt */
+.cover-open-action-bar {
+  position: relative;
+  width: 100%;
+  z-index: 8;
+}
+
+.cover-open-cta-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #FF2E63 0%, #FF0040 100%);
+  color: #FFFFFF;
+  border: var(--comic-border-xl);
+  box-shadow: 5px 5px 0px #111111;
+  padding: clamp(0.55rem, 1.2vh, 0.8rem) 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: 'Bangers', cursive;
+  font-size: clamp(1.2rem, 1.9vh, 1.45rem);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-shadow: 1.5px 1.5px 0 #111;
+  animation: coverPulse 2s infinite ease-in-out;
+}
+
+@keyframes coverPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 5px 5px 0px #111111;
   }
-  
-  .arrow-left,
-  .arrow-right {
-    width: 35%;
+  50% {
+    transform: scale(1.02);
+    box-shadow: 7px 7px 0px #111111, 0 0 12px rgba(255, 46, 99, 0.5);
   }
 }
 
-@media (max-width: 768px) {
-  .hero-title {
-    font-size: 2.5rem;
+.cover-open-cta-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 7px 7px 0px #111111;
+  background: linear-gradient(135deg, #FF1744 0%, #E91E63 100%);
+}
+
+.cover-open-cta-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0px #111111;
+}
+
+.cta-bolt {
+  color: var(--comic-yellow);
+  font-size: 1.15rem;
+}
+
+/* Tactile Right Edge Paper Thickness */
+.cover-page-thickness {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 6px;
+  background: repeating-linear-gradient(
+    180deg,
+    #FFFFFF 0px,
+    #FFFFFF 3px,
+    #EEEEEE 3px,
+    #EEEEEE 6px
+  );
+  border-left: 1.5px solid #111111;
+  pointer-events: none;
+}
+
+/* Visibility rules for the 3-panel spread inside the wrapper */
+.comic-book-wrapper.book-state-closed .comic-book-spread {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  position: absolute;
+  inset: 0;
+}
+
+.comic-book-wrapper.book-state-opened .comic-book-spread {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+  position: relative;
+  transition: opacity 0.4s ease 0.3s;
+}
+
+/* ============================================================
+   COMIC BOOK SPREAD (THE 3-PANEL UNFOLD / ORIGAMI EFFECT)
+   ============================================================ */
+.comic-book-spread {
+  display: grid;
+  grid-template-columns: 300px 1fr 320px;
+  gap: 0;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: all 0.65s cubic-bezier(0.25, 1, 0.3, 1);
+  position: relative;
+}
+
+/* UNFOLDED FLAT SPREAD MODE */
+.comic-book-spread.unfolded-flat-mode {
+  transform: rotateX(0deg) rotateY(0deg);
+}
+
+/* 3D ORIGAMI ACCORDION FOLD MODE */
+.comic-book-spread.origami-folded-mode {
+  perspective: 1600px;
+}
+
+.comic-book-spread.origami-folded-mode .panel-hero-origin {
+  transform-origin: right center;
+  transform: rotateY(30deg) translateZ(18px) scale(0.98);
+  box-shadow: 14px 18px 34px rgba(0, 0, 0, 0.36);
+  border-right-color: #000000;
+}
+
+.comic-book-spread.origami-folded-mode .panel-main-dispatch {
+  transform: translateZ(52px) scale(1.02);
+  box-shadow: 0 26px 48px rgba(0, 0, 0, 0.34);
+  z-index: 5;
+}
+
+.comic-book-spread.origami-folded-mode .panel-superpowers {
+  transform-origin: left center;
+  transform: rotateY(-30deg) translateZ(18px) scale(0.98);
+  box-shadow: -14px 18px 34px rgba(0, 0, 0, 0.36);
+  border-left-color: #000000;
+}
+
+.comic-book-spread.origami-folded-mode .paper-crease-overlay {
+  opacity: 1;
+  width: 24px;
+}
+
+/* GENERAL PANEL BASE STYLES */
+.comic-panel {
+  position: relative;
+  background-color: #FFFFFF;
+  border: var(--comic-border-xl);
+  box-shadow: var(--comic-shadow-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  transition: transform 0.65s cubic-bezier(0.25, 1, 0.3, 1), box-shadow 0.65s ease;
+  transform-style: preserve-3d;
+}
+
+/* Tactile Paper Crease Overlay */
+.paper-crease-overlay {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.crease-right {
+  right: 0;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(0,0,0,0.06) 40%, 
+    rgba(0,0,0,0.22) 80%, 
+    rgba(255,255,255,0.7) 95%, 
+    rgba(0,0,0,0.35) 100%);
+}
+
+.crease-left {
+  left: 0;
+  background: linear-gradient(-90deg, 
+    transparent 0%, 
+    rgba(0,0,0,0.06) 40%, 
+    rgba(0,0,0,0.22) 80%, 
+    rgba(255,255,255,0.7) 95%, 
+    rgba(0,0,0,0.35) 100%);
+}
+
+/* ------------------------------------------------------------
+   PANEL 1: ORIGIN & AVATAR (LEFT PAGE)
+   ------------------------------------------------------------ */
+.panel-hero-origin {
+  padding: 0.9rem 0.95rem 0.85rem;
+  background: #FFFDF9;
+  border-right-width: 2px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.panel-badge-top {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 0.35rem;
+}
+
+.panel-stamp {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.88rem;
+  letter-spacing: 0.1em;
+  background-color: var(--comic-black);
+  color: var(--comic-yellow);
+  padding: 0.15rem 0.5rem;
+  box-shadow: 2px 2px 0 #111;
+}
+
+.hero-avatar-comic-frame {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: clamp(0.35rem, 1vh, 0.7rem) 0 clamp(0.5rem, 1.2vh, 0.85rem);
+}
+
+.halftone-avatar-burst {
+  position: absolute;
+  width: clamp(140px, 18vh, 165px);
+  height: clamp(140px, 18vh, 165px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #00C2FF 30%, #FFE600 80%);
+  opacity: 0.85;
+  filter: blur(1px);
+}
+
+.avatar-comic-ring {
+  position: relative;
+  width: clamp(125px, 16vh, 146px);
+  height: clamp(125px, 16vh, 146px);
+  border-radius: 50%;
+  border: 3.5px solid #111111;
+  box-shadow: 3.5px 3.5px 0px #111111;
+  overflow: hidden;
+  background-color: #FFFFFF;
+  z-index: 2;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.avatar-comic-ring:hover {
+  transform: scale(1.05) rotate(2deg);
+}
+
+.avatar-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-floating-tag {
+  position: absolute;
+  bottom: -7px;
+  background: var(--comic-yellow);
+  border: 2px solid #111111;
+  box-shadow: 2.5px 2.5px 0 #111111;
+  padding: 0.15rem 0.65rem;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  color: var(--comic-black);
+  z-index: 3;
+}
+
+/* Avatar Speech Balloon */
+.avatar-speech-balloon {
+  position: relative;
+  background-color: #FFFFFF;
+  border: 2.5px solid #111111;
+  box-shadow: 3px 3px 0 #111111;
+  padding: clamp(0.55rem, 1.1vh, 0.85rem) 0.85rem;
+  margin: clamp(0.4rem, 1vh, 0.75rem) 0 clamp(0.55rem, 1.2vh, 0.95rem);
+  font-size: clamp(0.86rem, 1.25vh, 0.94rem);
+  line-height: 1.45;
+  color: #222222;
+}
+
+.speech-quote {
+  margin: 0;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.speech-pointer-left {
+  position: absolute;
+  top: -10px;
+  left: 24px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 10px solid #111111;
+}
+
+.speech-pointer-left::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: -6px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 8px solid #FFFFFF;
+}
+
+/* Hero Specialty Pills */
+.hero-specialty-tags {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.35rem, 0.8vh, 0.55rem);
+  margin-top: auto;
+}
+
+.comic-pill {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(0.92rem, 1.3vh, 1.05rem);
+  letter-spacing: 0.06em;
+  padding: clamp(0.3rem, 0.8vh, 0.48rem) 0.5rem;
+  border: 2px solid #111111;
+  box-shadow: 2px 2px 0 #111111;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.comic-pill:hover {
+  transform: translate(-1.5px, -1.5px);
+}
+
+.comic-pill.blue {
+  background-color: var(--comic-blue);
+  color: #FFFFFF;
+}
+
+.comic-pill.yellow {
+  background-color: var(--comic-yellow);
+  color: #111111;
+}
+
+.comic-pill.red {
+  background-color: var(--comic-red);
+  color: #FFFFFF;
+}
+
+/* ------------------------------------------------------------
+   PANEL 2: MAIN DISPATCH / "COMIC PORT" (CENTER HERO CARD)
+   ------------------------------------------------------------ */
+.panel-main-dispatch {
+  background-color: #FFFFFF;
+  border-left-width: 2.5px;
+  border-right-width: 2.5px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* Red Accent Bar matching user reference */
+.dispatch-red-bar {
+  background-color: var(--comic-red);
+  color: #FFFFFF;
+  border-bottom: 3px solid #111111;
+  padding: 0.45rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.red-bar-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.96rem;
+  letter-spacing: 0.1em;
+}
+
+.dots-decoration {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.dots-decoration span {
+  width: 7.5px;
+  height: 7.5px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  border: 1.5px solid #111111;
+}
+
+.dispatch-body {
+  padding: clamp(1.1rem, 2vh, 1.6rem) 1.5rem clamp(0.85rem, 1.5vh, 1.25rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+  justify-content: space-between;
+}
+
+/* Slanted Bold Comic Header: COMIC PORT */
+.comic-brand-box {
+  margin-bottom: clamp(0.35rem, 1vh, 0.65rem);
+  transform: rotate(-1.5deg);
+}
+
+.comic-brand-title {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(2.8rem, 5vh, 4.1rem);
+  line-height: 0.95;
+  color: var(--comic-red);
+  letter-spacing: 0.05em;
+  margin: 0;
+  text-shadow: 
+    2.5px 2.5px 0 #111111,
+    -1px -1px 0 #111111,
+    1px -1px 0 #111111,
+    -1px 1px 0 #111111,
+    5px 5px 0 var(--comic-yellow);
+}
+
+.comic-brand-subtitle {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(1.15rem, 1.9vh, 1.55rem);
+  color: var(--comic-black);
+  letter-spacing: 0.08em;
+  margin: 0.3rem 0 0;
+  text-transform: uppercase;
+}
+
+/* Developer Description Lead */
+.hero-statement-box {
+  max-width: 440px;
+  margin: clamp(0.45rem, 1.2vh, 0.95rem) 0 clamp(0.7rem, 1.8vh, 1.35rem);
+  font-size: clamp(0.95rem, 1.45vh, 1.08rem);
+  line-height: 1.55;
+  color: #333333;
+}
+
+.hero-lead strong {
+  color: var(--comic-black);
+  background: linear-gradient(120deg, rgba(255, 230, 0, 0.4) 0%, rgba(255, 230, 0, 0) 100%);
+  padding: 0 4px;
+}
+
+/* Interactive Action Buttons */
+.comic-actions-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.65rem, 1.2vh, 0.95rem);
+  margin-bottom: clamp(0.75rem, 1.5vh, 1.35rem);
+  width: 100%;
+}
+
+.comic-btn {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.22rem, 1.8vh, 1.36rem);
+  letter-spacing: 0.08em;
+  padding: clamp(0.65rem, 1.2vh, 0.88rem) clamp(1.3rem, 2vw, 1.7rem);
+  border: var(--comic-border-thick);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.comic-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 #111111;
+}
+
+/* Primary Explode Button */
+.btn-primary-explode {
+  background-color: var(--comic-yellow);
+  color: var(--comic-black);
+  box-shadow: var(--comic-shadow);
+}
+
+.btn-primary-explode:hover {
+  transform: translate(-2px, -2px) rotate(-1deg);
+  box-shadow: var(--comic-shadow-lg);
+  background-color: #FFF033;
+}
+
+.btn-burst-icon {
+  font-size: 1.15rem;
+}
+
+/* Secondary Speech Button */
+.btn-secondary-speech {
+  background-color: #FFFFFF;
+  color: var(--comic-black);
+  box-shadow: var(--comic-shadow-sm);
+}
+
+.btn-secondary-speech:hover {
+  transform: translate(-2px, -2px) rotate(1deg);
+  box-shadow: var(--comic-shadow);
+  background-color: var(--comic-blue);
+  color: #FFFFFF;
+}
+
+/* Comic Caption Strip */
+.comic-caption-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: 'Bangers', cursive;
+  font-size: clamp(1.15rem, 1.8vh, 1.32rem);
+  color: #111111;
+  background-color: #F8F8F8;
+  border: 2px dashed #111111;
+  padding: clamp(0.35rem, 0.8vh, 0.58rem) 1.25rem;
+  box-shadow: 2px 2px 0 #111111;
+  margin-top: auto;
+}
+
+.caption-tag {
+  letter-spacing: 0.08em;
+}
+
+.caption-sep {
+  color: var(--comic-red);
+  font-size: 0.9rem;
+}
+
+/* ------------------------------------------------------------
+   PANEL 3: SUPERPOWERS & CHAPTER TABS (RIGHT PAGE)
+   ------------------------------------------------------------ */
+.panel-superpowers {
+  background-color: #FFFDF9;
+  border-left-width: 2px;
+  padding: 0.9rem 0.95rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* Chapter Selector Tabs */
+.chapter-tabs-bar {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 0.6rem;
+}
+
+.chapter-tab-btn {
+  flex: 1;
+  background-color: #FFFFFF;
+  border: 2px solid #111111;
+  box-shadow: 2px 2px 0 #111111;
+  padding: 0.3rem 0.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.chapter-tab-btn:hover {
+  transform: translateY(-1.5px);
+  background-color: var(--comic-yellow);
+}
+
+.chapter-tab-btn.active {
+  background-color: var(--comic-red);
+  color: #FFFFFF;
+  border-color: #111111;
+  box-shadow: 2px 2px 0 #111111;
+  transform: translateY(-1.5px);
+}
+
+.tab-idx {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.76rem;
+  opacity: 0.85;
+}
+
+.chapter-tab-btn.active .tab-idx {
+  color: var(--comic-yellow);
+}
+
+.tab-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.88rem;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+/* Chapter Card Content */
+.chapter-content-card {
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 44px);
+  justify-content: space-between;
+}
+
+.chapter-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: clamp(0.25rem, 0.8vh, 0.45rem);
+}
+
+.chapter-badge {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.8rem;
+  background-color: var(--comic-blue);
+  color: #FFFFFF;
+  padding: 0.12rem 0.4rem;
+  border: 1.5px solid #111111;
+}
+
+.chapter-headline {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.22rem, 1.8vh, 1.4rem);
+  letter-spacing: 0.05em;
+  color: var(--comic-black);
+  margin: 0;
+}
+
+.chapter-intro {
+  font-size: clamp(0.86rem, 1.25vh, 0.95rem);
+  line-height: 1.45;
+  color: #555555;
+  margin: 0 0 clamp(0.45rem, 1vh, 0.8rem);
+}
+
+/* Superpower Meters */
+.superpower-meter-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.4rem, 0.9vh, 0.65rem);
+  margin-bottom: clamp(0.55rem, 1.2vh, 0.95rem);
+}
+
+.meter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.meter-header {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(0.9rem, 1.3vh, 1rem);
+  color: var(--comic-black);
+  letter-spacing: 0.04em;
+}
+
+.meter-score {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(1.05rem, 1.5vh, 1.25rem);
+  color: var(--comic-red);
+}
+
+.meter-track {
+  width: 100%;
+  height: clamp(8px, 1.2vh, 11px);
+  background-color: #EEEEEE;
+  border: 1.5px solid #111111;
+  overflow: hidden;
+  position: relative;
+}
+
+.meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--comic-yellow) 0%, var(--comic-blue) 100%);
+  border-right: 1.5px solid #111111;
+  transition: width 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.meter-desc {
+  font-size: clamp(0.75rem, 1.1vh, 0.84rem);
+  color: #777777;
+  margin: 0;
+}
+
+/* Comic Quote Box */
+.chapter-comic-quote {
+  margin-top: auto;
+  background-color: #FFFFFF;
+  border: 1.5px dashed #111111;
+  padding: clamp(0.45rem, 1vh, 0.75rem) 0.7rem;
+  box-shadow: 2px 2px 0 #111111;
+}
+
+.chapter-comic-quote p {
+  margin: 0;
+  font-size: clamp(0.78rem, 1.2vh, 0.88rem);
+  font-style: italic;
+  font-weight: 600;
+  color: #333333;
+}
+
+/* Origami 3D Ground Shadow Plate */
+.origami-ground-shadow {
+  width: 90%;
+  height: 12px;
+  margin: 4px auto 0;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0) 70%);
+  filter: blur(3px);
+  pointer-events: none;
+  transform: translateZ(-20px);
+}
+
+/* ============================================================
+   4. BOTTOM ACTION BAR: SOCIAL BADGES & TO BE CONTINUED
+   ============================================================ */
+.comic-bottom-bar {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin-top: 0.75rem;
+  padding: 0.35rem 0.25rem 0.2rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  align-items: center;
+  z-index: 15;
+  flex-shrink: 0;
+}
+
+/* Comic Social Cluster */
+.comic-social-cluster {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.social-comic-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3px solid #111111;
+  box-shadow: 3px 3px 0px #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.social-comic-badge:hover {
+  transform: translateY(-4px) scale(1.1);
+  box-shadow: 5px 5px 0px #111111;
+}
+
+.social-comic-badge:active {
+  transform: translateY(2px);
+  box-shadow: 2px 2px 0px #111111;
+}
+
+.social-comic-badge.github {
+  background-color: #24292E;
+}
+
+.social-comic-badge.linkedin {
+  background-color: #0077B5;
+}
+
+.social-comic-badge.instagram {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.social-comic-badge.contact {
+  background-color: var(--comic-red);
+}
+
+/* Comic Action Caption Box: "TO BE CONTINUED......" */
+.to-be-continued-ribbon {
+  background-color: var(--comic-red);
+  border: var(--comic-border-thick);
+  box-shadow: var(--comic-shadow);
+  padding: 0.45rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #FFFFFF;
+  cursor: pointer;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.1em;
+  transform: rotate(-1.5deg);
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.to-be-continued-ribbon:hover {
+  transform: rotate(0deg) scale(1.05);
+  background-color: #FF1744;
+  box-shadow: var(--comic-shadow-lg);
+}
+
+.to-be-continued-ribbon:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #111111;
+}
+
+
+
+.ribbon-arrow {
+  font-size: 1.1rem;
+  animation: bounceDown 1.5s ease-in-out infinite;
+}
+
+@keyframes bounceDown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+
+
+/* ============================================================
+   RESPONSIVE LAYOUTS
+   ============================================================ */
+@media (max-width: 1180px) {
+  .recruit-badge-sticker {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1080px) {
+  .comic-book-spread {
+    grid-template-columns: 280px 1fr 280px;
   }
   
-  .hero-subtitle {
-    font-size: 1.125rem;
+  .dispatch-body {
+    padding: 1.5rem 1.2rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .comic-hero-section {
+    padding: 0.25rem 0.75rem 0.35rem;
+    min-height: calc(100vh - 64px);
+    max-height: calc(100vh - 64px);
+    justify-content: space-between;
+  }
+
+  /* When book is open on mobile, allow natural vertical scroll through all panels */
+  .portfolio-main.book-state-opened .comic-hero-section {
+    height: auto;
+    min-height: calc(100vh - 64px);
+    max-height: none;
+    overflow-y: visible;
+    padding: 1rem 0.75rem 2.5rem;
+  }
+
+  .comic-meta-bar.meta-bar-closed {
+    max-width: 440px;
+    margin: 0 auto 0.3rem auto;
+  }
+
+  .comic-book-wrapper.book-state-closed {
+    width: clamp(280px, 92vw, 440px);
+    max-width: 440px;
+    height: clamp(420px, calc(100vh - 160px), 620px);
+  }
+
+  .comic-half.comic-blue-side {
+    clip-path: polygon(0 0, 100% 0, 100% 32%, 0 45%);
   }
   
-  .arrow-left,
-  .arrow-right {
-    width: 40%;
-  }
-  
-  .profile-outer {
-    width: 10rem;
-    height: 10rem;
-  }
-  
-  .profile-placeholder {
-    width: 6rem;
-    height: 6rem;
-    font-size: 2rem;
-  }
-  
-  .hero-description br {
+  .comic-diagonal-slash {
     display: none;
+  }
+
+  .comic-book-spread {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .comic-book-spread.origami-folded-mode .panel-hero-origin,
+  .comic-book-spread.origami-folded-mode .panel-main-dispatch,
+  .comic-book-spread.origami-folded-mode .panel-superpowers {
+    transform: none;
+    box-shadow: var(--comic-shadow-lg);
+  }
+
+  .paper-crease-overlay {
+    display: none;
+  }
+
+  .recruit-badge-sticker {
+    display: none !important;
+  }
+
+  .comic-bottom-bar {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.85rem;
+    align-items: center;
+    margin-top: 0.35rem;
+    flex-shrink: 0;
   }
 }
 
 @media (max-width: 480px) {
-  .hero-title {
-    font-size: 2rem;
+  .comic-hero-section {
+    padding: 0.2rem 0.5rem 0.3rem;
   }
-  
-  .cta-button {
-    padding: 0.75rem 1.5rem;
-    font-size: 1rem;
+
+  .comic-meta-bar.meta-bar-closed {
+    max-width: 380px;
+    margin-bottom: 0.25rem;
+  }
+
+  .meta-comic-issue {
+    font-size: 0.85rem;
+    padding: 0.18rem 0.55rem;
+    gap: 0.45rem;
+  }
+
+  .issue-label {
+    font-size: 0.78rem;
+    padding: 0.05rem 0.3rem;
+  }
+
+  .issue-rule {
+    font-size: 0.8rem;
+  }
+
+  .comic-book-wrapper.book-state-closed {
+    width: 95vw;
+    max-width: 380px;
+    height: clamp(390px, calc(100vh - 140px), 520px);
+  }
+
+  .cover-hero-title {
+    font-size: clamp(1.8rem, 6.8vw, 2.3rem);
+  }
+
+  .cover-avatar-frame {
+    width: clamp(95px, 25vw, 130px);
+    height: clamp(95px, 25vw, 130px);
+  }
+
+  .cover-speech-balloon {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.72rem;
+    line-height: 1.28;
+    margin: 0.2rem 0;
+  }
+
+  .cover-open-cta-btn {
+    padding: 0.45rem 0.75rem;
+    font-size: 1.1rem;
+    gap: 0.4rem;
+  }
+
+  .social-comic-badge {
+    width: 34px;
+    height: 34px;
+  }
+
+  .comic-brand-title {
+    font-size: 2.6rem;
+  }
+
+  .comic-brand-subtitle {
+    font-size: 1.2rem;
+  }
+
+  .comic-btn {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 1.2rem;
+  }
+
+  .to-be-continued-ribbon {
+    width: 100%;
+    justify-content: center;
+    font-size: 1.15rem;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE MAX-HEIGHT RULES (Laptops & Studio viewports at 100% zoom)
+   Guarantees the 4 social circles and TO BE CONTINUED ribbon are 100% visible
+   ============================================================ */
+@media (max-height: 740px) {
+  .comic-hero-section {
+    padding: 0.25rem 1rem 0.35rem;
+  }
+
+  .comic-brand-title {
+    font-size: 2.6rem;
+  }
+
+  .comic-brand-subtitle {
+    font-size: 1.15rem;
+  }
+
+  .avatar-comic-ring {
+    width: 108px;
+    height: 108px;
+  }
+
+  .halftone-avatar-burst {
+    width: 120px;
+    height: 120px;
+  }
+
+  .avatar-speech-balloon {
+    padding: 0.45rem 0.65rem;
+    font-size: 0.82rem;
+    line-height: 1.35;
+    margin: 0.3rem 0 0.45rem;
+  }
+
+  .dispatch-body {
+    padding: 0.85rem 1.2rem;
+  }
+
+  .hero-statement-box {
+    margin: 0.35rem 0 0.8rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .comic-actions-cluster {
+    gap: 0.6rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .comic-btn {
+    padding: 0.55rem 1.25rem;
+    font-size: 1.12rem;
+  }
+
+  .superpower-meter-list {
+    gap: 0.35rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .social-comic-badge {
+    width: 36px;
+    height: 36px;
+  }
+
+  .to-be-continued-ribbon {
+    padding: 0.38rem 1.1rem;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-height: 660px) {
+  .comic-hero-section {
+    padding: 0.2rem 0.75rem 0.25rem;
+  }
+
+  .avatar-comic-ring {
+    width: 80px;
+    height: 80px;
+  }
+
+  .halftone-avatar-burst {
+    width: 90px;
+    height: 90px;
+  }
+
+  .comic-brand-title {
+    font-size: 2.1rem;
+  }
+
+  .comic-btn {
+    padding: 0.38rem 0.95rem;
+    font-size: 0.98rem;
+  }
+
+  .chapter-intro {
+    display: none;
+  }
+
+  .social-comic-badge {
+    width: 32px;
+    height: 32px;
+  }
+
+  .to-be-continued-ribbon {
+    padding: 0.3rem 0.9rem;
+    font-size: 0.98rem;
   }
 }
