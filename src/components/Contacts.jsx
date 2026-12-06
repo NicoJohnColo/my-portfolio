@@ -73,10 +73,16 @@ const Contacts = () => {
               <div className="channel-comic-card">
                 <span className="channel-icon">📧</span>
                 <div className="channel-info">
-                  <span className="channel-label">ELECTRONIC MAIL</span>
-                  <a href="mailto:nicojohncolo26@gmail.com" className="channel-link">
-                    nicojohncolo26@gmail.com
-                  </a>
+                  <span className="channel-label">EMAIL &amp; DIRECT LINE</span>
+                  <div className="channel-links-inline">
+                    <a href="mailto:nicojohncolo26@gmail.com" className="channel-link">
+                      nicojohncolo26@gmail.com
+                    </a>
+                    <span className="channel-sep" aria-hidden="true">&bull;</span>
+                    <a href="tel:+639467089631" className="channel-link">
+                      +63 946 708 9631
+                    </a>
+                  </div>
                 </div>
               </div>
 
@@ -132,6 +138,14 @@ const Contacts = () => {
                   className="social-pill instagram"
                 >
                   <span>INSTAGRAM &#8599;</span>
+                </a>
+                <a
+                  href="/resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-pill"
+                >
+                  <span>RESUME &#8599;</span>
                 </a>
               </div>
             </div>

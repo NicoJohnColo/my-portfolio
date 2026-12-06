@@ -34,29 +34,40 @@ describe('Projects section', () => {
     });
   });
 
-  test('renders CIT MedConnect+, BookBud, and ContextSwitch without SOAR or Vocaboo', () => {
+  test('renders all five featured projects without SOAR or Vocaboo', () => {
     render(<Projects />);
 
     expect(screen.getByText('CIT MedConnect+')).toBeInTheDocument();
     expect(screen.getByText('BookBud')).toBeInTheDocument();
     expect(screen.getByText('ContextSwitch')).toBeInTheDocument();
+    expect(screen.getByText('Mactan Newtown 360°')).toBeInTheDocument();
+    expect(screen.getByText('EventRegister')).toBeInTheDocument();
 
     expect(screen.queryByText(/SOAR/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Vocaboo/i)).not.toBeInTheDocument();
   });
 
-  test('renders PDF modal buttons and GitHub links for all three projects', () => {
+  test('renders PDF modal buttons, screen gallery, video trigger, GitHub links, and Figma link', () => {
     render(<Projects />);
 
     const pdfButtons = screen.getAllByRole('button', { name: /PDF 📄/i });
     expect(pdfButtons).toHaveLength(3);
 
+    expect(screen.getByRole('button', { name: /SCREENS 🖼️/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /VIDEO 🎬/i })).toBeInTheDocument();
+
     const codeLinks = screen.getAllByRole('link', { name: /CODE/i });
     expect(codeLinks.map((a) => a.getAttribute('href'))).toEqual([
       'https://github.com/NicoJohnColo/Cit-MedConnect-',
       'https://github.com/NicoJohnColo/IT342-Colo-BookBud',
-      'https://github.com/NicoJohnColo/ContextSwitch'
+      'https://github.com/NicoJohnColo/ContextSwitch',
+      'https://github.com/NicoJohnColo/event-registration-qr-checkin'
     ]);
+
+    expect(screen.getByRole('link', { name: /FIGMA/i })).toHaveAttribute(
+      'href',
+      'https://www.figma.com/design/VFhCD1yn9Fua4shd2uVpS5/NicoJohn_Colo_UI-UX_Challenge?node-id=3-7989&t=GjLOBE7bFc9NPrl8-1'
+    );
   });
 
   test('filters projects by category tab', () => {
@@ -65,7 +76,9 @@ describe('Projects section', () => {
     fireEvent.click(screen.getByRole('tab', { name: /Full-Stack/i }));
     expect(screen.getByText('CIT MedConnect+')).toBeInTheDocument();
     expect(screen.getByText('BookBud')).toBeInTheDocument();
+    expect(screen.getByText('EventRegister')).toBeInTheDocument();
     expect(screen.queryByText('ContextSwitch')).not.toBeInTheDocument();
+    expect(screen.queryByText('Mactan Newtown 360°')).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('tab', { name: /Mobile & Web/i }));
     expect(screen.getByText('BookBud')).toBeInTheDocument();
@@ -74,6 +87,10 @@ describe('Projects section', () => {
     fireEvent.click(screen.getByRole('tab', { name: /Front-End/i }));
     expect(screen.getByText('ContextSwitch')).toBeInTheDocument();
     expect(screen.queryByText('BookBud')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('tab', { name: /UI\/UX Design/i }));
+    expect(screen.getByText('Mactan Newtown 360°')).toBeInTheDocument();
+    expect(screen.queryByText('ContextSwitch')).not.toBeInTheDocument();
   });
 
   test('opens and closes minimal brief modal', () => {
@@ -119,6 +136,42 @@ describe('Projects section', () => {
 
     // Close modal
     fireEvent.click(screen.getByRole('button', { name: /Close PDF modal/i }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  test('opens Mactan Newtown 360° UI screen gallery, navigates screens, and closes', () => {
+    render(<Projects />);
+
+    fireEvent.click(screen.getByRole('button', { name: /SCREENS 🖼️/i }));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(screen.getByText('Screen 1 / 12')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Next screen/i }));
+    expect(screen.getByText('Screen 2 / 12')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Floor Plan' }));
+    expect(screen.getByText('Screen 6 / 12')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Close screen gallery modal/i }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  test('opens EventRegister video walkthrough modal with live links and closes', () => {
+    render(<Projects />);
+
+    fireEvent.click(screen.getByRole('button', { name: /VIDEO 🎬/i }));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(screen.getByLabelText(/EventRegister walkthrough video/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /LIVE APP/i })).toHaveAttribute(
+      'href',
+      'https://event-registration-qr-checkin.onrender.com'
+    );
+    expect(screen.getByRole('link', { name: /DRIVE VIDEO/i })).toHaveAttribute(
+      'href',
+      'https://drive.google.com/file/d/14x25ZTbarMi-DhkukDmiBo9hg7eeSF0C/view?usp=sharing'
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Close video modal/i }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });

@@ -131,13 +131,18 @@
   letter-spacing: 0.06em;
   color: #111111;
   outline: none;
-  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .comic-github-section .comic-filter-btn:hover {
-  transform: translateY(-1px);
   background-color: #FFE600;
+  transform: translate(-1px, -1.5px);
   box-shadow: 3px 3px 0px #111111;
+}
+
+.comic-github-section .comic-filter-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #111111;
 }
 
 .comic-github-section .comic-filter-btn:focus-visible {
@@ -149,7 +154,6 @@
   background-color: #FF2E63;
   color: #FFFFFF;
   box-shadow: 2.5px 2.5px 0px #111111;
-  transform: translateY(-1px) rotate(1deg);
 }
 
 .comic-github-section .filter-star {
@@ -300,12 +304,17 @@
   color: #24292f;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .gh-btn-follow:hover {
   background-color: #f3f4f6;
   border-color: rgba(31, 35, 40, 0.25);
+  transform: translateY(-1px);
+}
+
+.gh-btn-follow:active {
+  transform: translateY(1px);
 }
 
 .gh-octicon {
@@ -520,6 +529,13 @@
   gap: 6px;
   min-height: 86px;
   box-sizing: border-box;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.gh-repo-card:hover {
+  transform: translateY(-2px);
+  border-color: #0969da;
+  box-shadow: 0 4px 12px rgba(9, 105, 218, 0.08);
 }
 
 .gh-repo-card-top {
@@ -653,27 +669,61 @@
   .gh-pinned-grid {
     grid-template-columns: 1fr;
   }
-  
+
+  .gh-pinned-grid > * {
+    min-width: 0;
+  }
+
   .comic-github-section {
     height: auto;
-    min-height: calc(100vh - 78px);
+    min-height: calc(100vh - 64px);
     max-height: none;
     overflow-y: visible;
+    padding: 1.5rem 0.85rem 4.5rem;
+  }
+
+  .comic-github-container,
+  .gh-real-card-wrapper,
+  .gh-calendar-container {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
   .gh-real-card-wrapper {
     max-height: none;
   }
+
+  .gh-heatmap-scroll-area {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
 @media (max-width: 600px) {
+  .comic-github-section {
+    padding: 1.25rem 0.7rem 4.5rem;
+  }
+
+  .gh-real-card-wrapper {
+    padding: 0.85rem;
+  }
+
+  .gh-calendar-container {
+    padding: 0.65rem;
+  }
+
   .gh-identity-left {
     flex-direction: column;
     align-items: flex-start;
+    min-width: 0;
   }
-  
+
   .gh-identity-actions {
     width: 100%;
-    justify-content: space-between;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 0.45rem;
   }
 }

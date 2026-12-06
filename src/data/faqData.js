@@ -20,9 +20,12 @@ export const FAQ_ITEMS = [
     icon: '🦸',
     question: 'Who is Nico John Colo?',
     answer:
-      "I'm Nico John G. Colo, a creative developer, UI specialist and Agile Scrum Master. I love building end-to-end digital solutions, from clean code and intuitive interfaces to managing a project from concept to delivery.",
-    keywords: ['who', 'about', 'yourself', 'introduce', 'introduction', 'background', 'bio', 'tell me about'],
-    actions: [{ label: 'READ MY STORY', type: 'nav', target: 'about' }],
+      "I'm Nico John G. Colo, a 4th-year BSIT developer, UI designer, and Scrum Master from CIT-U. I also led the Vocaboo research to Okayama, Japan, earning Best Presenter (Paper DE5016, indexed) at ICDTE 2026.",
+    keywords: ['who', 'about', 'yourself', 'introduce', 'introduction', 'background', 'bio', 'tell me about', 'vocaboo', 'japan', 'okayama', 'indexed'],
+    actions: [
+      { label: 'READ MY STORY', type: 'nav', target: 'about' },
+      { label: 'VIEW ICDTE AWARD', type: 'nav', target: 'certificates' }
+    ],
     quick: 'Who is Nico?'
   },
   {
@@ -31,8 +34,8 @@ export const FAQ_ITEMS = [
     icon: '⚡',
     question: 'What is your tech stack?',
     answer:
-      'Front-end: React 19, JavaScript (ES6+), TypeScript, Tailwind CSS and modern vanilla CSS. Back-end: Java Spring Boot and Python Django with RESTful APIs. Data: PostgreSQL and Supabase. I also turn Figma designs into code and work with Git & GitHub daily.',
-    keywords: ['tech', 'stack', 'skills', 'skill', 'technologies', 'technology', 'tools', 'languages', 'language', 'react', 'java', 'python', 'django', 'spring', 'typescript', 'javascript', 'framework', 'frameworks', 'database', 'know'],
+      'Front-end: React JS/19, TypeScript, JavaScript, Flutter, and Figma UI/UX. Back-end & APIs: Java Spring Boot, Python & Django, RESTful APIs, ServiceNow. Data & QA: PostgreSQL, MySQL/SQL, Software Testing & QA, and AI Tools & Prompt Engineering.',
+    keywords: ['tech', 'stack', 'skills', 'skill', 'technologies', 'technology', 'tools', 'languages', 'language', 'react', 'java', 'python', 'django', 'spring', 'typescript', 'javascript', 'framework', 'frameworks', 'database', 'flutter', 'qa', 'know'],
     actions: [{ label: 'SEE MY ARSENAL', type: 'nav', target: 'about' }],
     quick: 'Tech stack'
   },
@@ -89,8 +92,8 @@ export const FAQ_ITEMS = [
     icon: '🎓',
     question: 'What is your educational background?',
     answer:
-      "I'm a 4th-year BSIT student at Cebu Institute of Technology – University (CIT-U).",
-    keywords: ['education', 'educational', 'school', 'university', 'college', 'study', 'studying', 'student', 'degree', 'bsit', 'course', 'graduate', 'graduation', 'cit'],
+      "I'm a 4th-year BSIT student (2023–2027) at Cebu Institute of Technology – University (CIT-U), Dean's List (2025) honoree, and Best Presenter at ICDTE 2026.",
+    keywords: ['education', 'educational', 'school', 'university', 'college', 'study', 'studying', 'student', 'degree', 'bsit', 'course', 'graduate', 'graduation', 'cit', 'dean', 'icdte', 'award'],
     actions: [{ label: 'CERTIFICATES', type: 'nav', target: 'certificates' }],
     quick: null
   },
@@ -100,8 +103,8 @@ export const FAQ_ITEMS = [
     icon: '📧',
     question: 'How can I contact you?',
     answer:
-      `Email me at ${CONTACT_EMAIL} or use the contact form. I aim to reply within 24 hours. You can also find me on GitHub, LinkedIn and Instagram.`,
-    keywords: ['contact', 'email', 'mail', 'reach', 'message', 'touch', 'talk', 'connect', 'linkedin', 'instagram', 'social', 'socials', 'dm', 'respond', 'reply', 'response'],
+      `Email me at ${CONTACT_EMAIL}, call/text +63 946 708 9631, or use the contact form. I aim to reply within 24 hours. You can also connect via GitHub, LinkedIn, or Instagram.`,
+    keywords: ['contact', 'email', 'mail', 'phone', 'mobile', 'number', 'call', 'reach', 'message', 'touch', 'talk', 'connect', 'linkedin', 'instagram', 'social', 'socials', 'dm', 'respond', 'reply', 'response'],
     actions: [
       { label: 'OPEN CONTACT FORM', type: 'nav', target: 'contacts' },
       { label: 'EMAIL ME', type: 'link', target: `mailto:${CONTACT_EMAIL}` }
@@ -143,16 +146,20 @@ const CHAT_EXTRAS = [
   },
   {
     id: 'projects',
-    answer: "Nico's featured missions live in the Projects chapter — including CIT MedConnect+, BookBud, and ContextSwitch, each with a Product Showcase PDF and source repository. Take a look!",
-    keywords: ['project', 'projects', 'portfolio', 'work', 'works', 'demo', 'demos', 'showcase', 'built', 'case study', 'examples', 'medconnect', 'bookbud', 'contextswitch'],
+    answer: "Nico's featured work lives in the Projects chapter — CIT MedConnect+, BookBud, ContextSwitch, Mactan Newtown 360°, and EventRegister (live QR check-in app with a full video walkthrough). Take a look!",
+    keywords: ['project', 'projects', 'portfolio', 'work', 'works', 'demo', 'demos', 'showcase', 'built', 'case study', 'examples', 'medconnect', 'bookbud', 'contextswitch', 'figma', 'redesign', 'mactan', 'challenge', 'event', 'eventregister', 'qr', 'video'],
     actions: [{ label: 'VIEW PROJECTS', type: 'nav', target: 'projects' }],
     quick: 'Projects'
   },
   {
     id: 'certificates',
-    answer: 'Certificates and achievements are collected in their own chapter. Check them out!',
-    keywords: ['certificate', 'certificates', 'certification', 'certifications', 'certified', 'achievement', 'achievements', 'award', 'awards', 'credentials'],
-    actions: [{ label: 'VIEW CERTIFICATES', type: 'nav', target: 'certificates' }]
+    answer:
+      'Top honor: Certificate of Best Presentation at ICDTE 2026 in Okayama, Japan for our indexed Vocaboo paper (DE5016), plus verified credentials from AWS Academy, PMI, IBM, Cisco, and Canva in the Badges chapter!',
+    keywords: ['certificate', 'certificates', 'certification', 'certifications', 'certified', 'achievement', 'achievements', 'award', 'awards', 'credentials', 'icdte', 'japan', 'okayama', 'indexed', 'vocaboo', 'best presenter', 'de5016'],
+    actions: [
+      { label: 'VIEW CERTIFICATES', type: 'nav', target: 'certificates' },
+      { label: 'ICDTE CERTIFICATE ↗', type: 'link', target: '/pdfs/ICDTE_2026_Certificate.pdf' }
+    ]
   },
   {
     id: 'github',

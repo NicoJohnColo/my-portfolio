@@ -111,7 +111,6 @@
   background: #111111;
   clip-path: polygon(50% 0%, 57.61% 11.75%, 69.13% 3.8%, 71.67% 17.57%, 85.36% 14.64%, 82.43% 28.33%, 96.2% 30.87%, 88.25% 42.39%, 100% 50%, 88.25% 57.61%, 96.2% 69.13%, 82.43% 71.67%, 85.36% 85.36%, 71.67% 82.43%, 69.13% 96.2%, 57.61% 88.25%, 50% 100%, 42.39% 88.25%, 30.87% 96.2%, 28.33% 82.43%, 14.64% 85.36%, 17.57% 71.67%, 3.8% 69.13%, 11.75% 57.61%, 0% 50%, 11.75% 42.39%, 3.8% 30.87%, 17.57% 28.33%, 14.64% 14.64%, 28.33% 17.57%, 30.87% 3.8%, 42.39% 11.75%);
   transform: rotate(-10deg);
-  animation: faq-burst-wobble 4s ease-in-out infinite;
 }
 
 .faq-burst::before {
@@ -128,11 +127,6 @@
   font-size: 4.2rem;
   line-height: 1;
   color: #111111;
-}
-
-@keyframes faq-burst-wobble {
-  0%, 100% { transform: rotate(-10deg) scale(1); }
-  50% { transform: rotate(-4deg) scale(1.06); }
 }
 
 /* ---------- List ---------- */
@@ -371,4 +365,68 @@
   .faq-answer-wrap,
   .faq-toggle-icon,
   .faq-number { transition: none; }
+}
+
+
+/* ============================================================
+   Mobile Phone Layout Refinements
+   ============================================================ */
+@media (max-width: 960px) {
+  .comic-faq-section {
+    height: auto;
+    max-height: none;
+    overflow-y: visible;
+    overflow-x: clip;
+    padding: 1.5rem 0.85rem 4.5rem;
+  }
+
+  .comic-faq-container {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .faq-header,
+  .faq-list,
+  .faq-item {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .faq-item:hover {
+    transform: translateY(-1.5px);
+  }
+
+  .faq-item:active {
+    transform: translate(1px, 1px);
+  }
+}
+
+@media (max-width: 600px) {
+  .comic-faq-section {
+    padding: 1.2rem 0.7rem 4.75rem;
+  }
+
+  .faq-question {
+    padding: 0.65rem 0.75rem;
+    gap: 0.65rem;
+  }
+
+  .faq-number {
+    min-width: 32px;
+    font-size: 1rem;
+  }
+
+  .faq-question-text {
+    font-size: 0.96rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .faq-link {
+    max-width: 100%;
+    white-space: normal;
+    text-align: left;
+  }
 }

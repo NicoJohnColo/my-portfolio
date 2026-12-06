@@ -3,6 +3,23 @@ import './Certificate.css';
 
 const CERTIFICATES_DATA = [
   {
+    id: 0,
+    featured: true,
+    badgeTag: 'HONOR #01',
+    category: 'RESEARCH & HONORS',
+    title: 'Best Presentation — ICDTE 2026 (Okayama, Japan)',
+    issuer: '10th Int’l Conf. on Digital Technology in Education',
+    issuerTag: 'ICDTE • JAPAN',
+    issuerColor: '#0F4C81',
+    date: 'OCT 30 – NOV 1, 2026 • PAPER DE5016 (INDEXED)',
+    description:
+      'Awarded Best Presentation in Okayama, Japan for our indexed Vocaboo paper translating Cebuano mother-tongue education into an adaptive vocabulary platform.',
+    skills: ['Best Presenter', 'Okayama, Japan', 'Vocaboo Research', 'Indexed DE5016'],
+    imageUrl: '/icdte-2026-certificate.png',
+    credentialUrl: '/pdfs/ICDTE_2026_Certificate.pdf',
+    verified: true
+  },
+  {
     id: 1,
     badgeTag: 'BADGE #01',
     category: 'CLOUD & AI',
@@ -33,8 +50,23 @@ const CERTIFICATES_DATA = [
     verified: true
   },
   {
-    id: 3,
+    id: 16,
     badgeTag: 'BADGE #03',
+    category: 'CLOUD & AI',
+    title: 'AWS Academy Graduate - Cloud Architecting',
+    issuer: 'Amazon Web Services (AWS)',
+    issuerTag: 'AWS ACADEMY',
+    issuerColor: '#FF9900',
+    date: 'OFFICIAL AWS ISSUED • VERIFIED',
+    description: 'Validates expertise designing resilient, scalable, and highly available cloud architectures on AWS using core compute, storage, VPC networking, and serverless patterns.',
+    skills: ['Cloud Architecting', 'AWS Solutions', 'VPC Networking', 'High Availability', 'Cloud Security'],
+    imageUrl: 'https://images.credly.com/images/fcafd0c9-42da-4703-a191-0c397203dc1b/linkedin_thumb_blob',
+    credentialUrl: 'https://www.credly.com/badges/075181bd-852c-4356-b691-f21235a77ed9/public_url',
+    verified: true
+  },
+  {
+    id: 3,
+    badgeTag: 'BADGE #04',
     category: 'PROJECT MANAGEMENT',
     title: 'Generative AI Overview for Project Managers',
     issuer: 'Project Management Institute (PMI)',
@@ -49,7 +81,7 @@ const CERTIFICATES_DATA = [
   },
   {
     id: 4,
-    badgeTag: 'BADGE #04',
+    badgeTag: 'BADGE #05',
     category: 'PROJECT MANAGEMENT',
     title: 'Fundamentals of Predictive Project Management',
     issuer: 'Project Management Institute (PMI)',
@@ -64,7 +96,7 @@ const CERTIFICATES_DATA = [
   },
   {
     id: 5,
-    badgeTag: 'BADGE #05',
+    badgeTag: 'BADGE #06',
     category: 'UI/UX & DESIGN',
     title: 'Enterprise Design Thinking Practitioner',
     issuer: 'IBM SkillsBuild',
@@ -79,7 +111,7 @@ const CERTIFICATES_DATA = [
   },
   {
     id: 6,
-    badgeTag: 'BADGE #06',
+    badgeTag: 'BADGE #07',
     category: 'PROJECT MANAGEMENT',
     title: 'Project Management Fundamentals',
     issuer: 'IBM SkillsBuild',
@@ -94,7 +126,7 @@ const CERTIFICATES_DATA = [
   },
   {
     id: 7,
-    badgeTag: 'BADGE #07',
+    badgeTag: 'BADGE #08',
     category: 'PROJECT MANAGEMENT',
     title: 'Agile Explorer',
     issuer: 'IBM SkillsBuild',
@@ -109,7 +141,7 @@ const CERTIFICATES_DATA = [
   },
   {
     id: 8,
-    badgeTag: 'BADGE #08',
+    badgeTag: 'BADGE #09',
     category: 'CLOUD & AI',
     title: 'Artificial Intelligence Fundamentals',
     issuer: 'IBM SkillsBuild',
@@ -124,7 +156,7 @@ const CERTIFICATES_DATA = [
   },
   {
     id: 9,
-    badgeTag: 'BADGE #09',
+    badgeTag: 'BADGE #10',
     category: 'SECURITY & DEVOPS',
     title: 'Cybersecurity Fundamentals',
     issuer: 'IBM SkillsBuild',
@@ -139,7 +171,7 @@ const CERTIFICATES_DATA = [
   },
   {
     id: 10,
-    badgeTag: 'BADGE #10',
+    badgeTag: 'BADGE #11',
     category: 'UI/UX & DESIGN',
     title: 'Graphic Design Essentials',
     issuer: 'Canva Design School',
@@ -154,7 +186,7 @@ const CERTIFICATES_DATA = [
   },
   {
     id: 11,
-    badgeTag: 'BADGE #11',
+    badgeTag: 'BADGE #12',
     category: 'SECURITY & DEVOPS',
     title: 'Linux Unhatched',
     issuer: 'Cisco & NDG',
@@ -169,7 +201,7 @@ const CERTIFICATES_DATA = [
   },
   {
     id: 12,
-    badgeTag: 'BADGE #12',
+    badgeTag: 'BADGE #13',
     category: 'PROFESSIONAL SKILLS',
     title: 'English for IT 2',
     issuer: 'Cisco & OpenEDG',
@@ -184,7 +216,7 @@ const CERTIFICATES_DATA = [
   },
   {
     id: 13,
-    badgeTag: 'BADGE #13',
+    badgeTag: 'BADGE #14',
     category: 'PROFESSIONAL SKILLS',
     title: 'English for IT 1',
     issuer: 'Cisco & OpenEDG',
@@ -199,7 +231,7 @@ const CERTIFICATES_DATA = [
   },
   {
     id: 14,
-    badgeTag: 'BADGE #14',
+    badgeTag: 'BADGE #15',
     category: 'PROFESSIONAL SKILLS',
     title: 'Create Digital Content, Communicate & Collaborate Online',
     issuer: 'Cisco & OpenEDG',
@@ -214,7 +246,7 @@ const CERTIFICATES_DATA = [
   },
   {
     id: 15,
-    badgeTag: 'BADGE #15',
+    badgeTag: 'BADGE #16',
     category: 'PROFESSIONAL SKILLS',
     title: 'Lifelong Professional Skills',
     issuer: 'IBM SkillsBuild',
@@ -231,6 +263,7 @@ const CERTIFICATES_DATA = [
 
 const CATEGORIES = [
   'ALL',
+  'RESEARCH & HONORS',
   'CLOUD & AI',
   'PROJECT MANAGEMENT',
   'UI/UX & DESIGN',
@@ -308,11 +341,11 @@ const Certificates = () => {
     setIsDragging(false);
   };
 
-  // Switch category and scroll to front
+  // Switch category and reset horizontal scroll cleanly without jumping
   const handleCategoryChange = (cat) => {
     setActiveCategory(cat);
     if (trackRef.current) {
-      trackRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+      trackRef.current.scrollTo({ left: 0, behavior: 'auto' });
     }
   };
 
@@ -332,7 +365,7 @@ const Certificates = () => {
         <div className="comic-section-header">
           <div className="comic-header-badge">
             <span className="badge-issue">TROPHY VAULT</span>
-            <span className="badge-rule">15 OFFICIAL MERITS &bull; 100% VERIFIED</span>
+            <span className="badge-rule">{CERTIFICATES_DATA.length} OFFICIAL MERITS &bull; ICDTE 2026 JAPAN HONOREE</span>
           </div>
 
           <h2 className="comic-section-title">
@@ -408,7 +441,10 @@ const Certificates = () => {
           {filteredCertificates.map((cert) => {
             const hasImgError = imgErrors[cert.id];
             return (
-              <div key={cert.id} className="comic-certificate-card-horizontal">
+              <div
+                key={cert.id}
+                className={`comic-certificate-card-horizontal ${cert.featured ? 'is-featured' : ''}`}
+              >
                 {/* Header Ribbon */}
                 <div className="cert-card-header">
                   <div className="cert-header-left">
@@ -420,7 +456,9 @@ const Certificates = () => {
                       {cert.issuerTag}
                     </span>
                   </div>
-                  <span className="cert-verified-stamp">&#10003; VERIFIED</span>
+                  <span className="cert-verified-stamp">
+                    {cert.featured ? '★ BEST PRESENTER' : '✓ VERIFIED'}
+                  </span>
                 </div>
 
                 {/* Certificate Body */}
@@ -441,7 +479,6 @@ const Certificates = () => {
                         src={cert.imageUrl} 
                         alt={`${cert.title} official badge`}
                         className="cert-real-badge-img-large"
-                        loading="lazy"
                         onError={() => handleImageError(cert.id)}
                       />
                     ) : (
@@ -477,7 +514,7 @@ const Certificates = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <span>VERIFY CREDENTIAL &#8599;</span>
+                      <span>{cert.featured ? 'VIEW CERTIFICATE ↗' : 'VERIFY CREDENTIAL ↗'}</span>
                     </a>
                   </div>
                 </div>

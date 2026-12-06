@@ -135,16 +135,16 @@
   background-color: #FFFFFF;
   color: #111111;
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   letter-spacing: 0.05em;
   border: 2px solid #111111;
   box-shadow: 2px 2px 0px #111111;
-  padding: 0.25rem 0.65rem;
+  padding: 0.2rem 0.54rem;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  gap: 0.32rem;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
 .cert-nav-controls {
@@ -156,15 +156,19 @@
 
 .cert-filter-pill:hover {
   background-color: #FFF275;
-  transform: translateY(-1px);
-  box-shadow: 2.5px 2.5px 0px #111111;
+  transform: translate(-1px, -1.5px);
+  box-shadow: 3px 3px 0px #111111;
+}
+
+.cert-filter-pill:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #111111;
 }
 
 .cert-filter-pill.active {
   background-color: #00C2FF;
   color: #FFFFFF;
-  transform: translate(-1px, -1px);
-  box-shadow: 2.5px 2.5px 0px #111111;
+  box-shadow: 3px 3px 0px #111111;
 }
 
 .filter-pill-count {
@@ -194,14 +198,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.15s ease;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
   user-select: none;
 }
 
 .comic-arrow-btn:hover:not(:disabled) {
   background-color: #00C2FF;
   color: #FFFFFF;
-  transform: translate(-1px, -1px);
+  transform: translate(-1px, -1.5px);
   box-shadow: 3px 3px 0px #111111;
 }
 
@@ -226,9 +230,8 @@
   display: flex;
   flex-direction: row;
   gap: 1.5rem;
-  overflow-x: auto;
+  overflow-x: scroll;
   overflow-y: hidden;
-  scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   padding: 0.5rem 0.4rem 1.1rem 0.4rem;
   width: 100%;
@@ -237,6 +240,7 @@
   cursor: grab;
   outline: none;
   align-items: stretch;
+  scrollbar-gutter: stable;
 }
 
 .comic-certificates-horizontal-track.is-dragging {
@@ -279,16 +283,38 @@
   flex-direction: column;
   flex: 0 0 340px;
   width: 340px;
-  min-height: 430px;
-  scroll-snap-align: start;
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  height: 430px;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
   overflow: hidden;
   box-sizing: border-box;
 }
 
 .comic-certificate-card-horizontal:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2.5px);
   box-shadow: 6px 6px 0px #111111;
+}
+
+.comic-certificate-card-horizontal.is-featured {
+  border-color: #111111;
+  box-shadow: 5px 5px 0px #FF2E63;
+}
+
+.comic-certificate-card-horizontal.is-featured .cert-card-header {
+  background-color: #0F4C81;
+}
+
+.comic-certificate-card-horizontal.is-featured .cert-verified-stamp {
+  background-color: #FFE600;
+  color: #111111;
+  border-color: #111111;
+}
+
+.comic-certificate-card-horizontal.is-featured .cert-card-body {
+  background-color: #FFFDF4;
+}
+
+.comic-certificate-card-horizontal.is-featured .cert-emblem-showcase-box {
+  background-color: #FFFFFF;
 }
 
 /* Card Header Ribbon */
@@ -393,8 +419,8 @@
 }
 
 .comic-certificate-card-horizontal:hover .cert-real-badge-img-large {
-  transform: scale(1.08) translateY(-2px);
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.22));
+  transform: scale(1.03);
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2));
 }
 
 .cert-fallback-icon-large {
@@ -419,7 +445,8 @@
 }
 
 .comic-certificate-card-horizontal:hover .canva-custom-badge-large {
-  transform: scale(1.08) translateY(-2px);
+  transform: scale(1.03);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.16));
 }
 
 .canva-gradient-disc-large {
@@ -462,12 +489,12 @@
   right: 13px;
   color: #FFE600;
   font-size: 1.05rem;
-  animation: pulse 1.8s infinite;
 }
 
 /* Issuer & Title */
 .cert-meta-info {
   margin-bottom: 0.05rem;
+  min-height: 3.9rem;
   flex-shrink: 0;
 }
 
@@ -507,6 +534,7 @@
 .comic-certificate-card-horizontal .cert-description {
   font-size: 0.78rem;
   line-height: 1.36;
+  height: 2.72em;
   color: #334155;
   margin: 0;
   display: -webkit-box;
@@ -516,13 +544,15 @@
   flex-shrink: 0;
 }
 
-/* Skills Pills (Unclipped & Space Maximized) */
+/* Skills Pills (Uniform height across all badge categories) */
 .comic-certificate-card-horizontal .cert-skills-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 0.28rem;
   margin-bottom: 0.25rem;
   align-content: flex-start;
+  height: 2.9rem;
+  overflow: hidden;
   flex-shrink: 0;
 }
 
@@ -559,15 +589,20 @@
   box-shadow: 2.5px 2.5px 0px #111111;
   font-family: 'Bebas Neue', sans-serif;
   letter-spacing: 0.06em;
-  transition: all 0.15s ease;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
   line-height: 1.2;
 }
 
 .comic-certificate-card-horizontal .cert-btn:hover {
   background-color: #00C2FF;
   color: #FFFFFF;
-  transform: translate(-1.5px, -1.5px);
+  transform: translate(-1px, -1.5px);
   box-shadow: 3.5px 3.5px 0px #111111;
+}
+
+.comic-certificate-card-horizontal .cert-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #111111;
 }
 
 /* Paper Crease Effect */
@@ -658,12 +693,15 @@
     min-height: calc(100vh - 64px);
     max-height: none;
     overflow-y: visible;
-    padding: 1.25rem 0.85rem 3rem;
+    overflow-x: clip;
+    padding: 1.35rem 0.85rem 4.5rem;
   }
 
   .comic-certificates-container {
     height: auto;
     min-height: 0;
+    min-width: 0;
+    max-width: 100%;
     gap: 0.85rem;
   }
 
@@ -684,23 +722,27 @@
   }
 
   .comic-certificates-horizontal-track {
+    max-width: 100%;
+    width: 100%;
     -webkit-overflow-scrolling: touch;
-    padding-bottom: 0.75rem;
+    scroll-snap-type: x mandatory;
+    padding: 0.25rem 0.35rem 0.85rem;
   }
 }
 
 @media (max-width: 600px) {
   .comic-certificates-section {
-    padding: 1rem 0.5rem 3.5rem;
+    padding: 1.1rem 0.65rem 4.5rem;
   }
 
   .comic-certificate-card-horizontal {
-    flex: 0 0 min(310px, 86vw);
-    width: min(310px, 86vw);
+    flex: 0 0 min(300px, 84vw);
+    width: min(300px, 84vw);
+    scroll-snap-align: center;
   }
 
   .comic-certificates-section .comic-section-title {
-    font-size: 1.5rem;
+    font-size: 1.65rem;
   }
 
   .cert-card-body {
@@ -708,10 +750,10 @@
   }
 
   .cert-emblem-showcase-box {
-    height: 120px;
+    height: 112px;
   }
 
   .cert-emblem-img {
-    max-height: 90px;
+    max-height: 84px;
   }
 }

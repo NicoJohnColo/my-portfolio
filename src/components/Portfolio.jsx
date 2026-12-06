@@ -15,7 +15,6 @@ const SECTIONS = ['home', 'about', 'projects', 'github', 'certificates', 'faq', 
 
 const Portfolio = () => {
   const [activeSection, setActiveSection] = useState('home');
-  const [isBookOpen, setIsBookOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isScrolling, setIsScrolling] = useState(false);
   const [isChatOpen, setIsChatOpen] = useState(false);
@@ -41,33 +40,19 @@ const Portfolio = () => {
 
   // Scroll to section - aligns exact section box cleanly below fixed navbar
   const scrollToSection = useCallback((sectionId) => {
-    if (sectionId !== 'home') {
-      setIsBookOpen(true);
+    const element = document.getElementById(sectionId);
+    if (!element) return;
+
+    if (sectionId === 'home') {
+      smoothScrollTo(0);
+    } else {
+      const navOffset = window.innerWidth <= 960 ? 64 : 72;
+      const rect = element.getBoundingClientRect();
+      const targetPosition = Math.max(0, window.pageYOffset + rect.top - navOffset);
+      smoothScrollTo(targetPosition);
     }
-
-    setTimeout(() => {
-      const element = document.getElementById(sectionId);
-      if (!element) return;
-
-      if (sectionId === 'home') {
-        smoothScrollTo(0);
-      } else {
-        const navOffset = window.innerWidth <= 960 ? 64 : 72;
-        const rect = element.getBoundingClientRect();
-        const targetPosition = Math.max(0, window.pageYOffset + rect.top - navOffset);
-        smoothScrollTo(targetPosition);
-      }
-      setActiveSection(sectionId);
-      window.history.pushState(null, '', `#${sectionId}`);
-    }, 80);
-  }, [smoothScrollTo]);
-
-  // Dedicated Close Book Handler (Returns to closed cover state)
-  const handleCloseBook = useCallback(() => {
-    setIsBookOpen(false);
-    smoothScrollTo(0);
-    setActiveSection('home');
-    window.history.pushState(null, '', '#home');
+    setActiveSection(sectionId);
+    window.history.pushState(null, '', `#${sectionId}`);
   }, [smoothScrollTo]);
 
   // Scroll progress calculation
@@ -246,44 +231,37 @@ const Portfolio = () => {
       )}
 
       {/* Sections */}
-      <main className={`portfolio-main ${isBookOpen ? 'book-state-opened' : 'book-state-closed'}`}>
+      <main className="portfolio-main">
         <section id="home" className="portfolio-section">
           <Hero
-            isBookOpen={isBookOpen}
-            onToggleBookOpen={setIsBookOpen}
-            onCloseBook={handleCloseBook}
             onViewWork={() => scrollToSection('projects')}
             onNavigate={scrollToSection}
           />
         </section>
 
-        {isBookOpen && (
-          <>
-            <section id="about" className="portfolio-section">
-              <About />
-            </section>
+        <section id="about" className="portfolio-section">
+          <About />
+        </section>
 
-            <section id="projects" className="portfolio-section">
-              <Projects />
-            </section>
+        <section id="projects" className="portfolio-section">
+          <Projects />
+        </section>
 
-            <section id="github" className="portfolio-section">
-              <GithubActivity />
-            </section>
+        <section id="github" className="portfolio-section">
+          <GithubActivity />
+        </section>
 
-            <section id="certificates" className="portfolio-section">
-              <Certificates />
-            </section>
+        <section id="certificates" className="portfolio-section">
+          <Certificates />
+        </section>
 
-            <section id="faq" className="portfolio-section">
-              <FAQ onNavigate={scrollToSection} />
-            </section>
+        <section id="faq" className="portfolio-section">
+          <FAQ onNavigate={scrollToSection} />
+        </section>
 
-            <section id="contacts" className="portfolio-section">
-              <Contacts />
-            </section>
-          </>
-        )}
+        <section id="contacts" className="portfolio-section">
+          <Contacts />
+        </section>
       </main>
 
       {/* Nico-Bot Chat Assistant */}

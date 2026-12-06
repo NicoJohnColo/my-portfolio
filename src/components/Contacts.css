@@ -212,11 +212,12 @@
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  transition: transform 0.2s ease;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background-color 0.18s ease;
 }
 
 .channel-comic-card:hover {
-  transform: translateY(-1px);
+  transform: translate(-1px, -1.5px);
+  box-shadow: 2.5px 2.5px 0 #111111;
   background-color: #FFFDF4;
 }
 
@@ -248,6 +249,18 @@
   color: #0099DD;
   text-decoration: none;
   font-size: 0.82rem;
+}
+
+.channel-links-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.45rem;
+}
+
+.channel-sep {
+  color: #94A3B8;
+  font-size: 0.8rem;
 }
 
 .channel-link:hover {
@@ -290,14 +303,19 @@
   padding: 0.22rem 0.65rem;
   color: #111111;
   text-decoration: none;
-  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .social-pill:hover {
   background-color: #FF2E63;
   color: #FFFFFF;
-  transform: translateY(-1px);
+  transform: translate(-1px, -1.5px);
   box-shadow: 2.5px 2.5px 0 #111111;
+}
+
+.social-pill:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #111111;
 }
 
 .social-pill.instagram:hover {
@@ -481,22 +499,86 @@
   }
 
   .comic-contacts-section {
-    padding: 1.25rem 0.75rem 3.5rem;
+    padding: 1.35rem 0.85rem 4.5rem;
     height: auto;
     min-height: calc(100vh - 64px);
     max-height: none;
     overflow-y: visible;
+    overflow-x: clip;
   }
 
   .comic-contacts-container {
     height: auto;
     min-height: 0;
+    min-width: 0;
+    max-width: 100%;
     gap: 1rem;
+  }
+
+  .contacts-dossier-panel {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .contacts-halftone-glow {
+    max-width: 100%;
   }
 
   .direct-channels-list {
     display: grid;
     grid-template-columns: 1fr;
     gap: 0.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .comic-contacts-section {
+    padding: 1.15rem 0.7rem 4.75rem;
+  }
+
+  .contacts-dossier-panel {
+    padding: 0.9rem;
+  }
+
+  .channel-comic-card {
+    padding: 0.65rem 0.75rem;
+    align-items: flex-start;
+  }
+
+  .channel-info {
+    min-width: 0;
+  }
+
+  .channel-links-inline {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.45rem;
+  }
+
+  .channel-link,
+  .channel-value {
+    overflow-wrap: anywhere;
+  }
+
+  .contacts-social-pills {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .console-header-bar {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .comic-dispatch-form input,
+  .comic-dispatch-form textarea {
+    font-size: 16px;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .comic-dispatch-form .comic-btn,
+  .transmission-success-box .comic-btn {
+    width: 100%;
+    justify-content: center;
   }
 }

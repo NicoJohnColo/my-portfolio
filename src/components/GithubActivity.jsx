@@ -22,7 +22,7 @@ const FALLBACK_REPOS = [
   {
     id: 1,
     name: 'my-portfolio',
-    description: 'Personal creative developer portfolio built with React 19, custom CSS origami gatefold, and interactive comic book UI.',
+    description: 'Personal creative developer portfolio built with React 19, comic-book split UI, and interactive PDF project showcases.',
     language: 'JavaScript',
     stargazers_count: 3,
     forks_count: 1,

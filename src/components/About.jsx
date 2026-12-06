@@ -9,9 +9,9 @@ const ATTRIBUTES = [
 ];
 
 const ARSENAL_TAGS = [
-  'React 19', 'JavaScript (ES6+)', 'TypeScript', 'Java Spring Boot',
-  'Python Django', 'Tailwind CSS', 'Vanilla CSS Magic', 'PostgreSQL',
-  'Supabase', 'Figma to Code', 'Git & GitHub', 'RESTful APIs'
+  'React JS', 'TypeScript', 'JavaScript', 'Java Spring Boot',
+  'Python & Django', 'Flutter', 'PostgreSQL', 'MySQL & SQL',
+  'Figma UI/UX', 'RESTful APIs', 'Software QA', 'AI & Prompting'
 ];
 
 const About = () => {
@@ -46,11 +46,18 @@ const About = () => {
           {/* PANEL 1: HERO PROFILE & ORIGIN NARRATIVE                 */}
           {/* ======================================================== */}
           <div className="about-dossier-panel panel-left-profile">
-            <div className="dossier-panel-tag">
-              <span>DOSSIER FILE: #001</span>
+            <div className="about-panel-toprow">
+              <div className="dossier-panel-tag">
+                <span>DOSSIER FILE: #001</span>
+              </div>
+              <span className="about-status-tag">
+                <span className="about-status-dot" aria-hidden="true" />
+                OPEN TO HIRE
+              </span>
             </div>
 
-            <div className="about-avatar-comic-zone">
+            {/* Clean Profile Identity Header */}
+            <div className="about-identity-strip">
               <div className="avatar-comic-border">
                 <img
                   src="/nicohome.png"
@@ -58,52 +65,54 @@ const About = () => {
                   className="about-avatar-img"
                 />
               </div>
+              <div className="about-identity-meta">
+                <h3 className="about-identity-name">Nico John G. Colo</h3>
+                <p className="about-identity-role">Full-Stack Developer &bull; UI/UX &bull; Scrum Master</p>
+                <span className="about-honor-chip">&#9733; ICDTE 2026 Japan Best Presenter</span>
+              </div>
             </div>
 
-            {/* Speech Bubble Quote */}
+            {/* Clean Origin Bio Callout */}
             <div className="about-speech-bubble">
               <p className="about-quote">
-                &ldquo;I'm passionate about building end-to-end digital solutions &mdash; from writing clean, efficient code to designing intuitive user interfaces and managing projects from concept to delivery.&rdquo;
+                Fourth-year BSIT student at CIT-U who prototypes in Figma, builds full-stack apps
+                with React, TypeScript &amp; Spring Boot, and brought our Vocaboo research to
+                Okayama, Japan &mdash; earning Best Presenter (indexed paper DE5016) at ICDTE 2026.
               </p>
-              <div className="about-bubble-tail" />
             </div>
 
             {/* Vitals & Bio Details */}
             <div className="about-vitals-card">
               <div className="vital-row">
-                <strong className="vital-label">FULL NAME:</strong>
-                <span className="vital-value">Nico John G. Colo</span>
+                <strong className="vital-label">EDUCATION</strong>
+                <span className="vital-value">4th Year BSIT (2023&ndash;2027) &bull; CIT-U</span>
               </div>
               <div className="vital-row">
-                <strong className="vital-label">SPECIALTY:</strong>
-                <span className="vital-value">Project Management &bull; Full Stack &bull; UI/UX</span>
+                <strong className="vital-label">HONORS</strong>
+                <span className="vital-value">Dean&rsquo;s List (2025) &bull; ICDTE 2026 Best Presenter (Japan)</span>
               </div>
               <div className="vital-row">
-                <strong className="vital-label">EDUCATION:</strong>
-                <span className="vital-value">4th Year BSIT &bull; Cebu Institute of Technology &ndash; University (CIT-U)</span>
+                <strong className="vital-label">BASE OF OPS</strong>
+                <span className="vital-value">Cebu City, Central Visayas, Philippines</span>
               </div>
               <div className="vital-row">
-                <strong className="vital-label">BASE OF OPS:</strong>
-                <span className="vital-value">Cebu, Central Visayas, Philippines 📍</span>
-              </div>
-              <div className="vital-row">
-                <strong className="vital-label">STATUS:</strong>
-                <span className="vital-value status-active">● Available for Hire &amp; Collaboration</span>
+                <strong className="vital-label">AVAILABILITY</strong>
+                <span className="vital-value status-active">Internships, Junior Dev &amp; Full-Stack Projects</span>
               </div>
             </div>
 
             {/* Action Buttons */}
             <div className="about-cta-cluster">
-              <a 
-                href="/resume.pdf" 
-                target="_blank" 
-                rel="noopener noreferrer" 
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="comic-btn btn-primary-explode"
               >
                 <span>DOWNLOAD RESUME 📄</span>
               </a>
-              <a 
-                href="#contacts" 
+              <a
+                href="#contacts"
                 className="comic-btn btn-secondary-speech"
               >
                 <span>CONTACT NICO ⚡</span>
