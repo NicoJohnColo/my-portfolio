@@ -52,6 +52,8 @@ Each section fits cleanly below the fixed navigation bar with smooth scrolling, 
 
 ```text
 my-portfolio/
+├── docs/
+│   └── NICO_BOT_KNOWLEDGE_BASE.md   # Knowledge base fed into NICO-BOT & Gemini backend
 ├── public/
 │   ├── pdfs/                        # Embedded showcase PDFs & ICDTE 2026 certificate PDF
 │   ├── projects/                    # Project card covers & UI/UX redesign screens
@@ -61,29 +63,35 @@ my-portfolio/
 │   ├── nicohome.png                 # Illustrated hero/profile cutout
 │   ├── pdf.worker.min.js            # Local pdf.js web worker
 │   └── resume.pdf                   # Downloadable developer resume PDF
+├── server/
+│   ├── index.js                     # Express-style HTTP API (/api/chat, /api/contact) & static host
+│   ├── chatService.js               # Gemini chat orchestration & knowledge-base loader
+│   ├── contactService.js            # Contact validation, inbox log & Resend/webhook dispatcher
+│   ├── chatService.test.js          # Server chat service tests
+│   └── contactService.test.js       # Server contact endpoint tests
 ├── src/
-│   ├── components/
-│   │   ├── About.jsx / About.css
-│   │   ├── Certificate.jsx / Certificate.css
-│   │   ├── Chatbot.jsx / Chatbot.css
-│   │   ├── Contacts.jsx / Contacts.css
-│   │   ├── FAQ.jsx / FAQ.css
-│   │   ├── GithubActivity.jsx / GithubActivity.css
-│   │   ├── Hero.jsx / Hero.css
-│   │   ├── PdfShowcaseModal.jsx
-│   │   ├── Portfolio.jsx / Portfolio.css
-│   │   ├── Projects.jsx / Projects.css
-│   │   ├── Projects.test.js
-│   │   ├── ScreenGalleryModal.jsx
-│   │   ├── SectionFit.css           # Viewport-height responsive section sizing
-│   │   └── VideoDemoModal.jsx
+│   ├── app/                         # Top-level app shell, layout CSS, & root render test
+│   ├── sections/                    # Vertical feature slices (Hero, About, Projects,
+│   │   ├── hero/                    # GitHub, Certificates, FAQ, Contacts) with co-located
+│   │   ├── about/                   # styles, static data modules, modals, and tests
+│   │   ├── projects/
+│   │   ├── github/
+│   │   ├── certificates/
+│   │   ├── faq/
+│   │   └── contacts/
+│   ├── features/
+│   │   ├── chatbot/                 # NICO-BOT drawer UI, API client, and tests
+│   │   └── command-palette/         # Ctrl+K / Cmd+K quick-command palette & tests
+│   ├── shared/
+│   │   ├── components/              # Reusable horizontal UI components & SVG icons
+│   │   └── hooks/                   # Shared React hooks (scroll, escape, toast, clipboard)
 │   ├── data/
-│   │   └── faqData.js               # Shared FAQ entries & Nico-Bot quick responses
-│   ├── App.test.js
+│   │   └── faqData.js               # Shared FAQ entries & pre-normalized offline matcher
 │   ├── index.css
 │   ├── index.js
-│   ├── reportWebVitals.js
 │   └── setupTests.js
+├── .env.example
+├── render.yaml
 └── package.json
 ```
 
@@ -103,13 +111,19 @@ npm install
 
 # Start the development server at http://localhost:3000
 npm start
+
+# Start the NICO-BOT backend server (optional, uses fallback if omitted)
+npm run start:server
 ```
 
 ### Other Scripts
 
 ```bash
-# Run unit & component tests once
+# Run client unit & component tests once
 npm test -- --watchAll=false
+
+# Run backend chat service tests
+npm run test:server
 
 # Create an optimized production bundle in build/
 npm run build

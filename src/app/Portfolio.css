@@ -1,0 +1,1352 @@
+/* ============================================
+   FILE: src/components/Portfolio.css
+   PREMIUM NAVIGATION SYSTEM - ALWAYS VISIBLE
+   ============================================ */
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.portfolio-container {
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Interactive Pointer Cursor for Clickable Elements */
+a,
+button,
+[role="button"],
+.comic-navbar-logo,
+.nav-btn,
+.comic-btn,
+.comic-filter-btn,
+.comic-card-btn,
+.social-pill,
+.arsenal-sticker,
+.cert-btn,
+.submit-btn,
+.back-to-top,
+.comic-project-card {
+  cursor: pointer;
+}
+
+input,
+textarea {
+  cursor: text;
+}
+
+.portfolio-main {
+  position: relative;
+  margin-top: 60px;
+}
+
+/* Every chapter fills cleanly below the compact navbar without clipping */
+.portfolio-section {
+  position: relative;
+  height: auto;
+  min-height: calc(100vh - 60px);
+  max-height: none;
+  overflow: visible;
+  scroll-margin-top: 60px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.portfolio-section > * {
+  flex: 1 0 auto;
+}
+
+/* ============================================
+   Scroll Appear & Disappear Section Transitions
+   (Pure opacity on outer section keeps fixed modals & scroll offsets intact;
+    inner focal blocks add a subtle directional vertical depth glide.)
+   ============================================ */
+.portfolio-section {
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portfolio-section.section-above,
+.portfolio-section.section-below {
+  opacity: 0;
+}
+
+.portfolio-section.section-in-view {
+  opacity: 1;
+}
+
+.portfolio-section .hero-poster-frame,
+.portfolio-section .comic-section-header,
+.portfolio-section .about-dossier-panel,
+.portfolio-section .comic-projects-grid,
+.portfolio-section .gh-real-card-wrapper,
+.portfolio-section .cert-filter-and-controls,
+.portfolio-section .comic-certificates-horizontal-track,
+.portfolio-section .faq-header,
+.portfolio-section .faq-list,
+.portfolio-section .contacts-dossier-panel {
+  transition:
+    opacity 0.54s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.54s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portfolio-section.section-in-view .about-dossier-panel,
+.portfolio-section.section-in-view .comic-projects-grid,
+.portfolio-section.section-in-view .gh-real-card-wrapper,
+.portfolio-section.section-in-view .cert-filter-and-controls,
+.portfolio-section.section-in-view .comic-certificates-horizontal-track,
+.portfolio-section.section-in-view .faq-list,
+.portfolio-section.section-in-view .contacts-dossier-panel {
+  transition-delay: 0.07s;
+}
+
+.portfolio-section.section-below .hero-poster-frame,
+.portfolio-section.section-below .comic-section-header,
+.portfolio-section.section-below .about-dossier-panel,
+.portfolio-section.section-below .comic-projects-grid,
+.portfolio-section.section-below .gh-real-card-wrapper,
+.portfolio-section.section-below .cert-filter-and-controls,
+.portfolio-section.section-below .comic-certificates-horizontal-track,
+.portfolio-section.section-below .faq-header,
+.portfolio-section.section-below .faq-list,
+.portfolio-section.section-below .contacts-dossier-panel {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.portfolio-section.section-above .hero-poster-frame,
+.portfolio-section.section-above .comic-section-header,
+.portfolio-section.section-above .about-dossier-panel,
+.portfolio-section.section-above .comic-projects-grid,
+.portfolio-section.section-above .gh-real-card-wrapper,
+.portfolio-section.section-above .cert-filter-and-controls,
+.portfolio-section.section-above .comic-certificates-horizontal-track,
+.portfolio-section.section-above .faq-header,
+.portfolio-section.section-above .faq-list,
+.portfolio-section.section-above .contacts-dossier-panel {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+.portfolio-section.section-in-view .hero-poster-frame,
+.portfolio-section.section-in-view .comic-section-header,
+.portfolio-section.section-in-view .about-dossier-panel,
+.portfolio-section.section-in-view .comic-projects-grid,
+.portfolio-section.section-in-view .gh-real-card-wrapper,
+.portfolio-section.section-in-view .cert-filter-and-controls,
+.portfolio-section.section-in-view .comic-certificates-horizontal-track,
+.portfolio-section.section-in-view .faq-header,
+.portfolio-section.section-in-view .faq-list,
+.portfolio-section.section-in-view .contacts-dossier-panel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 960px) {
+  .portfolio-section {
+    min-height: calc(100vh - 56px);
+    transition-duration: 0.42s;
+  }
+
+  .portfolio-section#projects,
+  .portfolio-section#github,
+  .portfolio-section#certificates,
+  .portfolio-section#faq {
+    min-height: 0;
+  }
+
+  .portfolio-section.section-below .hero-poster-frame,
+  .portfolio-section.section-below .comic-section-header,
+  .portfolio-section.section-below .about-dossier-panel,
+  .portfolio-section.section-below .comic-projects-grid,
+  .portfolio-section.section-below .gh-real-card-wrapper,
+  .portfolio-section.section-below .cert-filter-and-controls,
+  .portfolio-section.section-below .comic-certificates-horizontal-track,
+  .portfolio-section.section-below .faq-header,
+  .portfolio-section.section-below .faq-list,
+  .portfolio-section.section-below .contacts-dossier-panel {
+    transform: translateY(12px);
+  }
+
+  .portfolio-section.section-above .hero-poster-frame,
+  .portfolio-section.section-above .comic-section-header,
+  .portfolio-section.section-above .about-dossier-panel,
+  .portfolio-section.section-above .comic-projects-grid,
+  .portfolio-section.section-above .gh-real-card-wrapper,
+  .portfolio-section.section-above .cert-filter-and-controls,
+  .portfolio-section.section-above .comic-certificates-horizontal-track,
+  .portfolio-section.section-above .faq-header,
+  .portfolio-section.section-above .faq-list,
+  .portfolio-section.section-above .contacts-dossier-panel {
+    transform: translateY(-8px);
+  }
+}
+
+/* ============================================
+   Comic Book Progress Bar
+   ============================================ */
+
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #FF2E63 0%, #FFE600 50%, #00C2FF 100%);
+  z-index: 100;
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  will-change: transform;
+}
+
+/* ============================================
+   Comic Book Navigation Bar (Clean & Slim)
+   ============================================ */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: rgba(255, 253, 249, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  height: 60px;
+  border-bottom: 1.5px solid #111111;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
+  transform: translateY(0);
+}
+
+
+
+.navbar-scrolling {
+  pointer-events: none;
+}
+
+.navbar-scrolling .nav-btn,
+.navbar-scrolling .comic-navbar-logo {
+  pointer-events: auto;
+}
+
+.nav-content {
+  max-width: 1120px;
+  width: 92%;
+  margin: 0 auto;
+  padding: 0.35rem 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* ============================================
+   Comic Logo: NICO JOHN COLO
+   ============================================ */
+
+.comic-navbar-logo {
+  cursor: pointer;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  user-select: none;
+}
+
+.comic-logo-badge {
+  background: #FFE600;
+  border: 1.5px solid #111111;
+  box-shadow: 2px 2px 0px #111111;
+  padding: 0.16rem 0.55rem;
+  transform: rotate(-1deg);
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.42rem;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.comic-navbar-logo:hover .comic-logo-badge {
+  transform: translateY(-1px) rotate(0deg);
+  box-shadow: 3px 3px 0px #111111;
+  background-color: #FFDF00;
+}
+
+.comic-navbar-logo:active .comic-logo-badge {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #111111;
+}
+
+.comic-logo-text {
+  font-family: 'Bangers', cursive;
+  font-size: 1.15rem;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  color: #111111;
+}
+
+.comic-logo-tag {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.09em;
+  color: #FFFFFF;
+  background-color: #FF2E63;
+  padding: 0.04rem 0.32rem;
+  border: 1px solid #111111;
+  line-height: 1.1;
+}
+
+/* ============================================
+   Comic Navigation Menu
+   ============================================ */
+
+.nav-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.nav-cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 0.5rem;
+  background-color: #FFFDF7;
+  color: #111111;
+  border: 1.5px solid #111111;
+  box-shadow: 1.5px 1.5px 0px #111111;
+  border-radius: 3px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nav-cmd-btn:hover {
+  background-color: #FFE600;
+  transform: translateY(-1px);
+  box-shadow: 2px 2px 0px #111111;
+}
+
+.nav-cmd-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-btn {
+  position: relative;
+  padding: 0.28rem 0.68rem;
+  background: transparent;
+  color: #1E293B;
+  border: 1.5px solid transparent;
+  box-shadow: none;
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.07em;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  border-radius: 3px;
+}
+
+.nav-btn-text {
+  position: relative;
+  z-index: 2;
+  transition: color 0.2s ease;
+}
+
+.nav-btn:hover {
+  background-color: #FFF4B8;
+  border-color: #111111;
+  box-shadow: 2px 2px 0px #111111;
+  color: #111111;
+  transform: translateY(-1px);
+}
+
+.nav-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #111111;
+}
+
+/* Active Nav State */
+.nav-btn-active {
+  background-color: #FF2E63 !important;
+  color: #FFFFFF !important;
+  border-color: #111111 !important;
+  box-shadow: 2px 2px 0px #111111 !important;
+}
+
+.nav-btn-active .nav-btn-text {
+  color: #FFFFFF;
+}
+
+.nav-btn-active:hover {
+  background-color: #FF1744 !important;
+  box-shadow: 2.5px 2.5px 0px #111111 !important;
+}
+
+/* Comic Back to Top Button */
+.back-to-top {
+  position: fixed;
+  bottom: 1.4rem;
+  right: 1.4rem;
+  width: 40px;
+  height: 40px;
+  background: #FFE600;
+  border: 2px solid #111111;
+  box-shadow: 2.5px 2.5px 0px #111111;
+  color: #111111;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 40;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(40px);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  outline: none;
+}
+
+.back-to-top:hover {
+  background: #FF2E63;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 3.5px 3.5px 0px #111111;
+}
+
+.back-to-top:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #111111;
+}
+
+.back-to-top-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top svg {
+  transition: transform 0.3s ease;
+}
+
+.back-to-top:hover svg {
+  transform: translateY(-3px);
+}
+
+/* ============================================
+   Performance Optimizations
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .nav-content {
+    padding: 1.5rem 1.5rem;
+  }
+}
+
+/* Desktop hidden elements */
+.comic-mobile-toggle,
+.comic-mobile-backdrop,
+.nav-btn-num {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .navbar {
+    height: 56px;
+  }
+
+  .portfolio-main {
+    margin-top: 56px;
+  }
+
+  .portfolio-section {
+    scroll-margin-top: 56px;
+  }
+  
+  .nav-content {
+    padding: 0.4rem 0.85rem;
+  }
+  
+  .comic-navbar-logo {
+    padding: 0;
+  }
+
+  .comic-logo-badge {
+    padding: 0.2rem 0.55rem;
+  }
+
+  .comic-logo-text {
+    font-size: 1.15rem;
+  }
+
+  .comic-logo-tag {
+    font-size: 0.6rem;
+    padding: 0.02rem 0.28rem;
+  }
+
+  /* Comic Mobile Hamburger Toggle */
+  .comic-mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: #FFE600;
+    color: #111111;
+    border: 2.5px solid #111111;
+    box-shadow: 2.5px 2.5px 0px #111111;
+    padding: 0.35rem 0.65rem;
+    cursor: pointer;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    outline: none;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .comic-mobile-toggle:hover {
+    background: #FF2E63;
+    color: #FFFFFF;
+    transform: translate(-1px, -1px);
+    box-shadow: 3.5px 3.5px 0px #111111;
+  }
+
+  .comic-mobile-toggle:active {
+    transform: translate(1.5px, 1.5px);
+    box-shadow: 1px 1px 0px #111111;
+  }
+
+  .comic-mobile-toggle.active {
+    background: #FF2E63;
+    color: #FFFFFF;
+    box-shadow: 2px 2px 0px #111111;
+  }
+
+  .mobile-toggle-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5px;
+    width: 16px;
+  }
+
+  .mobile-toggle-bars span {
+    display: block;
+    height: 2.5px;
+    background: currentColor;
+    border-radius: 1px;
+    transition: all 0.25s ease;
+  }
+
+  .comic-mobile-toggle.active .mobile-toggle-bars span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+  .comic-mobile-toggle.active .mobile-toggle-bars span:nth-child(2) {
+    opacity: 0;
+  }
+  .comic-mobile-toggle.active .mobile-toggle-bars span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  /* Slide-Down Comic Menu Drawer */
+  .nav-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.nav-cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 0.5rem;
+  background-color: #FFFDF7;
+  color: #111111;
+  border: 1.5px solid #111111;
+  box-shadow: 1.5px 1.5px 0px #111111;
+  border-radius: 3px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nav-cmd-btn:hover {
+  background-color: #FFE600;
+  transform: translateY(-1px);
+  box-shadow: 2px 2px 0px #111111;
+}
+
+.nav-cmd-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+.nav-menu {
+    position: fixed;
+    top: 56px;
+    left: 0;
+    right: 0;
+    background: #FFFDF4;
+    border-bottom: 3.5px solid #111111;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    padding: 0.85rem 1rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    max-height: calc(100vh - 74px);
+    overflow-y: auto;
+    transform: translateY(-130%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+    z-index: 48;
+  }
+
+  .nav-menu.nav-menu-mobile-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-item {
+    width: 100%;
+  }
+
+  .nav-btn {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 0.55rem 0.85rem;
+    font-size: 1.05rem;
+    background: #FFFFFF;
+    border: 2px solid #111111;
+    box-shadow: 2.5px 2.5px 0px #111111;
+  }
+
+  .nav-btn:hover {
+    background: #FFE600;
+    transform: translateX(4px);
+  }
+
+  .nav-btn.nav-btn-active {
+    background: #FF2E63;
+    color: #FFFFFF;
+    border-color: #111111;
+  }
+
+  .nav-btn-num {
+    display: inline-block;
+    background: #FFE600;
+    color: #111111;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    padding: 0.04rem 0.35rem;
+    margin-right: 0.5rem;
+    border: 1.5px solid #111111;
+  }
+
+  .nav-btn.nav-btn-active .nav-btn-num {
+    background: #FFFFFF;
+    color: #FF2E63;
+  }
+
+  /* Backdrop Overlay */
+  .comic-mobile-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    top: 56px;
+    background: rgba(17, 17, 17, 0.45);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    z-index: 45;
+    animation: backdrop-in 0.2s ease;
+  }
+
+  @keyframes backdrop-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .back-to-top {
+    width: 44px;
+    height: 44px;
+    bottom: 1rem;
+    right: 1rem;
+  }
+}
+
+/* ============================================
+   Shared Comic Buttons & Pills
+   ============================================ */
+.comic-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  padding: 0.44rem 0.82rem;
+  border: 1.5px solid #111111;
+  box-shadow: 2px 2px 0px #111111;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  box-sizing: border-box;
+}
+
+.btn-primary-explode {
+  background-color: #FFE600;
+  color: #111111;
+}
+
+.btn-primary-explode:hover {
+  background-color: #FF2E63;
+  color: #FFFFFF;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px #111111;
+}
+
+.btn-secondary-speech {
+  background-color: #FFFFFF;
+  color: #111111;
+}
+
+.btn-secondary-speech:hover {
+  background-color: #00C2FF;
+  color: #111111;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px #111111;
+}
+
+.comic-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #111111;
+}
+
+.comic-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  padding: 0.14rem 0.5rem;
+  border: 1px solid #111111;
+  box-shadow: 1.5px 1.5px 0px #111111;
+  color: #111111;
+  background-color: #FFFFFF;
+}
+
+.comic-pill.yellow {
+  background-color: #FFE600;
+}
+
+/* ============================================
+   Shared Comic Section Headers (Single Source)
+   ============================================ */
+.comic-section-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.comic-header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #FFFFFF;
+  border: 1.5px solid #111111;
+  box-shadow: 2px 2px 0 #111111;
+  padding: 0.12rem 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.badge-issue {
+  background-color: #FF2E63;
+  color: #FFFFFF;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.72rem;
+  padding: 0.03rem 0.34rem;
+  letter-spacing: 0.08em;
+}
+
+.badge-rule {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.07em;
+  color: #111111;
+}
+
+.comic-section-title {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(1.75rem, 2.8vw, 2.2rem);
+  letter-spacing: 0.04em;
+  margin: 0 0 0.25rem;
+  color: #111111;
+  line-height: 1.05;
+}
+
+.title-highlight {
+  color: #FF2E63;
+  text-shadow: 1.5px 1.5px 0 #111111;
+}
+
+.comic-section-subtitle {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #52606D;
+  max-width: 600px;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ============================================
+   Shared Scrollable Tab Strip, Filter Tabs & Chevrons
+   ============================================ */
+.comic-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.42rem;
+  overflow-x: visible;
+}
+
+.comic-filter-btn {
+  background-color: #FFFFFF;
+  border: 1.5px solid #111111;
+  box-shadow: 1.5px 1.5px 0px #111111;
+  padding: 0.24rem 0.72rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.84rem;
+  letter-spacing: 0.06em;
+  color: #111111;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.comic-filter-btn:hover {
+  background-color: #FFE600;
+  transform: translate(-1px, -1px);
+  box-shadow: 2.5px 2.5px 0px #111111;
+}
+
+.comic-filter-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #111111;
+}
+
+.comic-filter-btn.active {
+  background-color: #FF2E63;
+  color: #FFFFFF;
+  box-shadow: 2px 2px 0px #111111;
+}
+
+.filter-star {
+  color: #FFE600;
+  font-size: 0.85rem;
+}
+
+.comic-filter-btn.active .filter-star {
+  color: #FFFFFF;
+}
+
+@media (max-width: 720px) {
+  .comic-filter-tabs {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.45rem;
+    padding: 2px 4px 6px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .comic-filter-btn {
+    padding: 0.3rem 0.65rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+
+.tab-scroll-shell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.tab-scroll-shell.is-scrollable {
+  justify-content: flex-start;
+}
+
+.tab-scroll-track {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.tab-scroll-shell.is-scrollable .tab-scroll-track {
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+}
+
+.tab-scroll-shell.is-scrollable .tab-scroll-track.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+  scroll-behavior: auto;
+}
+
+.tab-scroll-shell.is-scrollable .tab-scroll-track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 4px 6px;
+  scrollbar-width: thin;
+  scrollbar-color: #FFE600 #F1F5F9;
+}
+
+.tab-scroll-shell.is-scrollable .tab-scroll-track > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.tab-scroll-shell.is-scrollable .tab-scroll-track::-webkit-scrollbar {
+  height: 6px;
+  display: block;
+}
+
+.tab-scroll-shell.is-scrollable .tab-scroll-track::-webkit-scrollbar-track {
+  background: #F1F5F9;
+  border: 1px solid #111111;
+}
+
+.tab-scroll-shell.is-scrollable .tab-scroll-track::-webkit-scrollbar-thumb {
+  background: #FFE600;
+  border: 1px solid #111111;
+}
+
+.tab-scroll-shell.is-scrollable .tab-scroll-track::-webkit-scrollbar-thumb:hover {
+  background: #00C2FF;
+}
+
+.tab-scroll-chevron {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FFE600;
+  color: #111111;
+  border: 2px solid #111111;
+  box-shadow: 2px 2px 0px #111111;
+  font-size: 1.15rem;
+  font-weight: 900;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.tab-scroll-chevron:hover:not(:disabled) {
+  background-color: #00C2FF;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 2.5px 2.5px 0px #111111;
+}
+
+.tab-scroll-chevron:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #111111;
+}
+
+.tab-scroll-chevron:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  background-color: #E2E8F0;
+  box-shadow: 1px 1px 0px #111111;
+}
+
+/* Dark modal variant for ScreenGalleryModal / PdfShowcaseModal */
+.tab-scroll-shell.dark.is-scrollable .tab-scroll-track {
+  scrollbar-color: #FF2E63 #1E1E1E;
+}
+
+.tab-scroll-shell.dark.is-scrollable .tab-scroll-track::-webkit-scrollbar-track {
+  background: #1E1E1E;
+  border-color: #333333;
+}
+
+.tab-scroll-shell.dark.is-scrollable .tab-scroll-track::-webkit-scrollbar-thumb {
+  background: #FF2E63;
+  border-color: #111111;
+}
+
+.tab-scroll-shell.dark .tab-scroll-chevron {
+  background-color: #242424;
+  color: #FFFFFF;
+  border: 1.5px solid #525252;
+  box-shadow: none;
+  margin-bottom: 2px;
+}
+
+.tab-scroll-shell.dark .tab-scroll-chevron:hover:not(:disabled) {
+  background-color: #FFE600;
+  color: #111111;
+  border-color: #111111;
+}
+
+.tab-scroll-shell.dark .tab-scroll-chevron:disabled {
+  background-color: #191919;
+  color: #6B7280;
+  border-color: #2E2E2E;
+}
+
+/* ============================================
+   Mobile Phone Navigation & Global Refinements
+   ============================================ */
+.portfolio-container {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+@media (max-width: 960px) {
+  .nav-btn:hover {
+    transform: translateX(2px);
+  }
+
+  .comic-mobile-toggle {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .nav-content {
+    padding: 0.45rem 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .comic-logo-badge {
+    padding: 0.25rem 0.55rem;
+  }
+
+  .comic-logo-text {
+    font-size: 1.08rem;
+  }
+
+  .comic-logo-tag {
+    font-size: 0.68rem;
+  }
+
+  .nav-menu.nav-menu-mobile-open {
+    width: calc(100vw - 1.5rem);
+    max-width: 310px;
+    right: 0.75rem;
+  }
+
+  .back-to-top {
+    bottom: 0.75rem;
+    right: 0.75rem;
+    width: 40px;
+    height: 40px;
+    border-width: 2.5px;
+    box-shadow: 3px 3px 0px #111111;
+  }
+
+  .back-to-top svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .comic-btn {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-content {
+    padding: 0.4rem 0.65rem;
+    min-height: 56px;
+  }
+
+  .comic-logo-text {
+    font-size: 0.96rem;
+  }
+
+  .comic-logo-tag {
+    display: none;
+  }
+
+  .comic-mobile-toggle {
+    padding: 0.3rem 0.55rem;
+    font-size: 0.88rem;
+  }
+
+  .comic-btn {
+    font-size: 0.88rem;
+    padding: 0.48rem 0.75rem;
+  }
+}
+
+/* ============================================
+   Command Palette (Ctrl+K / Cmd+K) & Toast
+   ============================================ */
+.cmd-palette-card {
+  max-width: 560px;
+  width: 94vw;
+  max-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: #FFFFFF;
+}
+
+.cmd-palette-header {
+  background-color: #111111;
+  color: #FFFFFF;
+  padding: 0.55rem 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cmd-palette-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.09em;
+  color: #FFE600;
+}
+
+.cmd-palette-header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.cmd-kbd-hint {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: #CBD5E1;
+  border: 1px solid #475569;
+  padding: 0.04rem 0.35rem;
+  border-radius: 2px;
+}
+
+.cmd-search-wrap {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1.5px solid rgba(17, 17, 17, 0.14);
+  background-color: #FFFDF7;
+}
+
+.cmd-search-input {
+  width: 100%;
+  border: 1.5px solid #111111;
+  border-radius: 3px;
+  padding: 0.48rem 0.72rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  color: #111111;
+  background-color: #FFFFFF;
+  outline: none;
+}
+
+.cmd-search-input:focus {
+  box-shadow: 2px 2px 0px #00C2FF;
+}
+
+.cmd-results-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cmd-empty-row {
+  padding: 1.25rem;
+  text-align: center;
+  font-size: 0.86rem;
+  color: #64748B;
+}
+
+.cmd-result-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.65rem;
+  background-color: #FFFFFF;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  text-align: left;
+  cursor: pointer;
+  color: #111111;
+  font-family: 'Outfit', sans-serif;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.cmd-result-btn.is-selected,
+.cmd-result-btn:hover {
+  background-color: #FFF4B8;
+  border-color: #111111;
+}
+
+.cmd-result-group {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  background-color: #111111;
+  color: #FFE600;
+  padding: 0.05rem 0.35rem;
+  min-width: 60px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.cmd-result-label {
+  flex: 1;
+  font-size: 0.84rem;
+  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cmd-result-hint {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: #475569;
+  flex-shrink: 0;
+}
+
+.comic-toast {
+  position: fixed;
+  bottom: 1.35rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1200;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #111111;
+  color: #FFFFFF;
+  border: 2px solid #FFE600;
+  box-shadow: 3px 3px 0px #111111;
+  border-radius: 4px;
+  padding: 0.45rem 0.75rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  max-width: min(92vw, 420px);
+}
+
+.comic-toast-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #00E676;
+  flex-shrink: 0;
+}
+
+.comic-toast-error .comic-toast-dot {
+  background-color: #FF2E63;
+}
+
+.comic-toast-close {
+  background: transparent;
+  border: none;
+  color: #CBD5E1;
+  cursor: pointer;
+  font-size: 0.82rem;
+  padding: 0 0.15rem;
+}
+
+.comic-toast-close:hover {
+  color: #FFE600;
+}

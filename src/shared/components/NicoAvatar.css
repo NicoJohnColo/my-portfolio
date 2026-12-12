@@ -1,0 +1,80 @@
+/* ============================================================
+   FRAME-BY-FRAME 9-ANGLE SUPERHERO NICO SPRITE COMPONENT
+   ============================================================ */
+
+.nico-sprite-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.nico-sprite-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.nico-sprite-sheet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 300%;
+  height: 300%;
+  max-width: none;
+  max-height: none;
+  display: block;
+  pointer-events: none;
+  /* Frame-by-frame snap: zero transition prevents ghost sliding across neighboring poses */
+  will-change: transform;
+}
+
+/* Circular comic badge variant (NICO-BOT Header & ASK ME Launcher) */
+.nico-sprite-badge {
+  border-radius: 50%;
+  border: 2px solid #111111;
+  box-shadow: 1.5px 1.5px 0 #111111;
+  background: radial-gradient(circle at 50% 72%, #FFE600 0%, #FFE600 48%, #00C2FF 49%);
+  overflow: hidden;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nico-sprite-badge.is-excited {
+  transform: scale(1.07);
+}
+
+.nico-sprite-badge .nico-sprite-viewport {
+  border-radius: 50%;
+}
+
+/* Full Hero cutout variant */
+.nico-sprite-hero {
+  height: clamp(275px, 44vh, 355px);
+  width: auto;
+  aspect-ratio: 1 / 1;
+  max-width: 92%;
+  filter: drop-shadow(3px 3px 0px #111111);
+}
+
+@media (max-width: 960px) {
+  .nico-sprite-hero {
+    height: clamp(165px, 24vh, 210px);
+    max-width: 85%;
+  }
+}
+
+@media (max-width: 600px) {
+  .nico-sprite-hero {
+    height: 176px;
+    max-width: 82%;
+  }
+}
+
+@media (max-width: 420px) {
+  .nico-sprite-hero {
+    height: 168px;
+  }
+}
