@@ -4,7 +4,7 @@ import React from 'react';
  * Memoized mission showcase card for the Projects grid/runway.
  */
 const ProjectCard = ({ project, onOpenBrief, onOpenVideo, onOpenPdf, onOpenGallery }) => (
-  <article className="comic-project-card">
+  <article className={`comic-project-card${project.previewImage ? '' : ' no-preview'}`}>
     <div className="project-card-topbar">
       <span className="project-quest-tag">{project.questNumber}</span>
       <span
@@ -18,29 +18,31 @@ const ProjectCard = ({ project, onOpenBrief, onOpenVideo, onOpenPdf, onOpenGalle
       </span>
     </div>
 
-    <button
-      type="button"
-      className="comic-wireframe-frame"
-      onClick={() => (project.videoUrl ? onOpenVideo(project) : onOpenBrief(project))}
-      aria-label={
-        project.videoUrl
-          ? `Watch walkthrough video for ${project.title}`
-          : `Open mission brief for ${project.title}`
-      }
-    >
-      <img
-        src={project.previewImage}
-        alt={project.previewAlt}
-        className="project-preview-img"
-        loading="lazy"
-        decoding="async"
-      />
-      {project.videoUrl && (
-        <span className="project-video-badge" aria-hidden="true">
-          &#9654; VIDEO DEMO
-        </span>
-      )}
-    </button>
+    {project.previewImage && (
+      <button
+        type="button"
+        className="comic-wireframe-frame"
+        onClick={() => (project.videoUrl ? onOpenVideo(project) : onOpenBrief(project))}
+        aria-label={
+          project.videoUrl
+            ? `Watch walkthrough video for ${project.title}`
+            : `Open mission brief for ${project.title}`
+        }
+      >
+        <img
+          src={project.previewImage}
+          alt={project.previewAlt}
+          className="project-preview-img"
+          loading="lazy"
+          decoding="async"
+        />
+        {project.videoUrl && (
+          <span className="project-video-badge" aria-hidden="true">
+            &#9654; VIDEO DEMO
+          </span>
+        )}
+      </button>
+    )}
 
     <div className="project-card-body">
       <div className="project-heading-group">

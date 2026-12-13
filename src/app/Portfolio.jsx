@@ -15,8 +15,17 @@ import { ArrowUpIcon } from '../shared/components/Icons';
 import usePortfolioScroll from '../shared/hooks/usePortfolioScroll';
 import useEscapeKey from '../shared/hooks/useEscapeKey';
 import useToast from '../shared/hooks/useToast';
-import { PROJECTS_DATA, CATEGORIES } from '../sections/projects/projectsData';
-import { IDENTITY } from '../data/profile';
+import {
+  isSfxEnabled,
+  toggleSfx,
+  playPageTurn,
+  playComicPop,
+  playSheetClose
+} from '../shared/utils/comicSfx';
+import { updateQueryParam } from '../shared/utils/urlParams';
+import { PROJECTS_DATA, ADDITIONAL_MISSIONS, CATEGORIES } from '../sections/projects/projectsData';
+import { getRoleLens } from '../data/roleLenses';
+import { IDENTITY, SOCIAL_PROFILES } from '../data/profile';
 import './SectionFit.css'; // keep last so section-fit overrides win
 
 // Ordered list of book chapters (drives nav, scrolling and keyboard navigation)
@@ -39,6 +48,8 @@ const Portfolio = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isCmdOpen, setIsCmdOpen] = useState(false);
+  const [sfxEnabled, setSfxEnabled] = useState(() => isSfxEnabled());
+  const [activeRole, setActiveRole] = useState('all');
   const [requestedProjectId, setRequestedProjectId] = useState(null);
   const [requestedFilter, setRequestedFilter] = useState(null);
 
@@ -53,12 +64,20 @@ const Portfolio = () => {
     scrollToSection
   } = usePortfolioScroll(SECTIONS);
 
-  // Resolve ?project=<slug|id> and ?filter=<category> deep links on load
+  // Resolve ?project=<slug|id>, ?filter=<category>, and ?role=<lens> deep links on load
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const filterParam = params.get('filter');
     const projectParam = params.get('project');
+    const roleParam = params.get('role');
     let hasProjectRequest = false;
+
+    if (roleParam) {
+      const resolvedLens = getRoleLens(roleParam);
+      if (resolvedLens.id !== 'all') {
+        setActiveRole(resolvedLens.id);
+      }
+    }
 
     if (filterParam) {
       const matchedCategory = CATEGORIES.find(
@@ -72,7 +91,7 @@ const Portfolio = () => {
 
     if (projectParam) {
       const key = projectParam.trim().toLowerCase();
-      const matched = PROJECTS_DATA.find(
+      const matched = [...PROJECTS_DATA, ...ADDITIONAL_MISSIONS].find(
         (p) => (p.slug && p.slug.toLowerCase() === key) || String(p.id) === key
       );
       if (matched) {
@@ -103,35 +122,66 @@ const Portfolio = () => {
     return () => window.removeEventListener('keydown', onGlobalKeyDown);
   }, []);
 
+  const navigateToSection = useCallback(
+    (sectionId) => {
+      playPageTurn();
+      scrollToSection(sectionId);
+    },
+    [scrollToSection]
+  );
+
+  const handleToggleSfx = useCallback(() => {
+    const next = toggleSfx();
+    setSfxEnabled(next);
+    showToast(next ? 'Comic page SFX ON' : 'Comic page SFX muted', 'info');
+  }, [showToast]);
+
   const handleViewProjects = useCallback(() => {
-    scrollToSection('projects');
-  }, [scrollToSection]);
+    navigateToSection('projects');
+  }, [navigateToSection]);
 
   const handleLogoClick = useCallback(() => {
     setMobileMenuOpen(false);
-    scrollToSection('home');
-  }, [scrollToSection]);
+    navigateToSection('home');
+  }, [navigateToSection]);
 
   const handleOpenResume = useCallback(() => {
     setMobileMenuOpen(false);
+    playComicPop();
     setIsResumeOpen(true);
   }, []);
 
-  const handleCloseResume = useCallback(() => setIsResumeOpen(false), []);
-  const handleCloseCmd = useCallback(() => setIsCmdOpen(false), []);
-  const handleOpenChat = useCallback(() => setIsChatOpen(true), []);
+  const handleCloseResume = useCallback(() => {
+    playSheetClose();
+    setIsResumeOpen(false);
+  }, []);
+  const handleCloseCmd = useCallback(() => {
+    playSheetClose();
+    setIsCmdOpen(false);
+  }, []);
+  const handleOpenChat = useCallback(() => {
+    playComicPop();
+    setIsChatOpen(true);
+  }, []);
 
   const handleOpenProjectFromCmd = useCallback(
     (projectId) => {
-      scrollToSection('projects');
+      navigateToSection('projects');
       setRequestedProjectId(projectId);
     },
-    [scrollToSection]
+    [navigateToSection]
   );
 
   const handleProjectRequestHandled = useCallback(() => {
     setRequestedProjectId(null);
     setRequestedFilter(null);
+  }, []);
+
+  const handleSelectRole = useCallback((nextRole) => {
+    const normalized = getRoleLens(nextRole).id;
+    playComicPop();
+    setActiveRole(normalized);
+    updateQueryParam('role', normalized === 'all' ? '' : normalized);
   }, []);
 
   const sectionItems = useMemo(
@@ -141,8 +191,10 @@ const Portfolio = () => {
         content: (
           <Hero
             onViewWork={handleViewProjects}
-            onNavigate={scrollToSection}
+            onNavigate={navigateToSection}
             onOpenResume={handleOpenResume}
+            activeRole={activeRole}
+            onSelectRole={handleSelectRole}
           />
         )
       },
@@ -153,6 +205,8 @@ const Portfolio = () => {
           <Projects
             requestedProjectId={requestedProjectId}
             requestedFilter={requestedFilter}
+            activeRole={activeRole}
+            onSelectRole={handleSelectRole}
             onRequestHandled={handleProjectRequestHandled}
             onToast={showToast}
           />
@@ -160,13 +214,15 @@ const Portfolio = () => {
       },
       { id: 'github', content: <GithubActivity /> },
       { id: 'certificates', content: <Certificates /> },
-      { id: 'faq', content: <FAQ onNavigate={scrollToSection} /> },
+      { id: 'faq', content: <FAQ onNavigate={navigateToSection} /> },
       { id: 'contacts', content: <Contacts onToast={showToast} /> }
     ],
     [
       handleViewProjects,
       handleOpenResume,
-      scrollToSection,
+      navigateToSection,
+      activeRole,
+      handleSelectRole,
       requestedProjectId,
       requestedFilter,
       handleProjectRequestHandled,
@@ -211,7 +267,7 @@ const Portfolio = () => {
                     className={`nav-btn ${activeSection === section ? 'nav-btn-active' : ''}`}
                     onClick={() => {
                       setMobileMenuOpen(false);
-                      scrollToSection(section);
+                      navigateToSection(section);
                     }}
                     aria-current={activeSection === section ? 'page' : undefined}
                   >
@@ -224,8 +280,22 @@ const Portfolio = () => {
 
             <button
               type="button"
+              className={`nav-cmd-btn nav-sfx-btn ${sfxEnabled ? 'is-active' : 'is-muted'}`}
+              onClick={handleToggleSfx}
+              aria-label={sfxEnabled ? 'Mute comic sound effects' : 'Enable comic sound effects'}
+              aria-pressed={sfxEnabled}
+              title={sfxEnabled ? 'Comic SFX ON (click to mute)' : 'Comic SFX Muted (click to enable)'}
+            >
+              <span aria-hidden="true">{sfxEnabled ? '🔊 SFX' : '🔇 SFX'}</span>
+            </button>
+
+            <button
+              type="button"
               className="nav-cmd-btn"
-              onClick={() => setIsCmdOpen(true)}
+              onClick={() => {
+                playComicPop();
+                setIsCmdOpen(true);
+              }}
               aria-label="Open quick command palette"
               title="Quick Commands (Ctrl+K)"
             >
@@ -273,6 +343,62 @@ const Portfolio = () => {
         ))}
       </main>
 
+      {/* Neo-Comic Footer */}
+      <footer className="portfolio-footer">
+        <div className="footer-inner">
+          <div className="footer-brand-block">
+            <div className="footer-logo-row">
+              <span className="footer-brand-badge">{IDENTITY.displayName}</span>
+              <span className="footer-ojt-pill">500-HR OJT READY • JAN 2027</span>
+            </div>
+            <p className="footer-copy">
+              4th-Year BSIT @ CIT-U Cebu City &bull; ICDTE 2026 Japan Best Presenter &bull; React 19, TypeScript, Spring Boot &amp; Figma
+            </p>
+          </div>
+
+          <div className="footer-links-col">
+            <nav className="footer-nav" aria-label="Footer chapter navigation">
+              {SECTIONS.map((sec) => (
+                <button
+                  key={sec}
+                  type="button"
+                  className="footer-nav-link"
+                  onClick={() => navigateToSection(sec)}
+                >
+                  {sec.toUpperCase()}
+                </button>
+              ))}
+              <button
+                type="button"
+                className="footer-nav-link accent"
+                onClick={handleOpenResume}
+              >
+                RESUME 📄
+              </button>
+            </nav>
+
+            <div className="footer-meta-row">
+              <div className="footer-socials">
+                {SOCIAL_PROFILES.filter((p) => p.id !== 'resume').map((profile) => (
+                  <a
+                    key={profile.id}
+                    href={profile.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="footer-social-link"
+                  >
+                    {profile.shortLabel} &#8599;
+                  </a>
+                ))}
+              </div>
+              <span className="footer-copyright">
+                &copy; {new Date().getFullYear()} {IDENTITY.fullName}
+              </span>
+            </div>
+          </div>
+        </div>
+      </footer>
+
       {/* Nico-Bot Chat Assistant */}
       <Chatbot isOpen={isChatOpen} onToggle={setIsChatOpen} onNavigate={scrollToSection} />
 
@@ -290,10 +416,12 @@ const Portfolio = () => {
       <CommandPalette
         isOpen={isCmdOpen}
         onClose={handleCloseCmd}
-        onNavigate={scrollToSection}
+        onNavigate={navigateToSection}
         onOpenProject={handleOpenProjectFromCmd}
         onOpenResume={handleOpenResume}
         onOpenChat={handleOpenChat}
+        sfxEnabled={sfxEnabled}
+        onToggleSfx={handleToggleSfx}
         onToast={showToast}
       />
 
@@ -304,7 +432,7 @@ const Portfolio = () => {
       <button
         type="button"
         className={`back-to-top ${showBackToTop ? 'back-to-top-visible' : ''}`}
-        onClick={() => scrollToSection('home')}
+        onClick={() => navigateToSection('home')}
         aria-label="Scroll to top"
       >
         <ArrowUpIcon size={22} />

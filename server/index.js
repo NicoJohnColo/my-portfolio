@@ -3,6 +3,7 @@ const http = require('http');
 const path = require('path');
 const { askGemini, loadKnowledgeBase } = require('./chatService');
 const { deliverContactMessage } = require('./contactService');
+const { fetchGithubTelemetry } = require('./githubService');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DEFAULT_BUILD_DIR = path.join(ROOT_DIR, 'build');
@@ -209,6 +210,7 @@ function createAppServer({
   buildDir = DEFAULT_BUILD_DIR,
   askGeminiImpl = askGemini,
   deliverContactImpl = deliverContactMessage,
+  fetchGithubImpl = fetchGithubTelemetry,
   rateLimitMax = 20,
   contactRateLimitMax = 6,
   rateLimitWindowMs = 60 * 1000
@@ -229,6 +231,18 @@ function createAppServer({
         aiConfigured: Boolean(process.env.GEMINI_API_KEY),
         contactEmailConfigured: Boolean(process.env.RESEND_API_KEY || process.env.CONTACT_WEBHOOK_URL)
       });
+      return;
+    }
+
+    if (pathname === '/api/github') {
+      if (req.method !== 'GET') {
+        sendJson(res, 405, { error: 'Method not allowed' });
+        return;
+      }
+
+      const handle = requestUrl.searchParams.get('user') || undefined;
+      const payload = await fetchGithubImpl({ handle });
+      sendJson(res, 200, payload);
       return;
     }
 

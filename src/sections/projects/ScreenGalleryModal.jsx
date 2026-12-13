@@ -1,29 +1,41 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import ScrollableTabStrip from '../../shared/components/ScrollableTabStrip';
 import { MediaModalShell } from '../../shared/components/ComicModal';
+import { playPageTurn, playComicPop } from '../../shared/utils/comicSfx';
 
 const ScreenGalleryModal = ({ project, initialIndex = 0, onClose }) => {
   const screens = project?.screens || [];
   const [activeScreenIdx, setActiveScreenIdx] = useState(initialIndex);
-  const [showCaseStudy, setShowCaseStudy] = useState(false);
+  const [activeDrawer, setActiveDrawer] = useState(null); // null | 'ux' | 'specs'
 
   const currentScreen = screens[activeScreenIdx] || screens[0];
 
   const handlePrev = useCallback(() => {
-    setActiveScreenIdx((idx) => (idx > 0 ? idx - 1 : idx));
+    setActiveScreenIdx((idx) => {
+      if (idx > 0) playPageTurn();
+      return idx > 0 ? idx - 1 : idx;
+    });
   }, []);
 
   const handleNext = useCallback(() => {
-    setActiveScreenIdx((idx) => (idx < screens.length - 1 ? idx + 1 : idx));
+    setActiveScreenIdx((idx) => {
+      if (idx < screens.length - 1) playPageTurn();
+      return idx < screens.length - 1 ? idx + 1 : idx;
+    });
   }, [screens.length]);
 
   useEffect(() => {
     const safeIdx = Math.min(Math.max(initialIndex || 0, 0), Math.max(screens.length - 1, 0));
     setActiveScreenIdx(safeIdx);
-    setShowCaseStudy(false);
+    setActiveDrawer(null);
   }, [project, initialIndex, screens.length]);
 
   if (!project || !currentScreen) return null;
+
+  const toggleDrawer = (drawerKey) => {
+    playComicPop();
+    setActiveDrawer((prev) => (prev === drawerKey ? null : drawerKey));
+  };
 
   return (
     <MediaModalShell
@@ -39,11 +51,21 @@ const ScreenGalleryModal = ({ project, initialIndex = 0, onClose }) => {
           {project.caseStudy && (
             <button
               type="button"
-              className={`pdf-link-btn ${showCaseStudy ? 'is-active' : ''}`}
-              onClick={() => setShowCaseStudy((prev) => !prev)}
-              aria-expanded={showCaseStudy}
+              className={`pdf-link-btn ${activeDrawer === 'ux' ? 'is-active' : ''}`}
+              onClick={() => toggleDrawer('ux')}
+              aria-expanded={activeDrawer === 'ux'}
             >
-              {showCaseStudy ? 'HIDE UX NOTES' : 'UX CASE STUDY'}
+              {activeDrawer === 'ux' ? 'HIDE UX NOTES' : 'UX CASE STUDY'}
+            </button>
+          )}
+          {project.designSpecs && (
+            <button
+              type="button"
+              className={`pdf-link-btn ${activeDrawer === 'specs' ? 'is-active' : ''}`}
+              onClick={() => toggleDrawer('specs')}
+              aria-expanded={activeDrawer === 'specs'}
+            >
+              {activeDrawer === 'specs' ? 'HIDE SPECS' : 'DESIGN SPECS'}
             </button>
           )}
           {project.liveUrl && (
@@ -95,6 +117,7 @@ const ScreenGalleryModal = ({ project, initialIndex = 0, onClose }) => {
                   aria-selected={idx === activeScreenIdx}
                   className={`pdf-tab-btn ${idx === activeScreenIdx ? 'active' : ''}`}
                   onClick={(e) => {
+                    if (idx !== activeScreenIdx) playPageTurn();
                     setActiveScreenIdx(idx);
                     revealChild(e.currentTarget);
                   }}
@@ -105,7 +128,7 @@ const ScreenGalleryModal = ({ project, initialIndex = 0, onClose }) => {
             />
           </div>
 
-          {showCaseStudy && project.caseStudy && (
+          {activeDrawer === 'ux' && project.caseStudy && (
             <div className="gallery-case-study-drawer" role="region" aria-label="UI/UX Case Study Notes">
               <div className="case-study-grid">
                 <div className="case-study-step">
@@ -119,6 +142,32 @@ const ScreenGalleryModal = ({ project, initialIndex = 0, onClose }) => {
                 <div className="case-study-step">
                   <span className="case-study-label">OUTCOME</span>
                   <p>{project.caseStudy.outcome}</p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activeDrawer === 'specs' && project.designSpecs && (
+            <div className="gallery-case-study-drawer" role="region" aria-label="UI Design Specs">
+              <div className="case-study-grid">
+                <div className="case-study-step">
+                  <span className="case-study-label">COLOR SYSTEM</span>
+                  <div className="design-spec-swatches">
+                    {project.designSpecs.palette.map((sw) => (
+                      <span key={sw.hex} className="design-swatch-chip">
+                        <i className="design-swatch-dot" style={{ backgroundColor: sw.hex }} />
+                        {sw.name} ({sw.hex})
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <div className="case-study-step">
+                  <span className="case-study-label">TYPOGRAPHY</span>
+                  <p>{project.designSpecs.typography}</p>
+                </div>
+                <div className="case-study-step">
+                  <span className="case-study-label">LAYOUT &amp; TOKENS</span>
+                  <p>{project.designSpecs.system}</p>
                 </div>
               </div>
             </div>

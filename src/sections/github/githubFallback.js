@@ -71,6 +71,36 @@ export const FALLBACK_USER = {
   location: 'Cebu, Philippines'
 };
 
+export const FALLBACK_EVENTS = [
+  {
+    id: 'fb-1',
+    type: 'PushEvent',
+    repo: 'NicoJohnColo/my-portfolio',
+    branch: 'main',
+    summary: 'Refactored architecture, added NICO-BOT & contact APIs, showcase covers, and 9-angle sprite tracker',
+    url: 'https://github.com/NicoJohnColo/my-portfolio',
+    createdAt: '2026-12-12T16:53:00Z'
+  },
+  {
+    id: 'fb-2',
+    type: 'PushEvent',
+    repo: 'NicoJohnColo/ChromaProof',
+    branch: 'main',
+    summary: 'Built OKLCH perceptual theme studio with WCAG/APCA checks & Smart Fix Lightness',
+    url: 'https://github.com/NicoJohnColo/ChromaProof',
+    createdAt: '2026-12-10T10:15:00Z'
+  },
+  {
+    id: 'fb-3',
+    type: 'PushEvent',
+    repo: 'NicoJohnColo/Vocaboo',
+    branch: 'deploymentV2.0',
+    summary: 'Tuned HikariCP transaction pooler & @EntityGraph queries cleanly ahead of 79/79 QA sign-off',
+    url: 'https://github.com/NicoJohnColo/Vocaboo',
+    createdAt: '2026-12-07T08:40:00Z'
+  }
+];
+
 export const generateContributionCalendar = () => {
   const weeks = [];
   const daysOfWeek = 7;

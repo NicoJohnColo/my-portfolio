@@ -10,6 +10,7 @@ import { requestBotReply } from './chatApi';
 import ActionLink from '../../shared/components/ActionLink';
 import NicoAvatar from '../../shared/components/NicoAvatar';
 import useEscapeKey from '../../shared/hooks/useEscapeKey';
+import { playComicPop, playComicZap, playSheetClose } from '../../shared/utils/comicSfx';
 
 const TYPING_DELAY_MS = 600;
 
@@ -29,7 +30,10 @@ const Chatbot = ({ isOpen, onToggle, onNavigate }) => {
   const scrollRef = useRef(null);
   const inputRef = useRef(null);
 
-  const handleClose = useCallback(() => onToggle(false), [onToggle]);
+  const handleClose = useCallback(() => {
+    playSheetClose();
+    onToggle(false);
+  }, [onToggle]);
   useEscapeKey(isOpen, handleClose);
 
   // Keep the newest message in view (scroll the chat box only, never the page)
@@ -77,6 +81,7 @@ const Chatbot = ({ isOpen, onToggle, onNavigate }) => {
     e.preventDefault();
     const text = input.trim();
     if (!text || isTyping) return;
+    playComicZap();
     setInput('');
     const historySnapshot = messages;
     pushMessage({ from: 'user', text });
@@ -207,7 +212,10 @@ const Chatbot = ({ isOpen, onToggle, onNavigate }) => {
               key={chip.id}
               type="button"
               className="chatbot-chip"
-              onClick={() => handleQuickReply(chip)}
+              onClick={() => {
+                playComicPop();
+                handleQuickReply(chip);
+              }}
               disabled={isTyping}
               tabIndex={isOpen ? 0 : -1}
             >
@@ -247,7 +255,14 @@ const Chatbot = ({ isOpen, onToggle, onNavigate }) => {
         type="button"
         id="chatbot-launcher"
         className={`chatbot-launcher ${isOpen ? 'chatbot-launcher-open' : ''} ${hasOpenedOnce ? '' : 'chatbot-launcher-pulse'}`}
-        onClick={() => onToggle(!isOpen)}
+        onClick={() => {
+          if (isOpen) {
+            playSheetClose();
+          } else {
+            playComicPop();
+          }
+          onToggle(!isOpen);
+        }}
         onMouseEnter={() => setIsLauncherHovered(true)}
         onMouseLeave={() => setIsLauncherHovered(false)}
         aria-label={isOpen ? 'Close chat' : `Chat with ${BOT_NAME}`}

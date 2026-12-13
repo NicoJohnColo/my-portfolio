@@ -6,40 +6,47 @@ import ScreenGalleryModal from './ScreenGalleryModal';
 import VideoDemoModal from './VideoDemoModal';
 import SectionHeader from '../../shared/components/SectionHeader';
 import FilterTabBar from '../../shared/components/FilterTabBar';
+import RoleLensBar from '../../shared/components/RoleLensBar';
 import TrackNavControls from '../../shared/components/TrackNavControls';
 import ComicModal from '../../shared/components/ComicModal';
 import useHorizontalScroll from '../../shared/hooks/useHorizontalScroll';
 import { copyToClipboard } from '../../shared/hooks/useToast';
-import { PROJECTS_DATA, CATEGORIES } from './projectsData';
+import { playPageTurn, playComicPop, playComicZap, playSheetClose } from '../../shared/utils/comicSfx';
+import { updateQueryParam } from '../../shared/utils/urlParams';
+import { getRoleLens, prioritizeProjectsByRole } from '../../data/roleLenses';
+import { PROJECTS_DATA, ADDITIONAL_MISSIONS, CATEGORIES } from './projectsData';
 
-function updateQueryParam(key, value) {
-  if (typeof window === 'undefined' || !window.history?.replaceState) return;
-  const url = new URL(window.location.href);
-  if (value) {
-    url.searchParams.set(key, value);
-  } else {
-    url.searchParams.delete(key);
-  }
-  window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
-}
+const ALL_PROJECT_DOSSIERS = [...PROJECTS_DATA, ...ADDITIONAL_MISSIONS];
 
-const Projects = ({ requestedProjectId, requestedFilter, onRequestHandled, onToast }) => {
+const Projects = ({
+  requestedProjectId,
+  requestedFilter,
+  activeRole = 'all',
+  onSelectRole,
+  onRequestHandled,
+  onToast
+}) => {
   const [activeFilter, setActiveFilter] = useState('ALL MISSIONS');
   const [selectedProject, setSelectedProject] = useState(null);
   const [pdfModalIndex, setPdfModalIndex] = useState(null);
   const [galleryProject, setGalleryProject] = useState(null);
-  const [galleryInitialIndex, setGalleryInitialIndex] = useState(0);
   const [videoProject, setVideoProject] = useState(null);
   const [copiedLinkId, setCopiedLinkId] = useState(null);
 
+  const lens = useMemo(() => getRoleLens(activeRole), [activeRole]);
   const pdfProjects = useMemo(() => PROJECTS_DATA.filter((p) => Boolean(p.pdfUrl)), []);
+
+  const roleOrderedProjects = useMemo(
+    () => prioritizeProjectsByRole(PROJECTS_DATA, activeRole),
+    [activeRole]
+  );
 
   const filteredProjects = useMemo(
     () =>
       activeFilter === 'ALL MISSIONS'
-        ? PROJECTS_DATA
-        : PROJECTS_DATA.filter((p) => p.filterCategories.includes(activeFilter)),
-    [activeFilter]
+        ? roleOrderedProjects
+        : roleOrderedProjects.filter((p) => p.filterCategories.includes(activeFilter)),
+    [activeFilter, roleOrderedProjects]
   );
 
   const isCarousel = filteredProjects.length > 4;
@@ -64,7 +71,7 @@ const Projects = ({ requestedProjectId, requestedFilter, onRequestHandled, onToa
       scrollReset();
     }
     if (requestedProjectId !== null && requestedProjectId !== undefined) {
-      const target = PROJECTS_DATA.find((p) => p.id === requestedProjectId);
+      const target = ALL_PROJECT_DOSSIERS.find((p) => p.id === requestedProjectId);
       if (target) {
         setPdfModalIndex(null);
         setGalleryProject(null);
@@ -79,6 +86,7 @@ const Projects = ({ requestedProjectId, requestedFilter, onRequestHandled, onToa
   }, [requestedProjectId, requestedFilter, onRequestHandled, scrollReset]);
 
   const openBriefModal = useCallback((project) => {
+    playPageTurn();
     setPdfModalIndex(null);
     setGalleryProject(null);
     setVideoProject(null);
@@ -91,6 +99,7 @@ const Projects = ({ requestedProjectId, requestedFilter, onRequestHandled, onToa
     (project) => {
       const idx = pdfProjects.findIndex((p) => p.id === project.id);
       if (idx !== -1) {
+        playPageTurn();
         setSelectedProject(null);
         setGalleryProject(null);
         setVideoProject(null);
@@ -100,18 +109,19 @@ const Projects = ({ requestedProjectId, requestedFilter, onRequestHandled, onToa
     [pdfProjects]
   );
 
-  const openGalleryModal = useCallback((project, screenIdx = 0) => {
+  const openGalleryModal = useCallback((project) => {
     if (project?.screens?.length) {
+      playPageTurn();
       setSelectedProject(null);
       setPdfModalIndex(null);
       setVideoProject(null);
-      setGalleryInitialIndex(screenIdx);
       setGalleryProject(project);
     }
   }, []);
 
   const openVideoModal = useCallback((project) => {
     if (project?.videoUrl) {
+      playComicPop();
       setSelectedProject(null);
       setPdfModalIndex(null);
       setGalleryProject(null);
@@ -121,6 +131,7 @@ const Projects = ({ requestedProjectId, requestedFilter, onRequestHandled, onToa
 
   const handleFilterChange = useCallback(
     (cat) => {
+      playComicPop();
       setActiveFilter(cat);
       updateQueryParam('filter', cat === 'ALL MISSIONS' ? '' : cat);
       scrollReset();
@@ -134,6 +145,7 @@ const Projects = ({ requestedProjectId, requestedFilter, onRequestHandled, onToa
         project.slug || String(project.id)
       )}#projects`;
       await copyToClipboard(shareUrl);
+      playComicZap();
       setCopiedLinkId(project.id);
       if (onToast) onToast(`Copied direct link for ${project.title}!`, 'success');
     },
@@ -141,16 +153,23 @@ const Projects = ({ requestedProjectId, requestedFilter, onRequestHandled, onToa
   );
 
   const closeBrief = useCallback(() => {
+    playSheetClose();
     setSelectedProject(null);
     setCopiedLinkId(null);
     updateQueryParam('project', '');
   }, []);
-  const closePdf = useCallback(() => setPdfModalIndex(null), []);
-  const closeGallery = useCallback(() => {
-    setGalleryProject(null);
-    setGalleryInitialIndex(0);
+  const closePdf = useCallback(() => {
+    playSheetClose();
+    setPdfModalIndex(null);
   }, []);
-  const closeVideo = useCallback(() => setVideoProject(null), []);
+  const closeGallery = useCallback(() => {
+    playSheetClose();
+    setGalleryProject(null);
+  }, []);
+  const closeVideo = useCallback(() => {
+    playSheetClose();
+    setVideoProject(null);
+  }, []);
 
   return (
     <div className="comic-projects-section">
@@ -179,8 +198,14 @@ const Projects = ({ requestedProjectId, requestedFilter, onRequestHandled, onToa
               <TrackNavControls
                 canScrollLeft={canScrollLeft}
                 canScrollRight={canScrollRight}
-                onPrev={() => scrollBy(-300)}
-                onNext={() => scrollBy(300)}
+                onPrev={() => {
+                  playComicPop();
+                  scrollBy(-300);
+                }}
+                onNext={() => {
+                  playComicPop();
+                  scrollBy(300);
+                }}
                 prevAriaLabel="Scroll projects left"
                 nextAriaLabel="Scroll projects right"
                 containerClassName="projects-nav-arrows"
@@ -188,6 +213,22 @@ const Projects = ({ requestedProjectId, requestedFilter, onRequestHandled, onToa
               />
             )}
           </div>
+
+          {onSelectRole && (
+            <div className="projects-role-strip">
+              <RoleLensBar
+                activeRole={activeRole}
+                onSelectRole={(roleId) => {
+                  onSelectRole(roleId);
+                  scrollReset();
+                }}
+                label="TRACK ORDER:"
+              />
+              {activeRole !== 'all' && (
+                <p className="projects-role-note">{lens.summaryNote}</p>
+              )}
+            </div>
+          )}
         </SectionHeader>
 
         {/* Project Cards Grid / Scrollable Runway */}
@@ -213,19 +254,63 @@ const Projects = ({ requestedProjectId, requestedFilter, onRequestHandled, onToa
             />
           ))}
         </div>
+
+        {/* Side Quests & Academic / Organization Builds */}
+        <div className="projects-more-shelf" aria-label="Additional shipped builds">
+          <div className="more-shelf-header">
+            <span className="more-shelf-badge">MORE ARCHIVES • SIDE QUESTS</span>
+            <span className="more-shelf-sub">
+              Click any build below to inspect its complete Mission Brief dossier ({PROJECTS_DATA.length + ADDITIONAL_MISSIONS.length} total builds)
+            </span>
+          </div>
+          <div className="more-shelf-grid">
+            {ADDITIONAL_MISSIONS.map((quest) => (
+              <button
+                key={quest.id}
+                type="button"
+                className="more-quest-pill"
+                onClick={() => openBriefModal(quest)}
+                aria-label={`Open dossier brief for ${quest.title}`}
+              >
+                <span className="more-quest-tag" style={{ backgroundColor: quest.statusColor, color: quest.statusTextColor }}>
+                  {quest.questNumber}
+                </span>
+                <span className="more-quest-title">{quest.title}</span>
+                <span className="more-quest-role">{quest.role}</span>
+                <span className="more-quest-cta">DOSSIER ⚡</span>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
-      {/* Minimal, Functional Brief Modal */}
+      {/* Complete Neo-Comic Mission Brief Dossier Modal */}
       {selectedProject && (
         <ComicModal
           onClose={closeBrief}
           titleId="project-modal-title"
-          cardClassName="minimal-brief-card"
+          cardClassName="comic-brief-card"
         >
           <div className="comic-modal-header">
-            <div className="modal-header-tag">
-              <span>
-                {selectedProject.questNumber} • {selectedProject.category}
+            <div className="modal-header-left">
+              <div className="modal-header-tag">
+                <span>
+                  {selectedProject.questNumber} • {selectedProject.category}
+                </span>
+              </div>
+              {selectedProject.status && (
+                <span
+                  className="modal-status-stamp"
+                  style={{
+                    backgroundColor: selectedProject.statusColor || '#111111',
+                    color: selectedProject.statusTextColor || '#FFE600'
+                  }}
+                >
+                  {selectedProject.status}
+                </span>
+              )}
+              <span className="modal-sfx-callout" aria-hidden="true">
+                FWIP! 📖
               </span>
             </div>
             <button
@@ -239,74 +324,164 @@ const Projects = ({ requestedProjectId, requestedFilter, onRequestHandled, onToa
           </div>
 
           <div className="comic-modal-body">
-            <h3 id="project-modal-title" className="modal-title">
-              {selectedProject.title}
-            </h3>
-            <p className="modal-tagline">
-              {selectedProject.tagline}
-              {selectedProject.role ? ` — ${selectedProject.role}` : ''}
-            </p>
-            <p className="modal-summary-text">{selectedProject.summary}</p>
+            {/* Panel 01: Masthead & Cover Splash */}
+            <div className={`modal-hero-banner ${selectedProject.previewImage ? 'has-cover' : 'no-cover'}`}>
+              {selectedProject.previewImage && (
+                <div className="modal-cover-thumb">
+                  <img
+                    src={selectedProject.previewImage}
+                    alt={selectedProject.previewAlt || selectedProject.title}
+                    decoding="async"
+                  />
+                </div>
+              )}
+              <div className="modal-hero-meta">
+                <h3 id="project-modal-title" className="modal-title">
+                  {selectedProject.title}
+                </h3>
+                <p className="modal-tagline">
+                  {selectedProject.tagline}
+                  {selectedProject.role ? ` — ${selectedProject.role}` : ''}
+                </p>
 
-            {selectedProject.caseStudy && (
-              <div className="modal-brief-panel modal-case-study-panel">
-                <h4>UI/UX CASE STUDY</h4>
-                <div className="modal-arch-list">
-                  <div className="modal-arch-row">
-                    <strong>Problem:</strong>
-                    <span>{selectedProject.caseStudy.challenge}</span>
+                {selectedProject.metrics?.length > 0 && (
+                  <div className="modal-metrics-row" aria-label="Mission impact metrics">
+                    {selectedProject.metrics.map((metric) => (
+                      <span key={metric} className="modal-metric-badge">
+                        ★ {metric}
+                      </span>
+                    ))}
                   </div>
-                  <div className="modal-arch-row">
-                    <strong>UX Fix:</strong>
-                    <span>{selectedProject.caseStudy.solution}</span>
+                )}
+
+                {selectedProject.cardTech?.length > 0 && (
+                  <div className="modal-tech-chips">
+                    {selectedProject.cardTech.map((tech) => (
+                      <span key={tech} className="comic-tech-pill">
+                        {tech}
+                      </span>
+                    ))}
                   </div>
-                  <div className="modal-arch-row">
-                    <strong>Outcome:</strong>
-                    <span>{selectedProject.caseStudy.outcome}</span>
+                )}
+              </div>
+            </div>
+
+            {/* Comic Speech Bubble Mission Briefing */}
+            <div className="modal-speech-bubble">
+              <div className="speech-header-row">
+                <span className="speech-speaker-tag" aria-hidden="true">MISSION INTEL ⚡</span>
+                <span className="comic-panel-index" aria-hidden="true">PANEL 01</span>
+              </div>
+              <p className="modal-summary-text">{selectedProject.summary}</p>
+            </div>
+
+            {/* Panel 02: Side-by-Side Battle Log Comic Gutter */}
+            {selectedProject.battleLog && (
+              <section className="modal-brief-panel modal-battle-panel" aria-label="Engineering battle log">
+                <div className="panel-caption-bar yellow">
+                  <span>BATTLE LOG • PROBLEM → POWER MOVE</span>
+                  <span className="panel-sfx-burst" aria-hidden="true">BAM! 💥</span>
+                </div>
+                <div className="battle-split-grid">
+                  <div className="battle-gutter-card villain">
+                    <div className="battle-card-head">
+                      <strong className="battle-badge villain">CHALLENGE</strong>
+                      <span className="mini-sfx-tag" aria-hidden="true">BLOCKER!</span>
+                    </div>
+                    <p>{selectedProject.battleLog.villain}</p>
+                  </div>
+                  <div className="battle-gutter-card fix">
+                    <div className="battle-card-head">
+                      <strong className="battle-badge fix">POWER MOVE</strong>
+                      <span className="mini-sfx-tag zap" aria-hidden="true">ZAP! ⚡</span>
+                    </div>
+                    <p>{selectedProject.battleLog.powerMove}</p>
                   </div>
                 </div>
-              </div>
+              </section>
             )}
 
-            <div className="modal-brief-panel">
-              <h4>KEY FEATURES &amp; OUTCOMES</h4>
-              <ul className="modal-feature-list">
-                {selectedProject.features.map((feat, i) => (
-                  <li key={i}>{feat}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="modal-brief-panel">
-              <h4>TECH STACK</h4>
-              <div className="modal-arch-list">
-                {selectedProject.architecture.map((layer, i) => (
-                  <div key={i} className="modal-arch-row">
-                    <strong>{layer.label}:</strong>
-                    <span>{layer.value}</span>
+            {/* Case Study 3-Panel Strip (UI/UX projects) */}
+            {selectedProject.caseStudy && (
+              <section className="modal-brief-panel modal-case-study-panel" aria-label="UI UX case study">
+                <div className="panel-caption-bar violet">
+                  <span>UI/UX CASE STUDY</span>
+                  <span className="comic-panel-index light" aria-hidden="true">3-PANEL STRIP</span>
+                </div>
+                <div className="brief-case-strip">
+                  <div className="brief-case-cell">
+                    <strong>01 • Problem</strong>
+                    <p>{selectedProject.caseStudy.challenge}</p>
                   </div>
-                ))}
-              </div>
-            </div>
+                  <div className="brief-case-cell">
+                    <strong>02 • UX Fix</strong>
+                    <p>{selectedProject.caseStudy.solution}</p>
+                  </div>
+                  <div className="brief-case-cell">
+                    <strong>03 • Outcome</strong>
+                    <p>{selectedProject.caseStudy.outcome}</p>
+                  </div>
+                </div>
+              </section>
+            )}
 
-            {selectedProject.screens?.length > 0 && (
-              <div className="modal-brief-panel">
-                <h4>SCREENSHOTS &amp; VISUAL PROOF ({selectedProject.screens.length})</h4>
-                <div className="modal-screens-strip">
-                  {selectedProject.screens.slice(0, 6).map((scr, idx) => (
-                    <button
-                      key={scr.id}
-                      type="button"
-                      className="modal-screen-thumb"
-                      onClick={() => openGalleryModal(selectedProject, idx)}
-                      aria-label={`Inspect ${scr.label} screenshot`}
-                    >
-                      <img src={scr.src} alt={scr.label} loading="lazy" decoding="async" />
-                      <span>{scr.label}</span>
-                    </button>
+            {/* Dual Comic Sheet Gutter: Key Features & Stack Architecture */}
+            <div className="brief-dual-grid">
+              <section className="modal-brief-panel" aria-label="Key features and outcomes">
+                <div className="panel-caption-bar pink">
+                  <span>KEY FEATURES &amp; OUTCOMES</span>
+                  <span className="comic-panel-index light" aria-hidden="true">PANEL 02</span>
+                </div>
+                <ul className="modal-feature-list">
+                  {selectedProject.features.map((feat, i) => (
+                    <li key={i}>{feat}</li>
+                  ))}
+                </ul>
+              </section>
+
+              <section className="modal-brief-panel" aria-label="Architecture and tech stack">
+                <div className="panel-caption-bar cyan">
+                  <span>ARCHITECTURE &amp; TECH STACK</span>
+                  <span className="comic-panel-index" aria-hidden="true">PANEL 03</span>
+                </div>
+                <div className="modal-arch-list">
+                  {selectedProject.architecture.map((layer, i) => (
+                    <div key={i} className="modal-arch-row">
+                      <strong>{layer.label}</strong>
+                      <span>{layer.value}</span>
+                    </div>
                   ))}
                 </div>
-              </div>
+              </section>
+            </div>
+
+            {selectedProject.designSpecs && (
+              <section className="modal-brief-panel modal-specs-panel" aria-label="Design system tokens">
+                <div className="panel-caption-bar green">
+                  <span>DESIGN SYSTEM TOKENS</span>
+                  <span className="mini-sfx-tag" aria-hidden="true">GRIDLOCK!</span>
+                </div>
+                <div className="brief-specs-body">
+                  <div className="design-spec-swatches">
+                    {selectedProject.designSpecs.palette.map((sw) => (
+                      <span key={sw.hex} className="brief-swatch-chip">
+                        <i className="design-swatch-dot" style={{ backgroundColor: sw.hex }} />
+                        {sw.name} ({sw.hex})
+                      </span>
+                    ))}
+                  </div>
+                  <div className="brief-specs-meta">
+                    <div className="modal-arch-row">
+                      <strong>Typography</strong>
+                      <span>{selectedProject.designSpecs.typography}</span>
+                    </div>
+                    <div className="modal-arch-row">
+                      <strong>System</strong>
+                      <span>{selectedProject.designSpecs.system}</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
             )}
 
             <div className="modal-actions">
@@ -404,7 +579,6 @@ const Projects = ({ requestedProjectId, requestedFilter, onRequestHandled, onToa
       {galleryProject && (
         <ScreenGalleryModal
           project={galleryProject}
-          initialIndex={galleryInitialIndex}
           onClose={closeGallery}
         />
       )}

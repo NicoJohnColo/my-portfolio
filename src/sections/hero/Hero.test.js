@@ -71,4 +71,19 @@ describe('Hero comic landing section', () => {
     fireEvent.click(screen.getByRole('button', { name: /ICDTE 2026/i }));
     expect(onNavigate).toHaveBeenCalledWith('certificates');
   });
+
+  test('renders Role Lens switcher and updates Hero subtitle dynamically', () => {
+    const onSelectRole = jest.fn();
+    const { rerender } = render(
+      <Hero onViewWork={jest.fn()} onNavigate={jest.fn()} activeRole="all" onSelectRole={onSelectRole} />
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'UI/UX' }));
+    expect(onSelectRole).toHaveBeenCalledWith('uiux');
+
+    rerender(
+      <Hero onViewWork={jest.fn()} onNavigate={jest.fn()} activeRole="pm" onSelectRole={onSelectRole} />
+    );
+    expect(screen.getByText(/PROJECT MANAGER • AGILE SCRUM DELIVERY/i)).toBeInTheDocument();
+  });
 });

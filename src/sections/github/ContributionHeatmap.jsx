@@ -26,9 +26,9 @@ const ContributionHeatmap = ({ calendarData, onHoverDay, onLeaveDay }) => {
     <div className="gh-calendar-container">
       <div className="gh-calendar-header">
         <span className="gh-contrib-summary">
-          <strong>{calendarData.totalCount} contributions</strong> in the last year
+          <strong>{calendarData.totalCount} contributions</strong> in the last year (reference cadence)
         </span>
-        <span className="gh-contrib-setting">Contribution settings ▾</span>
+        <span className="gh-contrib-setting">Snapshot Matrix</span>
       </div>
 
       <div className="gh-heatmap-scroll-area">

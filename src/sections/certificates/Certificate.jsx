@@ -5,6 +5,7 @@ import SectionHeader from '../../shared/components/SectionHeader';
 import ScrollableTabStrip from '../../shared/components/ScrollableTabStrip';
 import TrackNavControls from '../../shared/components/TrackNavControls';
 import useHorizontalScroll from '../../shared/hooks/useHorizontalScroll';
+import { playPageTurn, playComicPop } from '../../shared/utils/comicSfx';
 import { CERTIFICATES_DATA, CATEGORIES } from './certificatesData';
 
 // Precompute badge counts per category once at module load
@@ -44,6 +45,7 @@ const Certificates = () => {
 
   const handleCategoryChange = useCallback(
     (cat) => {
+      playPageTurn();
       setActiveCategory(cat);
       scrollReset();
     },
@@ -94,8 +96,14 @@ const Certificates = () => {
           <TrackNavControls
             canScrollLeft={canScrollLeft}
             canScrollRight={canScrollRight}
-            onPrev={() => scrollBy(-380)}
-            onNext={() => scrollBy(380)}
+            onPrev={() => {
+              playComicPop();
+              scrollBy(-380);
+            }}
+            onNext={() => {
+              playComicPop();
+              scrollBy(380);
+            }}
             prevAriaLabel="Scroll credentials left"
             nextAriaLabel="Scroll credentials right"
             containerClassName="cert-nav-controls"

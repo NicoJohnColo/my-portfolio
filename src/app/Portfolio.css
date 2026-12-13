@@ -321,7 +321,7 @@ textarea {
 .nav-right-controls {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.42rem;
 }
 
 .nav-cmd-btn {
@@ -339,6 +339,7 @@ textarea {
   font-size: 0.8rem;
   letter-spacing: 0.06em;
   cursor: pointer;
+  white-space: nowrap;
   transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -351,6 +352,15 @@ textarea {
 .nav-cmd-btn:active {
   transform: translate(1px, 1px);
   box-shadow: none;
+}
+
+.nav-sfx-btn.is-active {
+  background-color: #FFE600;
+}
+
+.nav-sfx-btn.is-muted {
+  background-color: #F4F4F5;
+  color: #4B5563;
 }
 
 .nav-menu {
@@ -598,41 +608,15 @@ textarea {
 
   /* Slide-Down Comic Menu Drawer */
   .nav-right-controls {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-}
+    gap: 0.32rem;
+  }
 
-.nav-cmd-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 28px;
-  padding: 0 0.5rem;
-  background-color: #FFFDF7;
-  color: #111111;
-  border: 1.5px solid #111111;
-  box-shadow: 1.5px 1.5px 0px #111111;
-  border-radius: 3px;
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
-  cursor: pointer;
-  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-}
+  .nav-sfx-btn {
+    padding: 0 0.38rem;
+    font-size: 0.72rem;
+  }
 
-.nav-cmd-btn:hover {
-  background-color: #FFE600;
-  transform: translateY(-1px);
-  box-shadow: 2px 2px 0px #111111;
-}
-
-.nav-cmd-btn:active {
-  transform: translate(1px, 1px);
-  box-shadow: none;
-}
-
-.nav-menu {
+  .nav-menu {
     position: fixed;
     top: 56px;
     left: 0;
@@ -1349,4 +1333,198 @@ textarea {
 
 .comic-toast-close:hover {
   color: #FFE600;
+}
+
+/* ============================================
+   Shared Recruiter Role Lens Selector
+   ============================================ */
+.role-lens-bar {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.48rem;
+  max-width: 100%;
+}
+
+.role-lens-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: #475569;
+}
+
+.role-lens-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.role-lens-pill {
+  background: #FFFFFF;
+  color: #1E293B;
+  border: 1.5px solid #111111;
+  box-shadow: 1.5px 1.5px 0 #111111;
+  border-radius: 3px;
+  padding: 0.14rem 0.52rem;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.role-lens-pill:hover {
+  background: #E0F2FE;
+  transform: translateY(-1px);
+}
+
+.role-lens-pill.is-active {
+  background: #111111;
+  color: #FFE600;
+  box-shadow: 1.5px 1.5px 0 #FF2E63;
+}
+
+/* ============================================
+   Neo-Comic Footer
+   ============================================ */
+.portfolio-footer {
+  background: #111111;
+  color: #F8FAFC;
+  border-top: 4px solid #FFE600;
+  padding: 1.35rem 1.75rem 1.75rem;
+  font-family: 'Outfit', -apple-system, sans-serif;
+}
+
+.footer-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.footer-brand-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.footer-logo-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.footer-brand-badge {
+  font-family: 'Bangers', cursive;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  background: #FFE600;
+  color: #111111;
+  padding: 0.12rem 0.55rem;
+  border: 2px solid #FFFFFF;
+}
+
+.footer-ojt-pill {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  background: #00C2FF;
+  color: #111111;
+  padding: 0.12rem 0.45rem;
+  border-radius: 2px;
+  font-weight: 700;
+}
+
+.footer-copy {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #CBD5E1;
+}
+
+.footer-links-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.footer-nav-link {
+  background: #1E293B;
+  color: #F8FAFC;
+  border: 1px solid #334155;
+  padding: 0.2rem 0.52rem;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.footer-nav-link:hover {
+  background: #FFE600;
+  color: #111111;
+  border-color: #FFE600;
+}
+
+.footer-nav-link.accent {
+  background: #FF2E63;
+  border-color: #FF2E63;
+  color: #FFFFFF;
+}
+
+.footer-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 0.55rem;
+}
+
+.footer-social-link {
+  color: #00C2FF;
+  text-decoration: none;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+}
+
+.footer-social-link:hover {
+  color: #FFE600;
+  text-decoration: underline;
+}
+
+.footer-copyright {
+  font-size: 0.76rem;
+  color: #94A3B8;
+}
+
+@media (max-width: 720px) {
+  .portfolio-footer {
+    padding: 1.2rem 1rem 4.8rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-links-col {
+    align-items: flex-start;
+    width: 100%;
+  }
 }

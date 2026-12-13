@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import ComicModal from '../../shared/components/ComicModal';
-import { PROJECTS_DATA } from '../../sections/projects/projectsData';
+import { PROJECTS_DATA, ADDITIONAL_MISSIONS } from '../../sections/projects/projectsData';
 import { IDENTITY } from '../../data/profile';
 import { copyToClipboard } from '../../shared/hooks/useToast';
+import { playComicZap } from '../../shared/utils/comicSfx';
 
 const SECTION_COMMANDS = [
   { id: 'sec-home', group: 'CHAPTERS', label: 'Home & Hero Overview', hint: '01', target: 'home' },
@@ -25,6 +26,8 @@ const CommandPalette = ({
   onOpenProject,
   onOpenResume,
   onOpenChat,
+  sfxEnabled,
+  onToggleSfx,
   onToast
 }) => {
   const [query, setQuery] = useState('');
@@ -57,6 +60,7 @@ const CommandPalette = ({
         keywords: 'email mail contact copy gmail',
         run: async () => {
           await copyToClipboard(IDENTITY.email);
+          playComicZap();
           onToast('Email copied to clipboard!', 'success');
         }
       },
@@ -68,9 +72,22 @@ const CommandPalette = ({
         keywords: 'phone mobile call copy number',
         run: async () => {
           await copyToClipboard(IDENTITY.phone);
+          playComicZap();
           onToast('Phone number copied!', 'success');
         }
       },
+      ...(onToggleSfx
+        ? [
+            {
+              id: 'act-toggle-sfx',
+              group: 'ACTIONS',
+              label: `Toggle Comic Sound Effects (${sfxEnabled ? 'ON' : 'MUTED'})`,
+              hint: sfxEnabled ? 'ON' : 'OFF',
+              keywords: 'sound audio sfx comic flip mute unmute volume',
+              run: () => onToggleSfx()
+            }
+          ]
+        : []),
       {
         id: 'act-github',
         group: 'LINKS',
@@ -92,7 +109,7 @@ const CommandPalette = ({
         keywords: `${sec.label} section chapter ${sec.target}`,
         run: () => onNavigate(sec.target)
       })),
-      ...PROJECTS_DATA.map((proj) => ({
+      ...[...PROJECTS_DATA, ...ADDITIONAL_MISSIONS].map((proj) => ({
         id: `proj-${proj.id}`,
         group: 'PROJECTS',
         label: `${proj.title} — ${proj.category}`,
@@ -101,7 +118,7 @@ const CommandPalette = ({
         run: () => onOpenProject(proj.id)
       }))
     ],
-    [onNavigate, onOpenChat, onOpenProject, onOpenResume, onToast]
+    [onNavigate, onOpenChat, onOpenProject, onOpenResume, onToast, onToggleSfx, sfxEnabled]
   );
 
   const filtered = useMemo(() => {

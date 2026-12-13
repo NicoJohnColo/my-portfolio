@@ -112,8 +112,32 @@ describe('Projects section', () => {
     fireEvent.click(briefButtons[0]);
 
     expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(document.querySelector('.comic-brief-card')).toBeInTheDocument();
+    expect(screen.getByText(/MISSION INTEL/i)).toBeInTheDocument();
+    expect(screen.getByText(/BATTLE LOG • PROBLEM → POWER MOVE/i)).toBeInTheDocument();
+    expect(screen.getByText(/HikariCP transaction pooling/i)).toBeInTheDocument();
     expect(screen.getByText(/Deepgram ASR/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /SHOWCASE PDF/i })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Close modal/i }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  test('opens side-quest comic brief dossiers cleanly without synthetic images or no-image placeholders', () => {
+    const { container } = render(<Projects />);
+
+    const noPreviewCards = container.querySelectorAll('.comic-project-card.no-preview');
+    expect(noPreviewCards).toHaveLength(1);
+    expect(noPreviewCards[0].querySelector('.comic-wireframe-frame')).toBeNull();
+    expect(screen.queryByText(/no image/i)).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Open dossier brief for Wildcat Wayfinder/i }));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(document.querySelector('.modal-cover-thumb')).toBeNull();
+    expect(document.querySelector('.modal-hero-banner.no-cover')).toBeInTheDocument();
+    expect(screen.getByText(/CIT-U Campus Navigation & Safety Mobile Concept/i)).toBeInTheDocument();
+    expect(screen.getByText(/SIDE QUEST #09 • UI\/UX Design/i)).toBeInTheDocument();
+    expect(screen.getByText(/MISSION INTEL/i)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Close modal/i }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -147,7 +171,7 @@ describe('Projects section', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  test('opens Vocaboo brief visual gallery, jumps to specific screen, and copies direct link', async () => {
+  test('omits removed Vocaboo screen gallery and copies direct share link from brief', async () => {
     Object.defineProperty(navigator, 'clipboard', {
       value: { writeText: jest.fn(() => Promise.resolve()) },
       configurable: true
@@ -157,6 +181,8 @@ describe('Projects section', () => {
 
     fireEvent.click(screen.getAllByRole('button', { name: /BRIEF 📖/i })[0]);
     expect(window.location.search).toContain('project=vocaboo');
+    expect(screen.queryByText(/SCREENSHOTS & VISUAL PROOF/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /UI SCREENS/i })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Copy share link for Vocaboo/i }));
     await waitFor(() =>
@@ -166,11 +192,7 @@ describe('Projects section', () => {
     );
     expect(onToast).toHaveBeenCalledWith('Copied direct link for Vocaboo!', 'success');
 
-    fireEvent.click(screen.getByRole('button', { name: /Inspect ICDTE KPI Results screenshot/i }));
-    expect(screen.getByText('Screen 3 / 6')).toBeInTheDocument();
-    expect(screen.getByText(/Vocaboo — Mobile App, Web Portal & Field Proof/i)).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('button', { name: /Close screen gallery modal/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Close modal/i }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
@@ -185,6 +207,10 @@ describe('Projects section', () => {
     fireEvent.click(screen.getByRole('button', { name: /UX CASE STUDY/i }));
     expect(screen.getByRole('region', { name: /UI\/UX Case Study Notes/i })).toBeInTheDocument();
 
+    fireEvent.click(screen.getByRole('button', { name: /DESIGN SPECS/i }));
+    expect(screen.getByRole('region', { name: /UI Design Specs/i })).toBeInTheDocument();
+    expect(screen.getByText(/Coastal Navy \(#16233F\)/i)).toBeInTheDocument();
+
     fireEvent.click(screen.getByRole('button', { name: /Next screen/i }));
     expect(screen.getByText('Screen 2 / 12')).toBeInTheDocument();
 
@@ -193,6 +219,19 @@ describe('Projects section', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Close screen gallery modal/i }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  test('prioritizes matching projects cleanly when Role Lens changes', () => {
+    const onSelectRole = jest.fn();
+    const { container, rerender } = render(<Projects activeRole="all" onSelectRole={onSelectRole} />);
+
+    let titles = Array.from(container.querySelectorAll('.project-card-title')).map((el) => el.textContent);
+    expect(titles[0]).toBe('Vocaboo');
+
+    rerender(<Projects activeRole="uiux" onSelectRole={onSelectRole} />);
+    titles = Array.from(container.querySelectorAll('.project-card-title')).map((el) => el.textContent);
+    expect(titles[0]).toBe('ChromaProof');
+    expect(titles[1]).toBe('Mactan Newtown 360°');
   });
 
   test('opens EventRegister video walkthrough modal with live links and closes', () => {

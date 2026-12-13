@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import ScrollableTabStrip from '../../shared/components/ScrollableTabStrip';
 import { MediaModalShell } from '../../shared/components/ComicModal';
+import { playPageTurn } from '../../shared/utils/comicSfx';
 
 const PdfShowcaseModal = ({ projects, activeIndex, onSelectProject, onClose }) => {
   const activeProject = projects[activeIndex];
@@ -119,8 +120,10 @@ const PdfShowcaseModal = ({ projects, activeIndex, onSelectProject, onClose }) =
 
   const handlePrev = useCallback(() => {
     if (pageNum > 1) {
+      playPageTurn();
       setPageNum((p) => p - 1);
     } else if (activeIndex > 0) {
+      playPageTurn();
       const prevProj = projects[activeIndex - 1];
       pendingTargetPageRef.current = prevProj.pdfPages || 1;
       onSelectProject(activeIndex - 1);
@@ -129,8 +132,10 @@ const PdfShowcaseModal = ({ projects, activeIndex, onSelectProject, onClose }) =
 
   const handleNext = useCallback(() => {
     if (pageNum < numPages) {
+      playPageTurn();
       setPageNum((p) => p + 1);
     } else if (activeIndex < projects.length - 1) {
+      playPageTurn();
       pendingTargetPageRef.current = 1;
       onSelectProject(activeIndex + 1);
     }
@@ -138,6 +143,7 @@ const PdfShowcaseModal = ({ projects, activeIndex, onSelectProject, onClose }) =
 
   const handleTabClick = (idx) => {
     if (idx === activeIndex) return;
+    playPageTurn();
     pendingTargetPageRef.current = 1;
     onSelectProject(idx);
   };

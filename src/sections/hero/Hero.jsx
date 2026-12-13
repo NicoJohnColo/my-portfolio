@@ -1,12 +1,15 @@
 import React from 'react';
 import './Hero.css';
 import { IDENTITY, SOCIAL_PROFILES } from '../../data/profile';
+import { getRoleLens } from '../../data/roleLenses';
 import { MailIcon, SocialProfileIcon } from '../../shared/components/Icons';
 import NicoAvatar from '../../shared/components/NicoAvatar';
+import RoleLensBar from '../../shared/components/RoleLensBar';
 
 const HERO_SOCIAL_PROFILES = SOCIAL_PROFILES.filter((p) => p.id !== 'resume');
 
-const Hero = ({ onViewWork, onNavigate, onOpenResume }) => {
+const Hero = ({ onViewWork, onNavigate, onOpenResume, activeRole = 'all', onSelectRole }) => {
+  const lens = getRoleLens(activeRole);
   const scrollTo = (sectionId) => {
     if (onNavigate) {
       onNavigate(sectionId);
@@ -54,7 +57,7 @@ const Hero = ({ onViewWork, onNavigate, onOpenResume }) => {
 
             <h1 className="hero-display-title">{IDENTITY.displayName}</h1>
 
-            <p className="hero-display-subtitle">{IDENTITY.heroSubtitle}</p>
+            <p className="hero-display-subtitle">{lens.heroSubtitle}</p>
 
             <p className="hero-lead-copy">
               I build clean <strong>React &amp; TypeScript</strong> apps and Spring Boot APIs
@@ -75,6 +78,8 @@ const Hero = ({ onViewWork, onNavigate, onOpenResume }) => {
                 ★ ICDTE 2026 • Japan
               </button>
             </div>
+
+            <RoleLensBar activeRole={activeRole} onSelectRole={onSelectRole} className="hero-role-lens" />
 
             <div className="hero-cta-row">
               <button

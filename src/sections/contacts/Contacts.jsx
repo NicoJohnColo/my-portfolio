@@ -3,6 +3,7 @@ import './Contacts.css';
 import SectionHeader from '../../shared/components/SectionHeader';
 import { IDENTITY, SOCIAL_PROFILES } from '../../data/profile';
 import { copyToClipboard } from '../../shared/hooks/useToast';
+import { playComicZap } from '../../shared/utils/comicSfx';
 
 const INITIAL_FORM = {
   name: '',
@@ -80,6 +81,7 @@ const Contacts = ({ onToast }) => {
     async (key, text, label) => {
       try {
         await copyToClipboard(text);
+        playComicZap();
         setCopiedKey(key);
         clearTimeout(copyTimerRef.current);
         copyTimerRef.current = setTimeout(() => setCopiedKey(null), 2200);
@@ -123,6 +125,7 @@ const Contacts = ({ onToast }) => {
           mode: payload.mode || 'inbox_log'
         });
         setFormData(INITIAL_FORM);
+        playComicZap();
         if (onToast) onToast('Message dispatched to Nico!', 'success');
       } catch (err) {
         if (err && err.name === 'AbortError') return;

@@ -8,12 +8,13 @@ import RepoCard from './RepoCard';
 import { IDENTITY } from '../../data/profile';
 import {
   ALL_REPOS_LABEL,
+  FALLBACK_EVENTS,
   FALLBACK_REPOS,
   FALLBACK_USER,
   generateContributionCalendar
 } from './githubFallback';
 
-const GH_CACHE_KEY = 'gh_activity_cache_v1';
+const GH_CACHE_KEY = 'gh_activity_cache_v2';
 const GH_CACHE_TTL_MS = 10 * 60 * 1000;
 
 const readCachedGithub = () => {
@@ -28,16 +29,28 @@ const readCachedGithub = () => {
   }
 };
 
-const writeCachedGithub = (user, repos) => {
+const writeCachedGithub = (user, repos, events, eventsSource) => {
   try {
-    sessionStorage.setItem(GH_CACHE_KEY, JSON.stringify({ ts: Date.now(), user, repos }));
+    sessionStorage.setItem(
+      GH_CACHE_KEY,
+      JSON.stringify({ ts: Date.now(), user, repos, events, eventsSource })
+    );
   } catch (e) {}
 };
+
+function formatRelativeDate(isoDate) {
+  if (!isoDate) return '';
+  const ts = Date.parse(isoDate);
+  if (Number.isNaN(ts)) return '';
+  return isoDate.slice(0, 10);
+}
 
 const GithubActivity = () => {
   const cached = useMemo(() => readCachedGithub(), []);
   const [user, setUser] = useState(() => cached?.user || FALLBACK_USER);
   const [repos, setRepos] = useState(() => cached?.repos || FALLBACK_REPOS);
+  const [events, setEvents] = useState(() => cached?.events || FALLBACK_EVENTS);
+  const [eventsSource, setEventsSource] = useState(() => cached?.eventsSource || 'snapshot');
   const [tooltip, setTooltip] = useState(null);
   const [activeFilter, setActiveFilter] = useState(ALL_REPOS_LABEL);
 
@@ -69,13 +82,16 @@ const GithubActivity = () => {
     const fetchGithubData = async () => {
       try {
         const handle = IDENTITY.githubHandle;
-        const [userRes, reposRes] = await Promise.all([
+        const [userRes, reposRes, telemetryRes] = await Promise.all([
           fetch(`https://api.github.com/users/${handle}`, { signal }),
-          fetch(`https://api.github.com/users/${handle}/repos?sort=pushed&per_page=6`, { signal })
+          fetch(`https://api.github.com/users/${handle}/repos?sort=pushed&per_page=6`, { signal }),
+          fetch(`/api/github?user=${encodeURIComponent(handle)}`, { signal }).catch(() => null)
         ]);
 
         let nextUser = FALLBACK_USER;
         let nextRepos = FALLBACK_REPOS;
+        let nextEvents = FALLBACK_EVENTS;
+        let nextEventsSource = 'snapshot';
 
         if (userRes.ok) {
           const userData = await userRes.json();
@@ -118,8 +134,18 @@ const GithubActivity = () => {
           }
         }
 
-        if (userRes.ok || reposRes.ok) {
-          writeCachedGithub(nextUser, nextRepos);
+        if (telemetryRes && telemetryRes.ok) {
+          const telemetryData = await telemetryRes.json();
+          if (Array.isArray(telemetryData?.events) && telemetryData.events.length > 0) {
+            nextEvents = telemetryData.events.slice(0, 3);
+            nextEventsSource = telemetryData.source === 'live' ? 'live' : 'snapshot';
+            setEvents(nextEvents);
+            setEventsSource(nextEventsSource);
+          }
+        }
+
+        if (userRes.ok || reposRes.ok || (telemetryRes && telemetryRes.ok)) {
+          writeCachedGithub(nextUser, nextRepos, nextEvents, nextEventsSource);
         }
       } catch (err) {
         // Quiet fallback to offline mock
@@ -223,6 +249,35 @@ const GithubActivity = () => {
             onHoverDay={setTooltip}
             onLeaveDay={handleLeaveDay}
           />
+
+          <div className="gh-events-strip" aria-label="Recent repository pushes">
+            <div className="gh-events-header">
+              <span className="gh-pinned-title">Recent Push Telemetry</span>
+              <span className={`gh-events-badge ${eventsSource === 'live' ? 'is-live' : ''}`}>
+                {eventsSource === 'live' ? 'LIVE API' : 'SNAPSHOT'}
+              </span>
+            </div>
+            <div className="gh-events-list">
+              {events.map((ev) => (
+                <a
+                  key={ev.id}
+                  href={ev.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="gh-event-row"
+                >
+                  <span className="gh-event-repo">
+                    {ev.repo.replace(`${IDENTITY.githubHandle}/`, '')}
+                  </span>
+                  <span className="gh-event-branch">{ev.branch}</span>
+                  <span className="gh-event-summary">{ev.summary}</span>
+                  {ev.createdAt && (
+                    <span className="gh-event-date">{formatRelativeDate(ev.createdAt)}</span>
+                  )}
+                </a>
+              ))}
+            </div>
+          </div>
 
           <div className="gh-pinned-section">
             <div className="gh-pinned-header">

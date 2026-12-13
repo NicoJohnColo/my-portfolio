@@ -1,50 +1,39 @@
-# Nico John Colo — Creative Developer Portfolio (`my-portfolio`)
+# Nico John G. Colo — Creative Developer Portfolio (`my-portfolio`)
 
-A comic-book styled personal developer portfolio built with **React 19** showcasing full-stack web platforms, mobile clients, browser extensions, live GitHub activity, verified cloud/project-management certifications, and interactive PDF project dossiers.
+A neo-comic developer portfolio built with **React 19** and a zero-dependency Node HTTP backend (`server/index.js`), showcasing full-stack web & mobile systems, Figma UI/UX redesigns, interactive AI tools, live/cached GitHub telemetry, verified cloud/PM credentials, and an interactive **9-angle sprite gaze tracker** paired with **NICO-BOT**.
 
 ---
 
 ## Key Features & Sections
 
-Each section fits cleanly below the fixed navigation bar with smooth scrolling, keyboard chapter navigation (`ArrowUp` / `ArrowDown` / `PageUp` / `PageDown` / `Home` / `End`), and responsive layouts across desktop and mobile viewports:
+Each section fits cleanly below the fixed navbar with smooth chapter navigation, `Ctrl+K` / `Cmd+K` quick command palette, shareable URL parameters (`?role=uiux|pm|fullstack`, `?project=<slug>`, `?filter=<category>`), and responsive desktop/mobile layouts:
 
-1. **Home (`#home`) — Comic Splash Hero**
-   - Dual-tone cyan and yellow comic halftone stage with a framed paper-and-sky-blue split hero showcase.
-   - Cel-shaded illustrated developer portrait (`/nicohome.png`), concise introduction, tech tags, direct CTA buttons (`VIEW PROJECTS`, `MORE INFO`), and status/social bar.
-2. **About (`#about`) — Character Dossier**
-   - Developer profile, education (`4th Year BSIT (2023–2027) — Cebu Institute of Technology – University`, Dean's List 2025, ICDTE 2026 Best Presenter), downloadable resume (`public/resume.pdf`), skill gauges, and tech arsenal badges.
-3. **Projects (`#projects`) — Interactive Quest Showcase**
-   - Filterable by category (`ALL MISSIONS`, `Full-Stack`, `Mobile & Web`, `Front-End`, `UI/UX Design`) with horizontal stepping on 5+ cards.
-   - Includes a **Mission Brief** modal, an interactive multi-page **PDF Showcase Viewer** (`PdfShowcaseModal`), an interactive **UI/UX Screen Gallery** (`ScreenGalleryModal`), and an embedded **Video Walkthrough Modal** (`VideoDemoModal`).
+1. **Home (`#home`) — Comic Splash Hero & Role Lens**
+   - 9-angle frame-by-frame superhero gaze & head tracker ([NicoAvatar](file:///c:/Users/Nicoj/OneDrive/Desktop/my-portfolio/src/shared/components/NicoAvatar.jsx) + `/nico-hero-grid.png`).
+   - Recruiter **Hiring Lens** switcher (`ALL`, `UI/UX`, `AGILE PM`, `FULL-STACK`) tailoring Hero framing and project prioritization.
+   - Resume preview launcher, social links, and keyboard chapter navigation (`ArrowUp`/`ArrowDown`, `PageUp`/`PageDown`, `Home`/`End`).
+2. **About (`#about`) — Character Dossier & Milestones**
+   - Origin story, CIT-U BSIT 2027 academics, **500-Hour OJT Jan 2027** readiness banner, 2024–2026 Leadership & Conference Milestones, skill gauges, and equipped arsenal.
+3. **Projects (`#projects`) — 8 Featured Missions**
+   - Includes **Vocaboo**, **CIT MedConnect+**, **BookBud**, **ContextSwitch**, **Mactan Newtown 360°**, **EventRegister**, **ChromaProof**, and **Ocean Haven & ReceiVo**.
+   - Category filter tabs, **Track Order** role lens strip, **Mission Brief** modal with clickable visual proof strip & `COPY LINK` button, multi-page PDF viewer (`PdfShowcaseModal`), interactive **UI/UX Screen Gallery** with **UX Case Study** + **Design Specs** drawers (`ScreenGalleryModal`), and embedded **Video Walkthrough Player** (`VideoDemoModal`).
+   - Also embeds a static runnable sandbox of **ChromaProof** at `/chromaproof/index.html`.
 4. **GitHub Activity (`#github`)**
-   - Queries live profile and repository data from the GitHub REST API (`api.github.com/users/NicoJohnColo`) with automatic offline fallback data, language filter tabs, and a 52-week contribution heatmap.
+   - Live profile & pushed repo cards from `api.github.com/users/NicoJohnColo`, cached **Recent Push Telemetry** via `/api/github` (with offline snapshot fallback), language filter tabs, and a 52-week contribution cadence matrix.
 5. **Certificates & Badges (`#certificates`)**
    - Highlights the **ICDTE 2026 Certificate of Best Presentation (Okayama, Japan — Paper DE5016, indexed Vocaboo research)** alongside verified credentials from **AWS Academy**, **PMI**, **IBM SkillsBuild**, **Cisco**, and **Canva**.
-6. **FAQ & Nico-Bot (`#faq` & Floating Assistant)**
-   - Expandable comic accordion FAQ powered by `src/data/faqData.js` alongside the **Nico-Bot** quick-reply assistant drawer.
-7. **Contacts (`#contacts`)**
-   - Direct contact links and an interactive message dispatch form.
-
----
-
-## Featured Projects
-
-| Project | Summary | Core Tech Stack | Showcase |
-| --- | --- | --- | --- |
-| **CIT MedConnect+** | Campus clinic appointment booking, vital-sign tracking, digital medical records, and announcements | React 18, Spring Boot 4, Java 21, Spring Security (BCrypt/RBAC), MySQL | `CIT_MedConnect_Showcase.pdf` |
-| **BookBud** | Cross-platform peer-to-peer book rental and resale marketplace with ISBN lookup and checkout | React 19, Kotlin Android, Spring Boot 3.5, Java 21, PostgreSQL (Supabase), Stripe, Google OAuth | `BookBud_Showcase.pdf` |
-| **ContextSwitch** | Local-first versioned workspace and Manifest V3 browser extension for organizing tabs, PDFs, and docs | React 19, TypeScript, Vite, Chrome Extension MV3, `localStorage` | `ContextSwitch_Showcase.pdf` |
-| **Mactan Newtown 360°** | UI/UX website redesign of The Mactan Newtown 360° virtual tour with floor plans, Guided Tour mode, and viewing bookings | Figma, Responsive Auto Layout (Desktop, Tablet & Mobile) | Screen Gallery & Figma Design |
-| **EventRegister** | Deployed Cebu event registration & HMAC-signed QR check-in platform with waitlist queues, camera scanner, CSV exports & RBAC logs | React 19, TypeScript, Spring Boot 4.2, Java 21, PostgreSQL (Supabase) | Embedded Video Demo & Live Render App |
+6. **FAQ & NICO-BOT (`#faq` & Floating AI Assistant)**
+   - Expandable comic accordion FAQ backed by `src/data/faqData.js` and `/api/chat` (Gemini Flash + Flash-Lite fallback, seamlessly dropping back to the offline weighted FAQ matcher when unconfigured).
+7. **Contacts (`#contacts`) & Neo-Comic Footer**
+   - Validated, rate-limited dispatch form (`POST /api/contact`), one-click email/phone copy with toast notifications, and a quick-navigation footer.
 
 ---
 
 ## Tech Stack
 
-- **Frontend:** React `19.2.3`, React DOM `19.2.3`, Create React App (`react-scripts` `5.0.1`)
-- **PDF Rendering:** `pdfjs-dist` `3.11.174` (served with local worker `public/pdf.worker.min.js`)
-- **Styling & Typography:** Component CSS stylesheets + viewport-fit layer (`src/components/SectionFit.css`) + Google Fonts (`Bangers`, `Bebas Neue`, `Outfit`, `Permanent Marker`)
-- **Testing:** Jest & React Testing Library (`@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event`)
+- **Frontend:** React `19.2.3`, Create React App (`react-scripts` `5.0.1`), `pdfjs-dist` `3.11.174` (local worker `public/pdf.worker.min.js`)
+- **Backend API & Static Server:** Node.js HTTP server (`server/index.js`) providing `/api/health`, `/api/chat`, `/api/contact`, `/api/github`, and static SPA delivery
+- **Testing:** Node built-in test runner (`node --test server/*.test.js`), Jest & React Testing Library (`@testing-library/react`, `@testing-library/jest-dom`)
 
 ---
 
@@ -55,44 +44,30 @@ my-portfolio/
 ├── docs/
 │   └── NICO_BOT_KNOWLEDGE_BASE.md   # Knowledge base fed into NICO-BOT & Gemini backend
 ├── public/
-│   ├── pdfs/                        # Embedded showcase PDFs & ICDTE 2026 certificate PDF
-│   ├── projects/                    # Project card covers & UI/UX redesign screens
-│   ├── videos/                      # Embedded project walkthrough video demos
-│   ├── icdte-2026-certificate.png   # ICDTE 2026 Best Presentation preview image
-│   ├── index.html                   # HTML shell & Google Fonts
-│   ├── nicohome.png                 # Illustrated hero/profile cutout
-│   ├── pdf.worker.min.js            # Local pdf.js web worker
-│   └── resume.pdf                   # Downloadable developer resume PDF
+│   ├── chromaproof/                 # Embedded client-side ChromaProof OKLCH studio build
+│   ├── pdfs/                        # Embedded showcase PDFs & ICDTE 2026 certificate
+│   ├── projects/                    # Optimized covers & screen galleries (PNG/JPEG/WebP)
+│   ├── videos/                      # Embedded walkthrough video demo
+│   ├── favicon.ico / logo*.png      # Custom neo-comic lightning app icons
+│   ├── nico-about.jpg               # About dossier headshot
+│   ├── nico-hero-grid.png           # 9-angle superhero sprite grid (1020x1020)
+│   ├── nicohome.png                 # Superhero portrait cutout
+│   ├── og-preview.png               # 1200x630 OpenGraph / social share preview card
+│   └── resume.pdf                   # Interactive inline & downloadable resume PDF
+├── scripts/
+│   └── dev.js                       # Concurrent local runner (React dev + Node API)
 ├── server/
-│   ├── index.js                     # Express-style HTTP API (/api/chat, /api/contact) & static host
-│   ├── chatService.js               # Gemini chat orchestration & knowledge-base loader
-│   ├── contactService.js            # Contact validation, inbox log & Resend/webhook dispatcher
-│   ├── chatService.test.js          # Server chat service tests
-│   └── contactService.test.js       # Server contact endpoint tests
-├── src/
-│   ├── app/                         # Top-level app shell, layout CSS, & root render test
-│   ├── sections/                    # Vertical feature slices (Hero, About, Projects,
-│   │   ├── hero/                    # GitHub, Certificates, FAQ, Contacts) with co-located
-│   │   ├── about/                   # styles, static data modules, modals, and tests
-│   │   ├── projects/
-│   │   ├── github/
-│   │   ├── certificates/
-│   │   ├── faq/
-│   │   └── contacts/
-│   ├── features/
-│   │   ├── chatbot/                 # NICO-BOT drawer UI, API client, and tests
-│   │   └── command-palette/         # Ctrl+K / Cmd+K quick-command palette & tests
-│   ├── shared/
-│   │   ├── components/              # Reusable horizontal UI components & SVG icons
-│   │   └── hooks/                   # Shared React hooks (scroll, escape, toast, clipboard)
-│   ├── data/
-│   │   └── faqData.js               # Shared FAQ entries & pre-normalized offline matcher
-│   ├── index.css
-│   ├── index.js
-│   └── setupTests.js
-├── .env.example
-├── render.yaml
-└── package.json
+│   ├── chatService.js               # Gemini AI orchestration & knowledge base prompt
+│   ├── contactService.js            # Contact validation, JSONL log & Resend/webhook dispatch
+│   ├── githubService.js             # Cached GitHub public events telemetry & snapshot fallback
+│   ├── index.js                     # HTTP server & API router
+│   └── *.test.js                    # Backend unit & HTTP integration tests
+└── src/
+    ├── app/                         # Portfolio shell, layout styles, SectionFit & App tests
+    ├── data/                        # Identity profile, FAQ/bot matcher & Role Lens config
+    ├── features/                    # NICO-BOT drawer & Ctrl+K Command Palette
+    ├── sections/                    # Hero, About, Projects, GitHub, Certificates, FAQ, Contacts
+    └── shared/                      # Reusable modals, scroll/pointer hooks, icons & UI controls
 ```
 
 ---
@@ -101,7 +76,7 @@ my-portfolio/
 
 ### Prerequisites
 
-- **Node.js** (LTS recommended) and **npm**
+- **Node.js** `>=20.0.0` and **npm**
 
 ### Install & Run Locally
 
@@ -109,27 +84,25 @@ my-portfolio/
 # Install dependencies
 npm install
 
-# Start the development server at http://localhost:3000
-npm start
+# Start BOTH the API backend (port 5000) and React dev server (port 3000) together
+npm run dev
 
-# Start the NICO-BOT backend server (optional, uses fallback if omitted)
+# Or run separately:
+npm start
 npm run start:server
 ```
 
-### Other Scripts
+### Tests & Production Build
 
 ```bash
-# Run client unit & component tests once
-npm test -- --watchAll=false
-
-# Run backend chat service tests
+# Run backend service & HTTP route tests
 npm run test:server
+
+# Run frontend unit & component tests once
+npm test -- --watchAll=false
 
 # Create an optimized production bundle in build/
 npm run build
-
-# Serve the production build locally
-npx serve -s build
 ```
 
 ---

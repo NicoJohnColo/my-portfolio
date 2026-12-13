@@ -214,6 +214,10 @@
   box-shadow: 1px 1px 0px #111111;
 }
 
+.hero-role-lens {
+  margin-bottom: clamp(0.7rem, 1.5vh, 1rem);
+}
+
 .hero-cta-row {
   display: flex;
   align-items: center;
