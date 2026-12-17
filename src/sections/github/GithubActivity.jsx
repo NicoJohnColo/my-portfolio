@@ -2,6 +2,9 @@ import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import './GithubActivity.css';
 import SectionHeader from '../../shared/components/SectionHeader';
 import FilterTabBar from '../../shared/components/FilterTabBar';
+import Reveal from '../../shared/components/Reveal';
+import { ChapterBackdropScene } from '../../shared/components/ChapterSceneArtwork';
+import useCardSpotlight from '../../shared/hooks/useCardSpotlight';
 import { OctocatIcon, PinIcon } from '../../shared/components/Icons';
 import ContributionHeatmap from './ContributionHeatmap';
 import RepoCard from './RepoCard';
@@ -46,6 +49,7 @@ function formatRelativeDate(isoDate) {
 }
 
 const GithubActivity = () => {
+  const cardSpot = useCardSpotlight(true);
   const cached = useMemo(() => readCachedGithub(), []);
   const [user, setUser] = useState(() => cached?.user || FALLBACK_USER);
   const [repos, setRepos] = useState(() => cached?.repos || FALLBACK_REPOS);
@@ -159,9 +163,11 @@ const GithubActivity = () => {
 
   return (
     <div className="comic-github-section">
-      {/* Background Halftone Dots matching portfolio comic theme */}
+      {/* Background Halftone Dots & Chromatic Wash */}
       <div className="comic-github-bg" aria-hidden="true">
-        <div className="github-dots-screen" />
+        <div className="comic-ambient-wash" />
+        <div className="github-dots-screen has-halftone-parallax" />
+        <ChapterBackdropScene chapter="github" />
       </div>
 
       <div className="comic-github-container">
@@ -180,7 +186,12 @@ const GithubActivity = () => {
           />
         </SectionHeader>
 
-        <div className="gh-real-card-wrapper">
+        <Reveal>
+          <div
+            ref={cardSpot.ref}
+            className="gh-real-card-wrapper has-spotlight"
+            {...cardSpot.spotlightProps}
+          >
           {/* GitHub Header / Identity Strip */}
           <div className="gh-real-header">
             <div className="gh-identity-left">
@@ -195,6 +206,8 @@ const GithubActivity = () => {
                   src={user.avatar_url}
                   alt={user.name}
                   className="gh-user-avatar"
+                  width="42"
+                  height="42"
                   loading="lazy"
                   decoding="async"
                   onError={(e) => {
@@ -301,7 +314,8 @@ const GithubActivity = () => {
               ))}
             </div>
           </div>
-        </div>
+          </div>
+        </Reveal>
 
         {tooltip && (
           <div

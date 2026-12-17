@@ -1,6 +1,7 @@
 const fs = require('fs');
 const http = require('http');
 const path = require('path');
+const zlib = require('zlib');
 const { askGemini, loadKnowledgeBase } = require('./chatService');
 const { deliverContactMessage } = require('./contactService');
 const { fetchGithubTelemetry } = require('./githubService');
@@ -123,27 +124,53 @@ function readJsonBody(req) {
   });
 }
 
-function serveFile(res, filePath, method) {
+const COMPRESSIBLE_EXTS = new Set(['.html', '.js', '.css', '.json', '.svg', '.txt', '.map']);
+
+function serveFile(req, res, filePath, stat) {
   const ext = path.extname(filePath).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
   const cacheControl =
     ext === '.html' ? 'no-cache' : filePath.includes(`${path.sep}static${path.sep}`) ? 'public, max-age=31536000, immutable' : 'public, max-age=3600';
+  const etag = `"${stat.size}-${Math.trunc(stat.mtimeMs).toString(36)}"`;
 
-  const stat = fs.statSync(filePath);
-  res.writeHead(200, {
+  const headers = {
     'Content-Type': contentType,
-    'Content-Length': stat.size,
     'Cache-Control': cacheControl,
+    'ETag': etag,
+    'Vary': 'Accept-Encoding',
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin'
-  });
+  };
 
-  if (method === 'HEAD') {
+  if (req.headers['if-none-match'] === etag) {
+    res.writeHead(304, headers);
     res.end();
     return;
   }
 
-  fs.createReadStream(filePath).pipe(res);
+  const acceptEncoding = String(req.headers['accept-encoding'] || '');
+  const shouldGzip =
+    COMPRESSIBLE_EXTS.has(ext) && stat.size >= 512 && /\bgzip\b/i.test(acceptEncoding);
+
+  if (shouldGzip) {
+    headers['Content-Encoding'] = 'gzip';
+  } else {
+    headers['Content-Length'] = stat.size;
+  }
+
+  res.writeHead(200, headers);
+
+  if (req.method === 'HEAD') {
+    res.end();
+    return;
+  }
+
+  const stream = fs.createReadStream(filePath);
+  if (shouldGzip) {
+    stream.pipe(zlib.createGzip({ level: 6 })).pipe(res);
+  } else {
+    stream.pipe(res);
+  }
 }
 
 function serveStaticAsset(req, res, pathname, buildDir) {
@@ -174,14 +201,17 @@ function serveStaticAsset(req, res, pathname, buildDir) {
   if (fs.existsSync(resolved)) {
     const stat = fs.statSync(resolved);
     if (stat.isFile()) {
-      serveFile(res, resolved, req.method);
+      serveFile(req, res, resolved, stat);
       return;
     }
     if (stat.isDirectory()) {
       const subIndex = path.join(resolved, 'index.html');
-      if (fs.existsSync(subIndex) && fs.statSync(subIndex).isFile()) {
-        serveFile(res, subIndex, req.method);
-        return;
+      if (fs.existsSync(subIndex)) {
+        const subStat = fs.statSync(subIndex);
+        if (subStat.isFile()) {
+          serveFile(req, res, subIndex, subStat);
+          return;
+        }
       }
     }
   }
@@ -195,7 +225,8 @@ function serveStaticAsset(req, res, pathname, buildDir) {
 
   const indexPath = path.join(buildDir, 'index.html');
   if (fs.existsSync(indexPath)) {
-    serveFile(res, indexPath, req.method);
+    const indexStat = fs.statSync(indexPath);
+    serveFile(req, res, indexPath, indexStat);
     return;
   }
 

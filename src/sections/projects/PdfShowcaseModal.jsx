@@ -270,4 +270,4 @@ const PdfShowcaseModal = ({ projects, activeIndex, onSelectProject, onClose }) =
   );
 };
 
-export default PdfShowcaseModal;
+export default React.memo(PdfShowcaseModal);

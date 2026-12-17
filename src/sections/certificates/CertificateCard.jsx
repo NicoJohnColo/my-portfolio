@@ -1,14 +1,23 @@
 import React, { useState } from 'react';
+import useCardSpotlight from '../../shared/hooks/useCardSpotlight';
 
 /**
- * Memoized credential card; manages its own image-load fallback locally
- * so individual fallback transitions never re-render sibling cards.
+ * Memoized credential card with pointer spotlight, zero clipping across multi-line titles,
+ * and special violet/gold framing for featured honors.
  */
-const CertificateCard = ({ cert }) => {
+const CertificateCard = ({ cert, index = 0 }) => {
   const [imgError, setImgError] = useState(false);
+  const { ref, spotlightProps } = useCardSpotlight(true);
 
   return (
-    <div className={`comic-certificate-card-horizontal ${cert.featured ? 'is-featured' : ''}`}>
+    <div
+      ref={ref}
+      className={`comic-certificate-card-horizontal has-spotlight comic-reflow-item ${
+        cert.featured ? 'is-featured gradient-border-card' : ''
+      }`}
+      style={{ '--stagger-i': index }}
+      {...spotlightProps}
+    >
       {/* Header Ribbon */}
       <div className="cert-card-header">
         <div className="cert-header-left">
@@ -42,6 +51,8 @@ const CertificateCard = ({ cert }) => {
               src={cert.imageUrl}
               alt={`${cert.title} official badge`}
               className="cert-real-badge-img-large"
+              width="120"
+              height="96"
               loading="lazy"
               decoding="async"
               onError={() => setImgError(true)}

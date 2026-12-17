@@ -1,881 +1,491 @@
-/* ============================================================
-   SECTION FIT LAYER
-   Every chapter fills exactly one viewport "page" under the fixed
-   navbar, content is vertically centered, and sizing scales with
-   viewport height (vh) so nothing overlaps or needs inner scrolling.
-   Loaded LAST so it overrides per-section spacing.
-   ============================================================ */
+/* ==========================================================================
+   SECTION FIT & RESPONSIVE POLISH LAYER
+   Loaded LAST in Portfolio.jsx:
+   - Desktop (>= 961px): Each chapter fits cleanly inside one 100vh screen
+     under the condensed navbar with readable typography & zero button clipping.
+   - Tablet / Mobile (<= 960px): Hero fits 100svh; stacked sections flow naturally
+     with compact spacing and horizontal swipe strips.
+   ========================================================================== */
 
-:root {
-  --section-pad-y: clamp(0.45rem, 1.25vh, 1.05rem);
-  --section-pad-x: clamp(1rem, 3.5vw, 2.75rem);
-  --header-gap: clamp(0.32rem, 0.85vh, 0.68rem);
-}
-
-/* ---------- Shared: section root fills one 100vh viewport cleanly ---------- */
-.comic-about-section,
-.comic-projects-section,
-.comic-github-section,
-.comic-certificates-section,
-.comic-faq-section,
-.comic-contacts-section {
-  min-height: 100%;
-  box-sizing: border-box;
-  padding: var(--section-pad-y) var(--section-pad-x);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: stretch;
-}
-
-/* ---------- 01 HERO ---------- */
-.comic-hero-section {
-  padding: clamp(0.65rem, 1.5vh, 1.35rem) clamp(1rem, 3.2vw, 2.5rem);
-}
-
-.hero-split-body {
-  min-height: clamp(260px, 41vh, 375px);
-}
-
-.hero-left-zone {
-  padding: clamp(0.9rem, 2vh, 1.7rem) clamp(1.15rem, 2.4vw, 2rem);
-}
-
-.hero-issue-badge {
-  margin-bottom: clamp(0.35rem, 0.9vh, 0.65rem);
-}
-
-.hero-lead-copy {
-  margin-bottom: clamp(0.45rem, 1.1vh, 0.78rem);
-}
-
-.hero-stack-pills {
-  margin-bottom: clamp(0.4rem, 1vh, 0.68rem);
-}
-
-.hero-role-lens {
-  margin-bottom: clamp(0.45rem, 1.1vh, 0.78rem);
-}
-
-/* ---------- Shared: compact section headers ---------- */
-.comic-about-section .comic-section-header,
-.comic-projects-section .comic-section-header,
-.comic-github-section .comic-section-header,
-.comic-certificates-section .comic-section-header,
-.comic-contacts-section .comic-section-header {
-  margin-bottom: var(--header-gap);
-}
-
-.comic-about-section .comic-header-badge,
-.comic-projects-section .comic-header-badge,
-.comic-github-section .comic-header-badge,
-.comic-certificates-section .comic-header-badge,
-.comic-contacts-section .comic-header-badge {
-  margin-bottom: clamp(0.14rem, 0.4vh, 0.25rem);
-}
-
-.comic-about-section .comic-section-title,
-.comic-projects-section .comic-section-title,
-.comic-github-section .comic-section-title,
-.comic-certificates-section .comic-section-title,
-.comic-contacts-section .comic-section-title {
-  font-size: clamp(1.36rem, 2.55vh, 1.9rem);
-  margin-bottom: 0.1rem;
-}
-
-.comic-about-section .comic-section-subtitle,
-.comic-projects-section .comic-section-subtitle,
-.comic-github-section .comic-section-subtitle,
-.comic-certificates-section .comic-section-subtitle,
-.comic-contacts-section .comic-section-subtitle {
-  font-size: clamp(0.7rem, 1.32vh, 0.82rem);
-  margin-bottom: 0;
-}
-
-/* ---------- 02 ABOUT ---------- */
-.about-comic-spread {
-  gap: clamp(0.65rem, 1.5vw, 1.1rem);
-  grid-template-columns: clamp(305px, 30vw, 355px) 1fr;
-}
-
-.about-dossier-panel {
-  padding: clamp(0.48rem, 1.1vh, 0.82rem) clamp(0.75rem, 1.3vw, 1.05rem);
-  gap: clamp(0.24rem, 0.65vh, 0.48rem);
-  box-shadow: 3px 3px 0 #111111;
-}
-
-.avatar-comic-border {
-  width: clamp(46px, 6.2vh, 58px);
-  height: clamp(46px, 6.2vh, 58px);
-}
-
-.about-speech-bubble {
-  padding: clamp(0.28rem, 0.65vh, 0.44rem) 0.65rem;
-  margin-bottom: 0;
-}
-
-.about-quote {
-  font-size: clamp(0.68rem, 1.25vh, 0.76rem);
-  line-height: 1.32;
-}
-
-.about-vitals-card {
-  padding: clamp(0.28rem, 0.65vh, 0.44rem) 0.65rem;
-  gap: clamp(0.16rem, 0.42vh, 0.28rem);
-}
-
-.vital-label,
-.vital-value {
-  font-size: clamp(0.68rem, 1.25vh, 0.76rem);
-}
-
-.about-cta-cluster .comic-btn {
-  padding: clamp(0.28rem, 0.68vh, 0.42rem) 0.58rem;
-  font-size: clamp(0.72rem, 1.32vh, 0.82rem);
-}
-
-.comic-box-title {
-  font-size: clamp(0.88rem, 1.75vh, 1.05rem);
-  margin-bottom: clamp(0.2rem, 0.55vh, 0.38rem);
-}
-
-.attributes-list {
-  gap: clamp(0.2rem, 0.55vh, 0.36rem);
-  margin-bottom: 0;
-}
-
-.gauge-header {
-  font-size: clamp(0.7rem, 1.32vh, 0.8rem);
-}
-
-.arsenal-pills-grid {
-  gap: 0.24rem;
-}
-
-.arsenal-sticker {
-  padding: 0.08rem 0.38rem;
-  font-size: clamp(0.66rem, 1.25vh, 0.74rem);
-}
-
-.code-box {
-  padding: clamp(0.22rem, 0.58vh, 0.36rem) 0.52rem;
-}
-
-.code-info p {
-  font-size: clamp(0.62rem, 1.18vh, 0.71rem);
-}
-
-.about-ojt-banner {
-  margin-top: clamp(0.32rem, 0.8vh, 0.6rem);
-  padding: clamp(0.24rem, 0.55vh, 0.36rem) 0.72rem;
-}
-
-.ojt-details {
-  font-size: clamp(0.68rem, 1.25vh, 0.76rem);
-}
-
-.about-milestones-grid {
-  margin-top: clamp(0.3rem, 0.7vh, 0.52rem);
-  gap: clamp(0.45rem, 0.9vw, 0.62rem);
-}
-
-.milestone-card {
-  padding: clamp(0.28rem, 0.65vh, 0.42rem) 0.58rem;
-  gap: 0.1rem;
-}
-
-.milestone-title {
-  font-size: clamp(0.72rem, 1.3vh, 0.78rem);
-}
-
-.milestone-detail {
-  font-size: clamp(0.62rem, 1.12vh, 0.7rem);
-  line-height: 1.22;
-}
-
-/* ---------- 03 PROJECTS ---------- */
-.comic-projects-container {
-  max-width: 1120px;
-}
-
-.comic-projects-section .comic-section-subtitle {
-  margin-bottom: clamp(0.24rem, 0.55vh, 0.42rem);
-}
-
-.projects-controls-bar {
-  gap: 0.4rem 0.85rem;
-}
-
-.projects-role-strip {
-  margin-top: clamp(0.22rem, 0.5vh, 0.35rem);
-  gap: 0.2rem;
-}
-
-.projects-role-note {
-  font-size: 0.72rem;
-  padding: 0.08rem 0.45rem;
-}
-
-.comic-projects-grid {
-  gap: clamp(0.65rem, 1.1vw, 0.95rem);
-  min-height: 0;
-  align-content: start;
-  padding: 0.15rem 0.2rem clamp(0.32rem, 0.7vh, 0.5rem);
-}
-
-.comic-projects-grid.count-4,
-.comic-projects-grid.is-carousel {
-  gap: clamp(0.55rem, 0.9vw, 0.82rem);
-}
-
-.comic-projects-grid.is-carousel .comic-project-card {
-  flex: 0 0 calc((100% - (3 * clamp(0.55rem, 0.9vw, 0.82rem))) / 4);
-  min-width: 230px;
-}
-
-.comic-wireframe-frame {
-  height: clamp(76px, 12.2vh, 108px);
-}
-
-.project-card-topbar {
-  padding: 0.24rem 0.65rem;
-}
-
-.project-card-body {
-  padding: clamp(0.38rem, 0.88vh, 0.6rem) clamp(0.55rem, 0.88vw, 0.78rem) clamp(0.42rem, 0.95vh, 0.68rem);
-  gap: clamp(0.2rem, 0.48vh, 0.35rem);
-}
-
-.project-role-tag {
-  font-size: clamp(0.58rem, 1.05vh, 0.65rem);
-  padding: 0.02rem 0.28rem;
-}
-
-.project-card-title {
-  font-size: clamp(0.96rem, 1.85vh, 1.14rem);
-}
-
-.project-card-tagline {
-  font-size: clamp(0.68rem, 1.22vh, 0.74rem);
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.project-card-summary {
-  font-size: clamp(0.67rem, 1.22vh, 0.74rem);
-  line-height: 1.34;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.comic-project-card.no-preview .project-card-body {
-  padding-top: clamp(0.65rem, 1.5vh, 0.98rem);
-  background: linear-gradient(180deg, rgba(255, 230, 0, 0.09) 0%, rgba(255, 255, 255, 0) 42%);
-}
-
-.comic-project-card.no-preview .project-card-summary {
-  -webkit-line-clamp: 5;
-}
-
-.project-metrics-row {
-  gap: 0.18rem;
-}
-
-.project-metric-pill {
-  font-size: clamp(0.58rem, 1.05vh, 0.65rem);
-  padding: 0.04rem 0.28rem;
-}
-
-.project-tech-badges {
-  gap: 0.18rem;
-}
-
-.comic-tech-pill {
-  font-size: clamp(0.58rem, 1.05vh, 0.68rem);
-  padding: 0.04rem 0.28rem;
-  white-space: nowrap;
-}
-
-.project-actions-row {
-  gap: 0.24rem;
-  padding-top: 0.12rem;
-}
-
-.comic-card-btn {
-  padding: clamp(0.22rem, 0.52vh, 0.3rem) 0.18rem;
-  font-size: clamp(0.62rem, 1.15vh, 0.73rem);
-  white-space: nowrap;
-}
-
-/* Compact Single-Row Side-Quests Strip on Desktop */
-.projects-more-shelf {
-  margin-top: clamp(0.3rem, 0.7vh, 0.52rem);
-  padding: clamp(0.28rem, 0.65vh, 0.42rem) 0.68rem;
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-.more-shelf-header {
-  margin-bottom: 0;
-  flex-shrink: 0;
-}
-
-.more-shelf-sub {
-  display: none;
-}
-
-.more-shelf-grid {
-  flex: 1;
+.comic-about-container,
+.comic-projects-container,
+.comic-github-container,
+.comic-certificates-container,
+.comic-faq-container,
+.comic-contacts-container {
   min-width: 0;
-  gap: 0.42rem;
+  box-sizing: border-box;
 }
 
-.more-quest-pill {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  padding: clamp(0.2rem, 0.45vh, 0.3rem) 0.52rem;
-  gap: 0.32rem;
-}
-
-.more-quest-tag,
-.more-quest-role {
-  display: none;
-}
-
-.more-quest-title {
-  font-size: clamp(0.84rem, 1.5vh, 0.94rem);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.more-quest-cta {
-  margin-top: 0;
-  padding-top: 0;
-  font-size: clamp(0.66rem, 1.15vh, 0.74rem);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-/* ---------- 04 GITHUB ---------- */
-.comic-github-container {
-  gap: clamp(0.3rem, 0.75vh, 0.55rem);
-  max-width: 960px;
-}
-
-.comic-github-section .comic-filter-btn {
-  padding: 0.14rem 0.5rem;
-  font-size: clamp(0.7rem, 1.35vh, 0.8rem);
-}
-
-.gh-real-card-wrapper {
-  padding: clamp(0.42rem, 0.95vh, 0.72rem) clamp(0.75rem, 1.2vw, 1.05rem);
-  gap: clamp(0.28rem, 0.7vh, 0.5rem);
-  box-shadow: 3px 3px 0 #111111;
-}
-
-.gh-real-header {
-  padding-bottom: clamp(0.24rem, 0.6vh, 0.4rem);
-}
-
-.gh-user-bio {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  max-height: 2.6em;
-}
-
-.gh-calendar-container {
-  padding: clamp(4px, 0.68vh, 7px) 10px;
-}
-
-.gh-calendar-header {
-  margin-bottom: 3px;
-}
-
-.gh-day-cell {
-  width: clamp(8px, 1.28vh, 10px);
-  height: clamp(8px, 1.28vh, 10px);
-}
-
-.gh-calendar-footer {
-  margin-top: 4px;
-}
-
-.gh-events-strip {
-  padding: clamp(4px, 0.65vh, 6px) 10px;
-}
-
-.gh-events-header {
-  margin-bottom: 3px;
-}
-
-.gh-events-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 5px;
-}
-
-.gh-event-row {
-  padding: 4px 7px;
-  gap: 5px;
-  font-size: clamp(0.64rem, 1.15vh, 0.72rem);
-}
-
-.gh-pinned-section {
-  gap: clamp(3px, 0.6vh, 6px);
-}
-
-.gh-pinned-grid {
-  gap: clamp(4px, 0.75vh, 7px);
-  min-height: 0;
-  align-content: start;
-}
-
-.gh-repo-card {
-  min-height: clamp(44px, 6vh, 62px);
-  padding: clamp(4px, 0.7vh, 7px) 9px;
-  gap: 3px;
-}
-
-.gh-repo-desc {
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* ---------- 05 CERTIFICATES ---------- */
-.comic-certificates-container {
-  gap: clamp(0.32rem, 0.8vh, 0.62rem);
-  max-width: 1080px;
-}
-
-.cert-filter-and-controls {
-  padding-bottom: clamp(0.25rem, 0.6vh, 0.45rem);
-}
-
-.comic-certificates-horizontal-track {
-  height: clamp(275px, 44vh, 345px);
-  padding: 0.3rem 0.3rem clamp(0.42rem, 0.95vh, 0.7rem);
-  gap: clamp(0.68rem, 1.15vw, 0.95rem);
-  overflow-x: scroll;
-  scrollbar-gutter: stable;
-}
-
-.comic-certificate-card-horizontal {
-  height: 100%;
-  min-height: 0;
-  flex: 0 0 clamp(245px, 22vw, 275px);
-  width: clamp(245px, 22vw, 275px);
-}
-
-.comic-certificate-card-horizontal .cert-meta-info {
-  min-height: 2.85rem;
-}
-
-.comic-certificate-card-horizontal .cert-skills-pills {
-  height: 2.2rem;
-  gap: 0.18rem;
-}
-
-.comic-certificate-card-horizontal .cert-card-body {
-  padding: clamp(0.35rem, 0.85vh, 0.58rem) 0.68rem clamp(0.38rem, 0.9vh, 0.6rem);
-  gap: clamp(0.2rem, 0.55vh, 0.34rem);
-}
-
-.cert-emblem-showcase-box {
-  height: clamp(74px, 13vh, 114px);
-}
-
-.comic-certificate-card-horizontal .cert-title {
-  font-size: clamp(0.86rem, 1.7vh, 0.98rem);
-}
-
-.comic-certificate-card-horizontal .cert-description {
-  font-size: clamp(0.66rem, 1.22vh, 0.74rem);
-}
-
-.comic-certificate-card-horizontal .cert-btn {
-  padding: clamp(0.24rem, 0.6vh, 0.34rem) 0.48rem;
-  font-size: clamp(0.7rem, 1.32vh, 0.8rem);
-}
-
-/* ---------- 06 FAQ ---------- */
-.comic-faq-container {
-  gap: clamp(1rem, 2.5vw, 2rem);
-  align-items: center;
-  padding-top: clamp(0.25rem, 0.9vh, 0.7rem);
-}
-
-.faq-header {
-  position: static;
-}
-
-.faq-title {
-  font-size: clamp(1.75rem, 4vh, 2.55rem);
-}
-
-.faq-burst {
-  width: clamp(62px, 9.5vh, 84px);
-  height: clamp(62px, 9.5vh, 84px);
-  margin-top: clamp(0.5rem, 1.3vh, 0.95rem);
-}
-
-.faq-burst span {
-  font-size: clamp(1.9rem, 4.5vh, 2.7rem);
-}
-
-.faq-list {
-  gap: clamp(0.28rem, 0.75vh, 0.48rem);
-}
-
-.faq-question {
-  padding: clamp(0.28rem, 0.7vh, 0.46rem) 0.72rem;
-}
-
-.faq-question-text {
-  font-size: clamp(0.8rem, 1.5vh, 0.9rem);
-}
-
-/* ---------- 07 CONTACTS ---------- */
-.contacts-comic-spread {
-  gap: clamp(0.65rem, 1.5vh, 1.1rem);
-  grid-template-columns: 345px 1fr;
-}
-
-.contacts-dossier-panel {
-  padding: clamp(0.5rem, 1.1vh, 0.85rem) clamp(0.75rem, 1.3vw, 1.05rem);
-  gap: clamp(0.28rem, 0.7vh, 0.52rem);
-  box-shadow: 3px 3px 0 #111111;
-}
-
-.contacts-speech-bubble {
-  padding: clamp(0.32rem, 0.72vh, 0.48rem) 0.65rem;
-  margin-bottom: 0;
-}
-
-.contacts-speech-bubble .speech-quote {
-  font-size: clamp(0.68rem, 1.28vh, 0.76rem);
-}
-
-.direct-channels-list {
-  gap: clamp(0.22rem, 0.6vh, 0.38rem);
-  margin-bottom: 0;
-}
-
-.channel-comic-card {
-  padding: clamp(0.24rem, 0.6vh, 0.36rem) 0.6rem;
-}
-
-.panel-transmission-console {
-  padding: 0;
-}
-
-.comic-dispatch-form {
-  padding: clamp(0.5rem, 1.1vh, 0.85rem) clamp(0.75rem, 1.3vw, 1.05rem);
-  gap: clamp(0.28rem, 0.7vh, 0.52rem);
-}
-
-.comic-form-input,
-.comic-form-textarea {
-  padding: clamp(0.28rem, 0.72vh, 0.44rem) 0.68rem;
-  font-size: clamp(0.74rem, 1.38vh, 0.84rem);
-}
-
-.comic-form-textarea {
-  min-height: clamp(48px, 8vh, 80px);
-}
-
-.submit-btn {
-  padding: clamp(0.3rem, 0.72vh, 0.44rem);
-}
-
-/* ---------- Tablet / Mobile: sections stack and grow naturally ---------- */
-@media (max-width: 960px) {
-  .comic-hero-section,
+/* ==========================================================================
+   DESKTOP PER-SECTION FIT (>= 961px)
+   Every chapter fits inside 100vh - 54px while preserving readable scale.
+   ========================================================================== */
+@media (min-width: 961px) {
   .comic-about-section,
-  .comic-contacts-section {
-    height: auto;
-    max-height: none;
-    min-height: calc(100vh - 56px);
-    overflow-y: visible;
-    overflow-x: clip;
-    padding: 1.35rem 1rem 4.75rem;
-  }
-
   .comic-projects-section,
   .comic-github-section,
   .comic-certificates-section,
-  .comic-faq-section {
-    height: auto;
-    max-height: none;
-    min-height: 0;
-    justify-content: flex-start;
-    overflow-y: visible;
-    overflow-x: clip;
-    padding: 1.5rem 1rem 5rem;
+  .comic-faq-section,
+  .comic-contacts-section {
+    min-height: 100%;
+    padding: clamp(0.65rem, 1.5vh, 1.35rem) var(--section-pad-x);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
   }
 
-  /* Restore stacked side-quests cards on tablet/mobile */
+  /* Compact shared section headers so content gets maximum vertical room */
+  .comic-section-header {
+    margin-bottom: clamp(0.55rem, 1.35vh, 1rem);
+  }
+
+  .comic-header-badge {
+    margin-bottom: 0.3rem;
+    padding: 0.12rem 0.48rem;
+  }
+
+  .comic-section-title {
+    font-size: clamp(1.6rem, 2.9vh, 2.25rem);
+    margin-bottom: 0.18rem;
+  }
+
+  .comic-section-subtitle {
+    font-size: clamp(0.76rem, 1.38vh, 0.86rem);
+    line-height: 1.38;
+  }
+
+  /* 01 HERO */
+  .comic-hero-section {
+    min-height: calc(100vh - var(--nav-height));
+    padding: clamp(0.85rem, 2vh, 1.5rem) var(--section-pad-x);
+  }
+
+  .hero-split-body {
+    min-height: clamp(340px, 47vh, 435px);
+  }
+
+  .hero-left-zone {
+    padding: clamp(1rem, 2.2vh, 1.75rem) clamp(1.25rem, 2.4vw, 2.1rem);
+  }
+
+  .hero-lead-copy {
+    margin-bottom: clamp(0.55rem, 1.3vh, 0.85rem);
+  }
+
+  .hero-stack-pills,
+  .hero-role-lens {
+    margin-bottom: clamp(0.5rem, 1.2vh, 0.8rem);
+  }
+
+  .hero-cta-row {
+    margin-bottom: clamp(0.6rem, 1.4vh, 0.9rem);
+  }
+
+  /* 02 ABOUT */
+  .about-comic-spread {
+    gap: clamp(0.8rem, 1.5vw, 1.15rem);
+    grid-template-columns: clamp(325px, 31vw, 375px) 1fr;
+  }
+
+  .about-dossier-panel {
+    padding: clamp(0.7rem, 1.4vh, 1rem) 1.15rem;
+    gap: clamp(0.42rem, 0.95vh, 0.65rem);
+  }
+
+  .avatar-comic-border {
+    width: clamp(50px, 6.2vh, 62px);
+    height: clamp(50px, 6.2vh, 62px);
+  }
+
+  .about-speech-bubble {
+    padding: clamp(0.42rem, 0.95vh, 0.62rem) 0.78rem;
+  }
+
+  .about-quote {
+    font-size: clamp(0.76rem, 1.35vh, 0.84rem);
+    line-height: 1.42;
+  }
+
+  .about-vitals-card {
+    padding: clamp(0.42rem, 0.95vh, 0.62rem) 0.78rem;
+    gap: clamp(0.24rem, 0.55vh, 0.38rem);
+  }
+
+  .vital-row {
+    padding-bottom: clamp(0.22rem, 0.5vh, 0.36rem);
+  }
+
+  .vital-label {
+    font-size: 0.68rem;
+  }
+
+  .vital-value {
+    font-size: clamp(0.76rem, 1.32vh, 0.83rem);
+  }
+
+  .comic-box-title {
+    font-size: clamp(0.98rem, 1.8vh, 1.12rem);
+    margin-bottom: clamp(0.32rem, 0.75vh, 0.5rem);
+  }
+
+  .attributes-list {
+    gap: clamp(0.32rem, 0.75vh, 0.52rem);
+  }
+
+  .gauge-header {
+    font-size: clamp(0.78rem, 1.42vh, 0.88rem);
+  }
+
+  .arsenal-groups-grid {
+    gap: clamp(0.28rem, 0.62vh, 0.44rem);
+  }
+
+  .arsenal-group-row {
+    grid-template-columns: 102px 1fr;
+    padding: clamp(0.24rem, 0.55vh, 0.36rem) 0.5rem;
+    gap: 0.25rem 0.5rem;
+  }
+
+  .arsenal-group-label {
+    font-size: 0.64rem;
+    padding-top: 0.18rem;
+  }
+
+  .arsenal-pills-grid {
+    gap: 0.26rem;
+  }
+
+  .arsenal-sticker {
+    padding: 0.12rem 0.42rem;
+    font-size: clamp(0.72rem, 1.32vh, 0.8rem);
+  }
+
+  .code-box {
+    padding: clamp(0.34rem, 0.78vh, 0.5rem) 0.62rem;
+  }
+
+  .code-info p {
+    font-size: clamp(0.72rem, 1.25vh, 0.79rem);
+    line-height: 1.3;
+  }
+
+  .about-ojt-banner {
+    margin-top: clamp(0.45rem, 1vh, 0.75rem);
+    padding: clamp(0.34rem, 0.75vh, 0.5rem) 0.85rem;
+  }
+
+  .ojt-details {
+    font-size: clamp(0.74rem, 1.32vh, 0.82rem);
+  }
+
+  .about-milestones-grid {
+    margin-top: clamp(0.42rem, 0.9vh, 0.7rem);
+    gap: clamp(0.5rem, 0.95vw, 0.72rem);
+  }
+
+  .milestone-card {
+    padding: clamp(0.42rem, 0.95vh, 0.62rem) 0.72rem;
+    gap: 0.14rem;
+  }
+
+  .milestone-title {
+    font-size: clamp(0.78rem, 1.38vh, 0.88rem);
+  }
+
+  .milestone-detail {
+    font-size: clamp(0.7rem, 1.22vh, 0.78rem);
+    line-height: 1.3;
+  }
+
+  /* 03 PROJECTS */
+  .comic-projects-section .comic-section-subtitle {
+    margin-bottom: clamp(0.32rem, 0.7vh, 0.55rem);
+  }
+
+  .projects-role-strip {
+    margin-top: clamp(0.28rem, 0.65vh, 0.48rem);
+    gap: 0.24rem;
+  }
+
+  .comic-projects-grid {
+    gap: clamp(0.75rem, 1.1vw, 1rem);
+  }
+
+  .comic-wireframe-frame {
+    height: clamp(86px, 12.2vh, 118px);
+  }
+
+  .project-card-topbar {
+    padding: 0.28rem 0.7rem;
+  }
+
+  .project-card-body {
+    padding: clamp(0.5rem, 1.05vh, 0.78rem) 0.82rem clamp(0.55rem, 1.15vh, 0.82rem);
+    gap: clamp(0.28rem, 0.6vh, 0.44rem);
+  }
+
+  .project-card-title {
+    font-size: clamp(1.06rem, 1.95vh, 1.28rem);
+  }
+
+  .project-card-tagline {
+    font-size: clamp(0.74rem, 1.3vh, 0.82rem);
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .project-card-summary {
+    font-size: clamp(0.74rem, 1.32vh, 0.82rem);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .comic-project-card.no-preview .project-card-summary {
+    -webkit-line-clamp: 6;
+  }
+
+  .project-metric-pill {
+    font-size: clamp(0.68rem, 1.15vh, 0.74rem);
+    padding: 0.05rem 0.34rem;
+  }
+
+  .comic-tech-pill {
+    font-size: clamp(0.7rem, 1.2vh, 0.76rem);
+    padding: 0.06rem 0.36rem;
+  }
+
+  .comic-card-btn {
+    min-height: 32px;
+    padding: 0.26rem 0.36rem;
+    font-size: clamp(0.72rem, 1.25vh, 0.8rem);
+  }
+
+  /* Compact single-row Side-Quests Strip on Desktop */
   .projects-more-shelf {
-    display: block;
-    padding: 0.75rem 0.85rem;
+    margin-top: clamp(0.45rem, 1vh, 0.78rem);
+    padding: clamp(0.38rem, 0.85vh, 0.56rem) 0.78rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
   }
 
   .more-shelf-header {
-    margin-bottom: 0.55rem;
+    margin-bottom: 0;
+    flex-shrink: 0;
   }
 
   .more-shelf-sub {
-    display: inline;
+    display: none;
+  }
+
+  .more-shelf-grid {
+    flex: 1;
+    min-width: 0;
+    gap: 0.48rem;
   }
 
   .more-quest-pill {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 0.55rem 0.65rem;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(0.28rem, 0.65vh, 0.42rem) 0.6rem;
+    gap: 0.35rem;
   }
 
   .more-quest-tag,
   .more-quest-role {
-    display: inline-block;
+    display: none;
   }
 
-  .comic-hero-section {
-    padding: 1rem 1rem 4.75rem;
+  .more-quest-title {
+    font-size: clamp(0.88rem, 1.55vh, 0.98rem);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  .hero-poster-frame {
-    height: auto;
-    max-height: none;
+  .more-quest-cta {
+    margin-top: 0;
+    padding-top: 0;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
-  .comic-about-container,
-  .comic-projects-container,
-  .comic-github-container,
-  .comic-certificates-container,
-  .comic-faq-container,
-  .comic-contacts-container,
-  .about-dossier-panel,
-  .attributes-box,
-  .arsenal-box,
-  .hero-code-strip,
-  .contacts-dossier-panel,
-  .gh-real-card-wrapper,
-  .gh-calendar-container,
-  .comic-project-card {
-    height: auto;
-    min-height: 0;
-    min-width: 0;
-    max-width: 100%;
-    box-sizing: border-box;
+  /* 04 GITHUB */
+  .comic-github-container {
+    gap: clamp(0.45rem, 0.95vh, 0.72rem);
   }
 
-  .comic-projects-grid,
+  .comic-github-section .comic-section-header {
+    margin-bottom: 0.1rem;
+  }
+
+  .comic-github-section .comic-section-subtitle {
+    margin: 0 0 0.5rem;
+  }
+
+  .gh-real-card-wrapper {
+    padding: clamp(0.65rem, 1.35vh, 0.95rem) 1.15rem;
+    gap: clamp(0.45rem, 0.95vh, 0.7rem);
+  }
+
+  .gh-real-header {
+    padding-bottom: clamp(0.38rem, 0.85vh, 0.6rem);
+  }
+
+  .gh-user-avatar {
+    width: 42px;
+    height: 42px;
+  }
+
+  .gh-calendar-container {
+    padding: clamp(6px, 1vh, 10px) 12px;
+  }
+
+  .gh-calendar-header {
+    margin-bottom: 4px;
+  }
+
+  .gh-day-cell {
+    width: clamp(8px, 1.2vh, 10px);
+    height: clamp(8px, 1.2vh, 10px);
+  }
+
+  .gh-calendar-footer {
+    margin-top: 5px;
+  }
+
+  .gh-events-strip {
+    padding: clamp(6px, 0.95vh, 9px) 10px;
+    gap: 5px;
+  }
+
+  .gh-event-row {
+    padding: 4px 8px;
+  }
+
+  .gh-pinned-section {
+    gap: 6px;
+  }
+
   .gh-pinned-grid {
+    gap: 8px;
+  }
+
+  .gh-repo-card {
     min-height: 0;
+    padding: clamp(6px, 1vh, 9px) 11px;
+    gap: 4px;
   }
 
-  .gh-pinned-grid {
-    grid-template-columns: minmax(0, 1fr);
+  .gh-repo-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
-  .comic-projects-grid,
-  .comic-projects-grid.count-2,
-  .comic-projects-grid.count-4,
-  .comic-projects-grid.is-carousel {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    gap: 1rem;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-x pan-y;
-    scroll-behavior: smooth;
-    scroll-snap-type: x mandatory;
-    padding: 0.25rem 0.2rem 0.8rem;
-    width: 100%;
-    box-sizing: border-box;
+  /* 05 CERTIFICATES (Fits 1 screen without ever clipping buttons!) */
+  .comic-certificates-container {
+    gap: clamp(0.45rem, 0.95vh, 0.72rem);
   }
 
-  .comic-projects-grid .comic-project-card,
-  .comic-projects-grid.is-carousel .comic-project-card {
-    flex: 0 0 min(315px, calc((100% - 1rem) / 2));
-    min-width: 265px;
-    scroll-snap-align: start;
+  .comic-certificates-section .comic-section-header {
+    margin-bottom: 0.15rem;
   }
 
-  .comic-projects-grid.count-1 {
-    display: flex;
-    justify-content: center;
-    overflow-x: visible;
-  }
-
-  .comic-projects-grid.count-1 .comic-project-card {
-    flex: 0 1 420px;
-    width: 100%;
-    max-width: 420px;
+  .cert-filter-and-controls {
+    padding-bottom: clamp(0.42rem, 0.95vh, 0.68rem);
   }
 
   .comic-certificates-horizontal-track {
+    padding: 0.3rem 0.3rem clamp(0.55rem, 1.2vh, 0.85rem);
+  }
+
+  .comic-certificate-card-horizontal {
+    min-height: clamp(345px, 47vh, 395px);
     height: auto;
-    min-height: 0;
-    scrollbar-gutter: auto;
-  }
-
-  .comic-faq-container {
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-  }
-
-  .about-comic-spread,
-  .contacts-comic-spread {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .comic-wireframe-frame {
-    height: 155px;
   }
 
   .cert-emblem-showcase-box {
-    height: 120px;
-  }
-}
-
-@media (max-width: 720px) {
-  .comic-projects-grid,
-  .comic-projects-grid.count-2,
-  .comic-projects-grid.count-4,
-  .comic-projects-grid.is-carousel {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    gap: 0.85rem;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-x pan-y;
-    scroll-snap-type: x mandatory;
-    padding: 0.25rem 0.2rem 0.8rem;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
+    height: clamp(78px, 11.5vh, 98px);
   }
 
-  .comic-projects-grid .comic-project-card,
-  .comic-projects-grid.is-carousel .comic-project-card {
-    flex: 0 0 min(275px, 80vw);
-    width: min(275px, 80vw);
-    min-width: 0;
-    max-width: none;
-    scroll-snap-align: start;
+  .comic-certificate-card-horizontal .cert-card-body {
+    padding: clamp(0.52rem, 1.1vh, 0.72rem) 0.82rem clamp(0.58rem, 1.2vh, 0.78rem);
+    gap: clamp(0.28rem, 0.65vh, 0.42rem);
   }
 
-  .comic-projects-grid.count-1 {
-    display: flex;
-    justify-content: center;
-    overflow-x: visible;
-    padding: 0.25rem 0 0.5rem;
+  .comic-certificate-card-horizontal .cert-description {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: clamp(0.74rem, 1.32vh, 0.82rem);
+    line-height: 1.4;
   }
 
-  .comic-projects-grid.count-1 .comic-project-card {
-    flex: 0 1 100%;
-    width: 100%;
-    max-width: 100%;
-  }
-}
-
-@media (max-width: 600px) {
-  .comic-about-section,
-  .comic-contacts-section {
-    min-height: 0;
-    padding: 1.15rem 1rem 5rem;
+  .comic-certificate-card-horizontal .cert-btn {
+    min-height: 36px;
+    padding: 0.34rem 0.55rem;
   }
 
-  .comic-projects-section,
-  .comic-github-section,
-  .comic-certificates-section,
-  .comic-faq-section {
-    min-height: 0;
-    padding: 1.15rem 1rem 5rem;
+  /* 06 FAQ */
+  .comic-faq-container {
+    align-items: center;
   }
 
-  .comic-hero-section {
-    padding: 0.75rem 1rem 4.75rem;
+  .faq-header-reveal {
+    position: static;
   }
 
-  .hero-poster-frame,
-  .comic-about-container,
-  .comic-projects-container,
-  .comic-github-container,
-  .comic-certificates-container,
-  .comic-faq-container,
-  .comic-contacts-container {
-    width: 100%;
-    max-width: min(100%, 460px);
-    margin-left: auto;
-    margin-right: auto;
-    min-width: 0;
+  .faq-header {
+    padding: clamp(0.9rem, 1.8vh, 1.25rem) 1.2rem;
   }
 
-  /* Compact borders & shadows on mobile so cards never clip at viewport edges */
-  .hero-poster-frame,
-  .about-dossier-panel,
-  .comic-project-card,
-  .gh-real-card-wrapper,
-  .comic-certificate-card-horizontal,
-  .faq-item,
+  .faq-burst-stage {
+    margin-top: clamp(0.55rem, 1.2vh, 0.9rem);
+    padding: 0.52rem 0.75rem;
+  }
+
+  .faq-manual-callout {
+    margin-top: clamp(0.55rem, 1.2vh, 0.85rem);
+    padding-top: clamp(0.55rem, 1.2vh, 0.8rem);
+  }
+
+  .faq-list {
+    gap: clamp(0.36rem, 0.85vh, 0.58rem);
+  }
+
+  .faq-question {
+    min-height: clamp(40px, 5.2vh, 48px);
+    padding: clamp(0.38rem, 0.85vh, 0.6rem) 0.85rem;
+  }
+
+  /* 07 CONTACTS */
   .contacts-dossier-panel {
-    border-width: 1.5px;
-    box-shadow: 2.5px 2.5px 0px #111111;
-    border-radius: 4px;
+    padding: clamp(0.75rem, 1.5vh, 1.08rem) 1.15rem;
+    gap: clamp(0.45rem, 1vh, 0.72rem);
   }
 
-  .comic-header-badge {
-    flex-wrap: wrap;
-    justify-content: center;
+  .contacts-speech-bubble {
+    padding: clamp(0.48rem, 1vh, 0.68rem) 0.82rem;
+    margin-bottom: 0.1rem;
   }
 
-  .comic-section-title {
-    font-size: clamp(1.55rem, 7.5vw, 2.05rem);
+  .direct-channels-list {
+    gap: clamp(0.34rem, 0.78vh, 0.52rem);
   }
 
-  .comic-section-subtitle {
-    font-size: 0.8rem;
-    line-height: 1.32;
-  }
-
-  .about-dossier-panel,
-  .contacts-dossier-panel {
-    padding: 0.75rem;
-  }
-
-  .about-cta-cluster {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
-    width: 100%;
-  }
-
-  .about-cta-cluster .comic-btn {
-    width: 100%;
-    padding: 0.45rem 0.5rem;
-    font-size: 0.8rem;
-    justify-content: center;
-  }
-
-  .arsenal-sticker {
-    padding: 0.18rem 0.42rem;
-    font-size: 0.72rem;
+  .channel-comic-card {
+    padding: clamp(0.36rem, 0.8vh, 0.5rem) 0.72rem;
   }
 
   .panel-transmission-console {
@@ -883,179 +493,570 @@
   }
 
   .comic-dispatch-form {
-    padding: 0.75rem;
-    gap: 0.6rem;
+    padding: clamp(0.75rem, 1.5vh, 1.08rem) 1.15rem;
+    gap: clamp(0.45rem, 1vh, 0.72rem);
   }
 
   .comic-form-input,
   .comic-form-textarea {
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    padding: 0.5rem 0.65rem;
-    font-size: 16px;
+    padding: clamp(0.38rem, 0.85vh, 0.52rem) 0.75rem;
   }
 
   .comic-form-textarea {
-    min-height: 80px;
+    min-height: clamp(64px, 9.5vh, 96px);
   }
 
-  .channel-comic-card {
-    padding: 0.5rem 0.65rem;
+  .submit-btn {
+    min-height: 42px;
+    padding: 0.48rem;
+  }
+}
+
+/* Compact Desktop / Laptop Heights (1280x800, 1366x768) */
+@media (min-width: 961px) and (max-height: 830px) {
+  .comic-chapter-divider {
+    height: 16px;
+  }
+
+  .comic-divider-pill {
+    font-size: 0.6rem;
+    padding: 0.02rem 0.48rem;
+  }
+
+  .comic-about-section,
+  .comic-projects-section,
+  .comic-github-section,
+  .comic-certificates-section,
+  .comic-faq-section,
+  .comic-contacts-section {
+    padding-top: 0.42rem;
+    padding-bottom: 3.15rem;
+  }
+
+  .comic-about-section,
+  .comic-projects-section {
+    justify-content: flex-start;
+  }
+
+  .comic-section-header {
+    margin-bottom: 0.28rem;
+  }
+
+  .comic-section-title {
+    font-size: clamp(1.38rem, 2.35vh, 1.78rem);
+    margin-bottom: 0.1rem;
+  }
+
+  .comic-section-subtitle {
+    font-size: 0.75rem;
+    line-height: 1.3;
+  }
+
+  /* About compact fit <= 746px with clear bottom corridor above HUD & ASK ME */
+  .about-dossier-panel {
+    padding: 0.44rem 0.88rem;
+    gap: 0.24rem;
+  }
+
+  .avatar-comic-border {
+    width: 46px;
+    height: 46px;
+  }
+
+  .about-speech-bubble,
+  .about-vitals-card {
+    padding: 0.24rem 0.56rem;
+  }
+
+  .about-quote {
+    font-size: 0.73rem;
+    line-height: 1.32;
+  }
+
+  .vital-row {
+    padding-bottom: 0.14rem;
+  }
+
+  .vital-value {
+    font-size: 0.74rem;
+  }
+
+  .comic-box-title {
+    font-size: 0.94rem;
+    margin-bottom: 0.24rem;
+  }
+
+  .attributes-list {
+    gap: 0.18rem;
+  }
+
+  .gauge-header {
+    font-size: 0.76rem;
+  }
+
+  .arsenal-groups-grid {
+    gap: 0.16rem;
+  }
+
+  .arsenal-group-row {
+    padding: 0.14rem 0.4rem;
+  }
+
+  .arsenal-sticker {
+    padding: 0.08rem 0.36rem;
+    font-size: 0.71rem;
+  }
+
+  .code-box {
+    padding: 0.22rem 0.48rem;
+  }
+
+  .code-info p {
+    font-size: 0.71rem;
+    line-height: 1.24;
+  }
+
+  .about-ojt-banner {
+    margin-top: 0.24rem;
+    padding: 0.2rem 0.65rem;
+  }
+
+  .about-milestones-grid {
+    margin-top: 0.22rem;
+    gap: 0.42rem;
+  }
+
+  .milestone-card {
+    padding: 0.24rem 0.52rem;
+    gap: 0.08rem;
+  }
+
+  .milestone-title {
+    font-size: 0.76rem;
+  }
+
+  .milestone-detail {
+    font-size: 0.68rem;
+    line-height: 1.22;
+  }
+
+  /* Projects compact fit <= 746px with clear bottom corridor above HUD & ASK ME */
+  .comic-projects-section .comic-section-subtitle {
+    margin-bottom: 0.2rem;
+  }
+
+  .projects-role-strip {
+    margin-top: 0.18rem;
+  }
+
+  .comic-wireframe-frame {
+    height: 68px;
+  }
+
+  .project-card-topbar {
+    padding: 0.2rem 0.62rem;
   }
 
   .project-card-body {
-    padding: 0.8rem 0.85rem 0.9rem;
-    gap: 0.5rem;
+    padding: 0.32rem 0.65rem 0.38rem;
+    gap: 0.16rem;
+  }
+
+  .project-card-title {
+    font-size: 1.02rem;
+  }
+
+  .project-card-summary {
+    -webkit-line-clamp: 2;
+    font-size: 0.73rem;
+    line-height: 1.3;
+  }
+
+  .projects-more-shelf {
+    margin-top: 0.24rem;
+    padding: 0.2rem 0.64rem;
+  }
+
+  /* GitHub compact fit <= 746px */
+  .comic-github-container {
+    gap: 0.38rem;
+  }
+
+  .comic-github-section .comic-section-subtitle {
+    margin-bottom: 0.32rem;
+  }
+
+  .gh-real-card-wrapper {
+    padding: 0.52rem 1rem;
+    gap: 0.36rem;
+  }
+
+  .gh-calendar-container {
+    padding: 5px 10px;
+  }
+
+  .gh-day-cell {
+    width: 8px;
+    height: 8px;
+  }
+
+  .gh-events-strip {
+    padding: 4px 8px;
+  }
+
+  .gh-repo-card {
+    padding: 5px 9px;
+  }
+
+  /* Keep ASK ME! & Back to Top low at 1280x800 so #about milestones clear cleanly */
+  .chatbot-widget {
+    bottom: 0.52rem;
+    left: 0.78rem;
+  }
+
+  .chatbot-launcher {
+    height: 40px;
+    padding: 0 0.78rem 0 0.36rem;
+  }
+
+  .back-to-top {
+    bottom: 0.52rem;
+    right: 0.78rem;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* ==========================================================================
+   TABLET & MOBILE SECTION FIT (<= 960px)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .portfolio-section {
+    min-height: 0;
+    scroll-margin-top: 56px;
+  }
+
+  .portfolio-section#home,
+  .portfolio-section#certificates,
+  .portfolio-section#faq {
+    min-height: calc(100svh - 56px);
+  }
+
+  .comic-about-section,
+  .comic-projects-section,
+  .comic-github-section,
+  .comic-certificates-section,
+  .comic-faq-section,
+  .comic-contacts-section {
+    padding: 1.75rem 1rem 2.25rem;
+    overflow-x: clip;
+  }
+
+  .comic-section-header {
+    margin-bottom: 1.15rem;
+  }
+
+  .portfolio-section.section-below .hero-poster-frame,
+  .portfolio-section.section-below .comic-section-header,
+  .portfolio-section.section-below .about-comic-spread,
+  .portfolio-section.section-below .about-ojt-banner,
+  .portfolio-section.section-below .about-milestones-grid,
+  .portfolio-section.section-below .comic-projects-grid,
+  .portfolio-section.section-below .projects-more-shelf,
+  .portfolio-section.section-below .gh-real-card-wrapper,
+  .portfolio-section.section-below .cert-filter-and-controls,
+  .portfolio-section.section-below .comic-certificates-horizontal-track,
+  .portfolio-section.section-below .faq-header,
+  .portfolio-section.section-below .faq-list,
+  .portfolio-section.section-below .contacts-comic-spread {
+    transform: translate3d(0, 14px, 0);
+  }
+
+  .portfolio-section.section-above .hero-poster-frame,
+  .portfolio-section.section-above .comic-section-header,
+  .portfolio-section.section-above .about-comic-spread,
+  .portfolio-section.section-above .about-ojt-banner,
+  .portfolio-section.section-above .about-milestones-grid,
+  .portfolio-section.section-above .comic-projects-grid,
+  .portfolio-section.section-above .projects-more-shelf,
+  .portfolio-section.section-above .gh-real-card-wrapper,
+  .portfolio-section.section-above .cert-filter-and-controls,
+  .portfolio-section.section-above .comic-certificates-horizontal-track,
+  .portfolio-section.section-above .faq-header,
+  .portfolio-section.section-above .faq-list,
+  .portfolio-section.section-above .contacts-comic-spread {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+/* Mobile SectionFit Optimization (<= 600px, targeted 360px–430px phones) */
+@media (max-width: 600px) {
+  .comic-chapter-divider {
+    height: 20px;
+  }
+
+  .comic-divider-pill {
+    font-size: 0.62rem;
+    padding: 0.04rem 0.5rem;
+  }
+
+  .comic-section-header {
+    margin-bottom: 0.9rem;
+  }
+
+  .comic-header-badge {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 0.4rem;
+    padding: 0.14rem 0.48rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .badge-rule {
+    font-size: 0.64rem;
+    line-height: 1.25;
+  }
+
+  .comic-section-title {
+    font-size: clamp(1.55rem, 7.2vw, 1.95rem);
+    margin-bottom: 0.26rem;
+  }
+
+  .comic-section-subtitle {
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
+  /* 01 HERO: Fits cleanly inside 1 mobile screen */
+  .comic-hero-section {
+    min-height: calc(100svh - 56px);
+    padding: 0.65rem 0.75rem 1.25rem;
+    align-items: center;
+  }
+
+  .hero-right-zone {
+    height: 158px;
+  }
+
+  .hero-right-zone .nico-sprite-hero {
+    height: 152px;
+  }
+
+  .hero-portrait-caption {
+    top: 8px;
+    right: 8px;
+    font-size: 0.6rem;
+    padding: 0.1rem 0.36rem;
+  }
+
+  .hero-left-zone {
+    padding: 0.78rem 0.88rem 0.82rem;
+  }
+
+  .hero-issue-badge {
+    margin-bottom: 0.38rem;
+    padding: 0.12rem 0.42rem;
+  }
+
+  .hero-display-title {
+    font-size: clamp(1.85rem, 8.6vw, 2.3rem);
+    margin-bottom: 0.22rem;
+  }
+
+  .hero-display-subtitle {
+    font-size: 0.72rem;
+    margin-bottom: 0.42rem;
+    line-height: 1.3;
+  }
+
+  .hero-lead-copy {
+    font-size: 0.84rem;
+    line-height: 1.42;
+    margin-bottom: 0.6rem;
+  }
+
+  .hero-stack-pills {
+    gap: 0.3rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .hero-stack-pill {
+    font-size: 0.76rem;
+    padding: 0.14rem 0.45rem;
+  }
+
+  .hero-role-lens {
+    margin-bottom: 0.6rem;
+  }
+
+  .hero-cta-row {
+    gap: 0.45rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .hero-primary-btn,
+  .hero-secondary-btn {
+    min-height: 44px;
+    padding: 0.42rem 0.5rem;
+    font-size: 0.92rem;
+  }
+
+  .hero-metrics-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.32rem;
+    padding-top: 0.58rem;
+  }
+
+  .hero-metric-cell {
+    padding: 0.28rem 0.35rem;
+  }
+
+  .hero-metric-value {
+    font-size: 0.88rem;
+  }
+
+  .hero-metric-label {
+    font-size: 0.64rem;
+  }
+
+  .hero-card-footer {
+    padding: 0.55rem 0.85rem;
+    gap: 0.42rem;
+  }
+
+  /* 02 ABOUT */
+  .comic-about-section,
+  .comic-projects-section,
+  .comic-github-section,
+  .comic-certificates-section,
+  .comic-faq-section,
+  .comic-contacts-section {
+    padding: 1.4rem 0.75rem 1.85rem;
+  }
+
+  .about-dossier-panel {
+    padding: 0.85rem;
+    gap: 0.68rem;
+  }
+
+  .about-milestones-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.6rem;
+    padding-bottom: 0.35rem;
+  }
+
+  .about-milestones-grid > * {
+    flex: 0 0 min(248px, 76vw);
+    scroll-snap-align: start;
+  }
+
+  .about-milestones-grid .comic-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* 03 PROJECTS */
+  .comic-wireframe-frame {
+    height: 124px;
+  }
+
+  .project-card-body {
+    padding: 0.78rem 0.82rem 0.85rem;
+    gap: 0.44rem;
   }
 
   .project-card-summary {
     font-size: 0.82rem;
-    line-height: 1.4;
-  }
-
-  .project-actions-row {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    gap: 0.42rem;
-    width: 100%;
+    line-height: 1.42;
   }
 
   .comic-card-btn {
-    flex: 1 1 0;
-    width: auto;
-    min-width: 0;
-    padding: 0.4rem 0.22rem;
-    font-size: 0.76rem;
-    letter-spacing: 0.04em;
-    box-shadow: 2px 2px 0px #111111;
-    white-space: nowrap;
+    min-height: 44px;
+    padding: 0.38rem 0.28rem;
+    font-size: 0.78rem;
   }
 
-  .gh-pinned-grid {
-    gap: 0.5rem;
+  .projects-more-shelf {
+    margin-top: 0.95rem;
+    padding: 0.78rem 0.82rem;
   }
 
-  .gh-events-list {
+  .more-shelf-grid {
     display: flex;
-    flex-direction: column;
-    gap: 4px;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.55rem;
+    padding-bottom: 0.3rem;
   }
 
-  .gh-repo-desc {
-    -webkit-line-clamp: 2;
-  }
-
-  .gh-repo-card {
-    min-height: 0;
-    padding: 0.55rem 0.68rem;
-  }
-
-  .comic-certificates-horizontal-track {
-    min-height: 0;
-    height: auto;
-    padding: 0.25rem 0.2rem 0.75rem;
-    gap: 0.75rem;
-    touch-action: pan-x pan-y;
-  }
-
-  .comic-certificate-card-horizontal {
-    flex: 0 0 min(255px, 76vw);
-    width: min(255px, 76vw);
-    height: auto;
+  .more-quest-pill {
+    flex: 0 0 min(215px, 68vw);
     scroll-snap-align: start;
+    min-height: 44px;
   }
 
-  .comic-certificate-card-horizontal .cert-title {
-    font-size: 0.95rem;
+  /* 04 GITHUB */
+  .gh-real-card-wrapper {
+    padding: 0.8rem;
+    gap: 0.72rem;
   }
 
-  .comic-certificate-card-horizontal .cert-skills-pills {
-    height: auto;
-    min-height: 0;
-  }
-
-  .comic-certificate-card-horizontal .cert-btn {
-    padding: 0.38rem 0.55rem;
-    font-size: 0.82rem;
-  }
-
-  .faq-question {
-    padding: 0.55rem 0.68rem;
-  }
-
-  .faq-question-text {
-    font-size: 0.88rem;
-  }
-
-  .comic-wireframe-frame {
-    height: 140px;
-  }
-
+  /* 05 CERTIFICATES */
   .cert-emblem-showcase-box {
-    height: 100px;
-  }
-}
-
-@media (max-width: 349px) {
-  .about-cta-cluster {
-    grid-template-columns: 1fr;
+    height: 88px;
   }
 
-  .project-actions-row {
-    flex-wrap: wrap;
-  }
-}
-
-
-@media (prefers-reduced-motion: reduce) {
-  .portfolio-section,
-  .portfolio-section .hero-poster-frame,
-  .portfolio-section .comic-section-header,
-  .portfolio-section .about-dossier-panel,
-  .portfolio-section .comic-projects-grid,
-  .portfolio-section .gh-real-card-wrapper,
-  .portfolio-section .cert-filter-and-controls,
-  .portfolio-section .comic-certificates-horizontal-track,
-  .portfolio-section .faq-header,
-  .portfolio-section .faq-list,
-  .portfolio-section .contacts-dossier-panel {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-
-  .nav-btn,
-  .comic-mobile-toggle,
-  .comic-btn,
-  .back-to-top,
-  .hero-stack-pill.highlight,
-  .hero-primary-btn,
-  .hero-secondary-btn,
-  .hero-resume-pill,
-  .hero-social-circle,
-  .arsenal-sticker,
-  .comic-project-card,
-  .project-preview-img,
-  .comic-filter-btn,
-  .projects-arrow-btn,
-  .comic-card-btn,
-  .comic-modal-close,
-  .pdf-tab-btn,
-  .pdf-link-btn,
-  .pdf-step-btn,
   .comic-certificate-card-horizontal,
-  .cert-real-badge-img-large,
-  .canva-custom-badge-large,
-  .cert-filter-pill,
-  .comic-arrow-btn,
-  .cert-btn,
-  .gh-repo-card,
-  .gh-btn-follow,
-  .channel-comic-card,
-  .social-pill,
-  .tab-scroll-chevron {
-    transition: none;
+  .comic-certificates-horizontal-track.is-sparse .comic-certificate-card-horizontal {
+    flex: 0 0 min(286px, 82vw);
+    width: min(286px, 82vw);
+    min-height: 360px;
+  }
+
+  .comic-certificate-card-horizontal .cert-card-body {
+    padding: 0.65rem 0.78rem 0.78rem;
+    gap: 0.4rem;
+  }
+
+  /* 06 FAQ */
+  .faq-header {
+    padding: 0.9rem;
+  }
+
+  .faq-list {
+    gap: 0.55rem;
+  }
+
+  /* 07 CONTACTS */
+  .contacts-dossier-panel {
+    padding: 0.85rem;
+    gap: 0.65rem;
+  }
+
+  .comic-dispatch-form {
+    padding: 0.85rem;
+    gap: 0.62rem;
+  }
+
+  .comic-form-textarea {
+    min-height: 76px;
+  }
+
+  .chatbot-widget {
+    left: 0.6rem;
+    bottom: 0.65rem;
+  }
+
+  .back-to-top {
+    right: 0.6rem;
+    bottom: 0.65rem;
   }
 }

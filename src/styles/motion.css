@@ -1,0 +1,458 @@
+/* ==========================================================================
+   COMIC MOTION, CHROMA ATMOSPHERE & REUSABLE PRIMITIVE STYLES
+   GPU-friendly (transform & opacity), honoring prefers-reduced-motion.
+   ========================================================================== */
+
+@keyframes comicWashDrift {
+  0% {
+    transform: translate3d(-2%, -1.5%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2.5%, 2%, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-2%, -1.5%, 0) scale(1);
+  }
+}
+
+@keyframes gradientBorderShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes cardReflowIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes comicBurstPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) rotate(-14deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08) rotate(-4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+/* ---------- Soft Chromatic Wash Layer (Animated only on visible Hero to preserve GPU headroom) ---------- */
+.comic-ambient-wash {
+  position: absolute;
+  inset: -8% -4%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.9;
+  background:
+    radial-gradient(46% 38% at 14% 22%, var(--wash-cyan) 0%, transparent 72%),
+    radial-gradient(44% 40% at 86% 24%, var(--wash-pink) 0%, transparent 72%),
+    radial-gradient(50% 42% at 52% 84%, var(--wash-yellow) 0%, transparent 74%);
+}
+
+.portfolio-section#home.section-in-view .comic-ambient-wash {
+  animation: comicWashDrift 24s ease-in-out infinite;
+}
+
+/* Pause decorative motion offscreen for crisp scroll performance & battery savings */
+.portfolio-section.section-above *,
+.portfolio-section.section-below * {
+  animation-play-state: paused !important;
+}
+
+/* Subtle Comic Paper Grain Overlay */
+.comic-paper-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--paper-grain-opacity);
+  background-image:
+    radial-gradient(var(--comic-ink) 0.75px, transparent 0.75px),
+    radial-gradient(var(--comic-ink) 0.75px, transparent 0.75px);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+
+/* Parallax-Linked Halftone Layer (transform written directly on scroll) */
+.has-halftone-parallax {
+  transform: translate3d(0, 0, 0);
+}
+
+/* ---------- Mouse-Responsive Card Spotlight ---------- */
+.has-spotlight {
+  position: relative;
+}
+
+.has-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: var(--spot-active, 0);
+  transition: opacity var(--dur-med) var(--ease-smooth);
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--spotlight-color) 0%,
+    var(--spotlight-edge) 36%,
+    transparent 70%
+  );
+  border-radius: inherit;
+}
+
+.has-spotlight > * {
+  position: relative;
+  z-index: 3;
+}
+
+/* ---------- Chromatic Gradient Border Frame (GPU opacity boost on hover, zero CPU paint loops) ---------- */
+.gradient-border-card {
+  position: relative;
+}
+
+.gradient-border-card::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2.5px;
+  background: linear-gradient(125deg, #FF2E63 0%, #FFE600 32%, #00C2FF 66%, #7C3AED 100%);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.76;
+  transition: opacity var(--dur-fast) ease;
+}
+
+.gradient-border-card:hover::after {
+  opacity: 1;
+}
+
+/* ---------- Panel-Slam Reveal Animation ---------- */
+.comic-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.975) rotate(-0.45deg);
+  transition:
+    opacity 520ms var(--ease-smooth),
+    transform 560ms var(--ease-comic);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.comic-reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+}
+
+/* Staggered Filter Reflow Animation */
+.comic-reflow-item {
+  animation: cardReflowIn 320ms var(--ease-comic) backwards;
+  animation-delay: calc(var(--stagger-i, 0) * 45ms);
+}
+
+/* ---------- Gradient Headline Accent ---------- */
+.title-gradient-word {
+  display: inline-block;
+  background: var(--gradient-headline);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(1.5px 1.5px 0px var(--comic-ink));
+}
+
+[data-theme="dark"] .title-gradient-word {
+  filter: drop-shadow(2px 2px 0px #020408);
+}
+
+/* ---------- Comic Action Burst Tag ---------- */
+.comic-burst-tag {
+  position: absolute;
+  top: -12px;
+  right: 12px;
+  z-index: 8;
+  padding: 0.14rem 0.55rem;
+  background: var(--comic-yellow);
+  color: var(--comic-ink);
+  border: 2px solid var(--comic-ink);
+  box-shadow: 2px 2px 0 var(--comic-ink);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  line-height: 1.05;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.65) rotate(-10deg);
+  transition: opacity var(--dur-fast) ease, transform var(--dur-med) var(--ease-comic);
+}
+
+.has-burst-trigger:hover .comic-burst-tag,
+.has-burst-trigger:focus-visible .comic-burst-tag {
+  opacity: 1;
+  transform: scale(1) rotate(-5deg);
+}
+
+/* ---------- Comic Panel Primitives ---------- */
+.comic-panel {
+  position: relative;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: var(--border-thick) solid var(--panel-border);
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-sm);
+}
+
+.comic-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-condensed);
+  font-size: var(--text-xs);
+  letter-spacing: 0.07em;
+  line-height: 1.15;
+  padding: 0.16rem 0.52rem;
+  border: var(--border-thin) solid var(--panel-border);
+  box-shadow: var(--shadow-xs);
+  border-radius: var(--radius-xs);
+}
+
+.comic-badge--ink {
+  background-color: var(--comic-ink);
+  color: var(--comic-yellow);
+  border-color: var(--panel-border);
+}
+
+.comic-badge--yellow {
+  background-color: var(--comic-yellow);
+  color: var(--comic-ink);
+  border-color: var(--comic-ink);
+}
+
+.comic-badge--pink {
+  background-color: var(--comic-pink);
+  color: #FFFFFF;
+  border-color: var(--comic-ink);
+}
+
+.comic-badge--cyan {
+  background-color: var(--comic-cyan);
+  color: var(--comic-ink);
+  border-color: var(--comic-ink);
+}
+
+.comic-badge--green {
+  background-color: var(--comic-green);
+  color: var(--comic-ink);
+  border-color: var(--comic-ink);
+}
+
+.comic-badge--violet {
+  background-color: var(--comic-violet);
+  color: #FFFFFF;
+  border-color: var(--comic-ink);
+}
+
+.comic-badge--neutral {
+  background-color: var(--bg-surface-sunken);
+  color: var(--text-primary);
+}
+
+/* ---------- Comic Chapter Transitions / Gutters ---------- */
+.comic-chapter-divider {
+  position: relative;
+  width: 100%;
+  height: 22px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-page);
+  border-top: 2px solid var(--panel-border);
+  border-bottom: 2px solid var(--panel-border);
+  overflow: hidden;
+  z-index: 3;
+}
+
+.comic-chapter-divider::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 10px,
+    var(--halftone-ink) 10px,
+    var(--halftone-ink) 12px
+  );
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.comic-divider-pill {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.08rem 0.65rem;
+  background: var(--comic-yellow);
+  color: var(--comic-ink);
+  border: 1.5px solid var(--comic-ink);
+  box-shadow: 2px 2px 0 var(--comic-ink);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.comic-divider-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--comic-pink);
+  border: 1px solid var(--comic-ink);
+}
+
+.comic-divider-emblem {
+  width: 13px;
+  height: 13px;
+  color: var(--comic-pink-ink);
+  flex-shrink: 0;
+}
+
+/* ---------- Editorial Chapter SVG Corner / Gutter Scenes ---------- */
+.chapter-backdrop-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.chapter-scene-svg {
+  position: absolute;
+  width: clamp(140px, 16vw, 220px);
+  height: auto;
+  opacity: 0.14;
+}
+
+[data-theme="dark"] .chapter-scene-svg {
+  opacity: 0.2;
+}
+
+.chapter-scene-svg.corner-tr {
+  top: 10px;
+  right: 12px;
+}
+
+.chapter-scene-svg.corner-bl {
+  bottom: 14px;
+  left: 12px;
+}
+
+.cb-stroke-ink {
+  stroke: var(--panel-border);
+}
+
+.cb-stroke-cyan {
+  stroke: var(--comic-cyan);
+}
+
+.cb-stroke-pink {
+  stroke: var(--comic-pink);
+}
+
+.cb-fill-yellow {
+  fill: var(--comic-yellow);
+}
+
+.cb-fill-pink {
+  fill: var(--comic-pink);
+}
+
+.cb-fill-cyan {
+  fill: var(--comic-cyan);
+}
+
+.cb-fill-green {
+  fill: var(--comic-green);
+}
+
+@media (max-width: 720px) {
+  .chapter-scene-svg {
+    width: 128px;
+    opacity: 0.1;
+  }
+
+  [data-theme="dark"] .chapter-scene-svg {
+    opacity: 0.14;
+  }
+}
+
+/* ---------- Universal Accessible Focus Ring ---------- */
+.portfolio-container a:focus-visible,
+.portfolio-container button:focus-visible,
+.portfolio-container input:focus-visible,
+.portfolio-container textarea:focus-visible,
+.portfolio-container [tabindex="0"]:focus-visible {
+  outline: 2.5px dashed var(--comic-pink);
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] .portfolio-container a:focus-visible,
+[data-theme="dark"] .portfolio-container button:focus-visible,
+[data-theme="dark"] .portfolio-container input:focus-visible,
+[data-theme="dark"] .portfolio-container textarea:focus-visible,
+[data-theme="dark"] .portfolio-container [tabindex="0"]:focus-visible {
+  outline-color: var(--comic-yellow);
+}
+
+/* ---------- Reduced Motion Safety ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .comic-ambient-wash,
+  .gradient-border-card::after,
+  .comic-reflow-item,
+  .hero-scene-prop,
+  .hero-scene-stamp {
+    animation: none !important;
+  }
+
+  .has-halftone-parallax {
+    transform: none !important;
+  }
+
+  .has-spotlight::before {
+    display: none;
+  }
+
+  .comic-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .comic-burst-tag {
+    transition: none !important;
+  }
+}

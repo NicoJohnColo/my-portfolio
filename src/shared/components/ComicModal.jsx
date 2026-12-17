@@ -88,4 +88,4 @@ export const MediaModalShell = ({
   </ComicModal>
 );
 
-export default ComicModal;
+export default React.memo(ComicModal);

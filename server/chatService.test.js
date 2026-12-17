@@ -141,6 +141,25 @@ test('HTTP server serves /api/health, /api/chat, static build, and blocks traver
     assert.equal(subIndexRes.status, 200);
     assert.match(await subIndexRes.text(), /ChromaProof App/);
 
+    // Verify ETag 304 conditional response and gzip compression on static bundles
+    const bundleContent = 'console.log("comic-portfolio");'.repeat(40);
+    fs.mkdirSync(path.join(tmpBuild, 'static'), { recursive: true });
+    fs.writeFileSync(path.join(tmpBuild, 'static', 'app.js'), bundleContent);
+
+    const gzRes = await fetch(`${baseUrl}/static/app.js`, {
+      headers: { 'Accept-Encoding': 'gzip' }
+    });
+    assert.equal(gzRes.status, 200);
+    assert.equal(gzRes.headers.get('content-encoding'), 'gzip');
+    const etag = gzRes.headers.get('etag');
+    assert.ok(etag);
+    assert.equal(await gzRes.text(), bundleContent);
+
+    const cachedRes = await fetch(`${baseUrl}/static/app.js`, {
+      headers: { 'If-None-Match': etag }
+    });
+    assert.equal(cachedRes.status, 304);
+
     const missingAssetRes = await fetch(`${baseUrl}/does-not-exist.png`);
     assert.equal(missingAssetRes.status, 404);
   } finally {

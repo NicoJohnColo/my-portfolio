@@ -1,0 +1,186 @@
+/* ==========================================================================
+   COMIC DESIGN SYSTEM TOKENS — DAY ISSUE (LIGHT) & NIGHT VARIANT (DARK)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Core Brand Pigments */
+  --comic-ink: #111111;
+  --comic-paper: #FFFDF7;
+  --comic-paper-warm: #FFF8E6;
+  --comic-paper-cool: #F3F8FC;
+  --comic-paper-card: #FFFFFF;
+
+  --comic-yellow: #FFE600;
+  --comic-yellow-hover: #FFD200;
+  --comic-yellow-soft: #FFF4B8;
+
+  --comic-pink: #FF2E63;
+  --comic-pink-hover: #E01E52;
+  --comic-pink-ink: #C81448;
+
+  --comic-cyan: #00C2FF;
+  --comic-cyan-hover: #33CEFF;
+  --comic-cyan-ink: #0369A1;
+
+  --comic-green: #00C853;
+  --comic-green-ink: #15803D;
+
+  --comic-violet: #7C3AED;
+  --comic-violet-soft: rgba(124, 58, 237, 0.12);
+
+  /* Semantic Surfaces */
+  --bg: var(--comic-paper);
+  --text: var(--comic-ink);
+  --bg-page: #FFFDF7;
+  --bg-section-alt: #FAF6EC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: #FFFDF9;
+  --bg-surface-sunken: #F5F7FA;
+  --bg-terminal: #111111;
+  --bg-input: #FFFFFF;
+  --bg-badge-matte: #F8FAFC;
+  --bg-nav: rgba(255, 253, 247, 0.97);
+
+  /* Semantic Text */
+  --text-primary: #111111;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-on-yellow: #111111;
+  --text-on-pink: #FFFFFF;
+  --text-on-cyan: #111111;
+  --text-on-ink: #F8FAFC;
+  --text-link: #0369A1;
+
+  /* Ink Outlines & Hard Comic Offset Shadows */
+  --panel-border: #111111;
+  --panel-border-subtle: rgba(17, 17, 17, 0.16);
+  --panel-border-dashed: rgba(17, 17, 17, 0.22);
+  --shadow-ink: #111111;
+  --shadow-xs: 2px 2px 0px var(--shadow-ink);
+  --shadow-sm: 3px 3px 0px var(--shadow-ink);
+  --shadow-md: 4px 4px 0px var(--shadow-ink);
+  --shadow-lg: 6px 6px 0px var(--shadow-ink);
+  --shadow-pink: 4px 4px 0px var(--comic-pink);
+  --shadow-cyan: 4px 4px 0px var(--comic-cyan);
+  --shadow-yellow: 4px 4px 0px var(--comic-yellow);
+
+  /* Border Widths & Radii */
+  --border-thin: 1.5px;
+  --border-thick: 2px;
+  --border-heavy: 2.5px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+
+  /* Atmospheric Textures & Gradients */
+  --paper-grain-opacity: 0.035;
+  --halftone-ink: rgba(17, 17, 17, 0.08);
+  --halftone-cyan: rgba(0, 194, 255, 0.22);
+  --halftone-pink: rgba(255, 46, 99, 0.16);
+  --halftone-yellow: rgba(255, 230, 0, 0.22);
+  --wash-pink: rgba(255, 46, 99, 0.11);
+  --wash-cyan: rgba(0, 194, 255, 0.12);
+  --wash-yellow: rgba(255, 230, 0, 0.16);
+  --spotlight-color: rgba(255, 230, 0, 0.16);
+  --spotlight-edge: rgba(0, 194, 255, 0.16);
+  --gradient-headline: linear-gradient(120deg, #FF2E63 0%, #D926A9 55%, #0284C7 100%);
+  --gradient-border: conic-gradient(from 0deg, #FF2E63, #FFE600, #00C2FF, #7C3AED, #FF2E63);
+
+  /* Typography */
+  --font-display: 'Bangers', cursive;
+  --font-condensed: 'Bebas Neue', sans-serif;
+  --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.82rem);
+  --text-sm: clamp(0.84rem, 0.81rem + 0.15vw, 0.92rem);
+  --text-base: clamp(0.94rem, 0.91rem + 0.18vw, 1.02rem);
+  --text-md: clamp(1.05rem, 1rem + 0.25vw, 1.18rem);
+  --text-lg: clamp(1.22rem, 1.12rem + 0.45vw, 1.48rem);
+  --text-section: clamp(1.9rem, 1.45rem + 1.9vw, 2.75rem);
+  --text-hero: clamp(2.55rem, 1.85rem + 3.2vw, 4.1rem);
+
+  --leading-tight: 1.08;
+  --leading-snug: 1.32;
+  --leading-body: 1.6;
+
+  /* Layout & Spacing */
+  --container-max: 1120px;
+  --nav-height: 56px;
+  --nav-height-condensed: 56px;
+  --section-pad-y: clamp(2.75rem, 5.2vw, 4.25rem);
+  --section-pad-x: clamp(1rem, 3.2vw, 2.25rem);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.35rem;
+  --space-6: 1.75rem;
+  --space-8: 2.5rem;
+
+  /* Motion */
+  --ease-comic: cubic-bezier(0.22, 1.25, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-med: 260ms;
+  --dur-slow: 540ms;
+  --parallax-y: 0px;
+}
+
+/* ==========================================================================
+   NIGHT MODE — COLLECTOR'S MIDNIGHT VARIANT ISSUE
+   ========================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0B101D;
+  --text: #F7F3E8;
+  --bg-page: #0B101D;
+  --bg-section-alt: #0E1526;
+  --bg-surface: #131C31;
+  --bg-surface-elevated: #19243D;
+  --bg-surface-sunken: #0A0F1A;
+  --bg-nav: rgba(11, 16, 29, 0.96);
+  --bg-terminal: #070A12;
+  --bg-input: #0D1424;
+  --bg-badge-matte: #F1F5F9;
+
+  --text-primary: #F7F3E8;
+  --text-secondary: #D4DCE8;
+  --text-muted: #9FB0C7;
+  --text-link: #38D2FF;
+
+  --comic-pink-ink: #FF6B93;
+  --comic-cyan-ink: #38D2FF;
+  --comic-green-ink: #34D399;
+  --comic-yellow-soft: rgba(255, 230, 0, 0.16);
+
+  --panel-border: #D9E2F2;
+  --panel-border-subtle: rgba(217, 226, 242, 0.18);
+  --panel-border-dashed: rgba(217, 226, 242, 0.24);
+  --shadow-ink: #27385C;
+  --shadow-xs: 2px 2px 0px var(--shadow-ink);
+  --shadow-sm: 3px 3px 0px var(--shadow-ink);
+  --shadow-md: 4px 4px 0px var(--shadow-ink);
+  --shadow-lg: 6px 6px 0px #03050A;
+  --shadow-pink: 4px 4px 0px #FF2E63;
+  --shadow-cyan: 4px 4px 0px #00C2FF;
+  --shadow-yellow: 4px 4px 0px #FFE600;
+
+  --paper-grain-opacity: 0.05;
+  --halftone-ink: rgba(247, 243, 232, 0.06);
+  --halftone-cyan: rgba(0, 194, 255, 0.2);
+  --halftone-pink: rgba(255, 46, 99, 0.2);
+  --halftone-yellow: rgba(255, 230, 0, 0.16);
+  --wash-pink: rgba(255, 46, 99, 0.14);
+  --wash-cyan: rgba(0, 194, 255, 0.14);
+  --wash-yellow: rgba(255, 230, 0, 0.09);
+  --spotlight-color: rgba(0, 194, 255, 0.14);
+  --spotlight-edge: rgba(255, 46, 99, 0.16);
+  --gradient-headline: linear-gradient(120deg, #FF5C8A 0%, #FFE600 52%, #38D2FF 100%);
+}

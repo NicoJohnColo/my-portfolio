@@ -9,6 +9,8 @@ import FilterTabBar from '../../shared/components/FilterTabBar';
 import RoleLensBar from '../../shared/components/RoleLensBar';
 import TrackNavControls from '../../shared/components/TrackNavControls';
 import ComicModal from '../../shared/components/ComicModal';
+import Reveal from '../../shared/components/Reveal';
+import { ChapterBackdropScene } from '../../shared/components/ChapterSceneArtwork';
 import useHorizontalScroll from '../../shared/hooks/useHorizontalScroll';
 import { copyToClipboard } from '../../shared/hooks/useToast';
 import { playPageTurn, playComicPop, playComicZap, playSheetClose } from '../../shared/utils/comicSfx';
@@ -173,9 +175,11 @@ const Projects = ({
 
   return (
     <div className="comic-projects-section">
-      {/* Subtle Background Halftone */}
+      {/* Subtle Background Halftone & Chromatic Wash */}
       <div className="comic-projects-bg" aria-hidden="true">
-        <div className="projects-dots-screen" />
+        <div className="comic-ambient-wash" />
+        <div className="projects-dots-screen has-halftone-parallax" />
+        <ChapterBackdropScene chapter="projects" />
       </div>
 
       <div className="comic-projects-container">
@@ -232,31 +236,35 @@ const Projects = ({
         </SectionHeader>
 
         {/* Project Cards Grid / Scrollable Runway */}
-        <div
-          ref={trackRef}
-          className={`comic-projects-grid count-${filteredProjects.length} ${isCarousel ? 'is-carousel' : ''} ${isDragging ? 'is-dragging' : ''}`}
-          onMouseDown={handleMouseDown}
-          tabIndex={filteredProjects.length > 1 ? 0 : undefined}
-          onKeyDown={(e) => {
-            if (e.key === 'ArrowLeft') scrollBy(-300);
-            if (e.key === 'ArrowRight') scrollBy(300);
-          }}
-          aria-label="Projects showcase track"
-        >
-          {filteredProjects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              onOpenBrief={openBriefModal}
-              onOpenVideo={openVideoModal}
-              onOpenPdf={openPdfModal}
-              onOpenGallery={openGalleryModal}
-            />
-          ))}
-        </div>
+        <Reveal>
+          <div
+            ref={trackRef}
+            className={`comic-projects-grid count-${filteredProjects.length} ${isCarousel ? 'is-carousel' : ''} ${isDragging ? 'is-dragging' : ''}`}
+            onMouseDown={handleMouseDown}
+            tabIndex={filteredProjects.length > 1 ? 0 : undefined}
+            onKeyDown={(e) => {
+              if (e.key === 'ArrowLeft') scrollBy(-300);
+              if (e.key === 'ArrowRight') scrollBy(300);
+            }}
+            aria-label="Projects showcase track"
+          >
+            {filteredProjects.map((project, idx) => (
+              <ProjectCard
+                key={`${activeFilter}-${activeRole}-${project.id}`}
+                project={project}
+                index={idx}
+                onOpenBrief={openBriefModal}
+                onOpenVideo={openVideoModal}
+                onOpenPdf={openPdfModal}
+                onOpenGallery={openGalleryModal}
+              />
+            ))}
+          </div>
+        </Reveal>
 
         {/* Side Quests & Academic / Organization Builds */}
-        <div className="projects-more-shelf" aria-label="Additional shipped builds">
+        <Reveal delay={100}>
+          <div className="projects-more-shelf" aria-label="Additional shipped builds">
           <div className="more-shelf-header">
             <span className="more-shelf-badge">MORE ARCHIVES • SIDE QUESTS</span>
             <span className="more-shelf-sub">
@@ -282,6 +290,7 @@ const Projects = ({
             ))}
           </div>
         </div>
+        </Reveal>
       </div>
 
       {/* Complete Neo-Comic Mission Brief Dossier Modal */}
@@ -331,6 +340,9 @@ const Projects = ({
                   <img
                     src={selectedProject.previewImage}
                     alt={selectedProject.previewAlt || selectedProject.title}
+                    width="280"
+                    height="160"
+                    loading="lazy"
                     decoding="async"
                   />
                 </div>

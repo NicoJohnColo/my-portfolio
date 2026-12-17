@@ -1,25 +1,24 @@
-/* ============================================================
-   COMIC SPLASH LANDING PAGE - HERO STYLESHEET
-   Consistent Signature Palette (#00C2FF, #FFE600, #FF2E63, #FFFDF7, #111111)
-   ============================================================ */
+/* ==========================================================================
+   COMIC SPLASH HERO — ISSUE #01 POSTER SHOWCASE
+   Supports Day Paper & Night Variant Mode + Halftone Parallax + Spotlight
+   ========================================================================== */
 
 .comic-hero-section {
   position: relative;
-  min-height: calc(100vh - 60px);
+  min-height: calc(100vh - var(--nav-height));
   width: 100%;
-  padding: clamp(1rem, 2.6vh, 2rem) clamp(1rem, 3.5vw, 3rem);
+  padding: clamp(1.25rem, 3.2vh, 2.5rem) var(--section-pad-x);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-sizing: border-box;
-  background-color: #FFFDF7;
-  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-page);
+  font-family: var(--font-body);
   overflow: hidden;
 }
 
-/* ============================================================
-   1. SUBTLE DUAL-TONE COMIC PAPER STAGE
-   ============================================================ */
+/* ==========================================================================
+   1. DUAL-TONE COMIC PAPER STAGE & HALFTONE PARALLAX
+   ========================================================================== */
 .hero-stage-bg {
   position: absolute;
   inset: 0;
@@ -31,35 +30,50 @@
 .hero-stage-cyan {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, #EFF9FD 0%, #E3F4FB 100%);
+  background: linear-gradient(135deg, #EFF9FD 0%, #E1F3FB 100%);
   clip-path: polygon(0 0, 48% 0, 33% 100%, 0 100%);
   z-index: 2;
+}
+
+[data-theme="dark"] .hero-stage-cyan {
+  background: linear-gradient(135deg, #0E1B33 0%, #0A2540 100%);
 }
 
 .hero-stage-yellow {
   position: absolute;
   inset: 0;
-  background: linear-gradient(145deg, #FFFDF7 0%, #FFF9E6 100%);
+  background: linear-gradient(145deg, #FFFDF7 0%, #FFF7DC 100%);
   z-index: 1;
+}
+
+[data-theme="dark"] .hero-stage-yellow {
+  background: linear-gradient(145deg, #0B101D 0%, #121A2D 100%);
 }
 
 .hero-stage-dots.cyan-dots {
   position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(0, 165, 235, 0.25) 18%, transparent 18%);
+  inset: -40px 0 0 0;
+  background-image: radial-gradient(rgba(0, 165, 235, 0.28) 18%, transparent 18%);
   background-size: 16px 16px;
-  opacity: 0.35;
+  opacity: 0.42;
 }
 
 .hero-stage-dots.yellow-dots {
   position: absolute;
-  inset: 0;
+  inset: -40px 0 0 0;
   background-image:
-    radial-gradient(#111111 16%, transparent 16%),
-    radial-gradient(#111111 16%, transparent 16%);
+    radial-gradient(var(--comic-ink) 16%, transparent 16%),
+    radial-gradient(var(--comic-ink) 16%, transparent 16%);
   background-size: 22px 22px;
   background-position: 0 0, 11px 11px;
-  opacity: 0.045;
+  opacity: 0.05;
+}
+
+[data-theme="dark"] .hero-stage-dots.yellow-dots {
+  background-image:
+    radial-gradient(#FFE600 16%, transparent 16%),
+    radial-gradient(#FFE600 16%, transparent 16%);
+  opacity: 0.06;
 }
 
 .hero-stage-slash {
@@ -69,20 +83,28 @@
   height: 100%;
   z-index: 3;
   pointer-events: none;
-  opacity: 0.45;
+  opacity: 0.55;
 }
 
-/* ============================================================
-   2. MAIN COMPACT EDITORIAL COMIC CARD
-   ============================================================ */
+.hero-slash-ribbon {
+  fill: var(--bg-surface);
+}
+
+.hero-slash-line {
+  stroke: var(--panel-border);
+}
+
+/* ==========================================================================
+   2. MAIN EDITORIAL COMIC POSTER CARD
+   ========================================================================== */
 .hero-poster-frame {
   position: relative;
   z-index: 4;
-  width: min(960px, 100%);
-  background-color: #FFFFFF;
-  border: 2px solid #111111;
-  box-shadow: 4px 4px 0px #111111;
-  border-radius: 4px;
+  width: min(1060px, 100%);
+  background-color: var(--bg-surface);
+  border: 2.5px solid var(--panel-border);
+  box-shadow: var(--shadow-lg);
+  border-radius: 6px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -90,212 +112,307 @@
 
 .hero-split-body {
   display: grid;
-  grid-template-columns: 1.18fr 0.82fr;
-  min-height: clamp(330px, 48vh, 420px);
+  grid-template-columns: 1.15fr 0.85fr;
+  min-height: clamp(390px, 54vh, 470px);
 }
 
-/* ============================================================
-   3. LEFT COPY PANEL (CRISP PAPER WHITE & CLEAN HIERARCHY)
-   ============================================================ */
+/* ==========================================================================
+   3. LEFT COPY PANEL
+   ========================================================================== */
 .hero-left-zone {
-  background-color: #FFFFFF;
-  padding: clamp(1.35rem, 3vh, 2.25rem) clamp(1.35rem, 2.8vw, 2.35rem);
+  background-color: var(--bg-surface);
+  padding: clamp(1.35rem, 3vh, 2.25rem) clamp(1.35rem, 2.8vw, 2.4rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
+  min-width: 0;
 }
 
 .hero-issue-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.42rem;
-  background: #FFFDF7;
-  border: 1.5px solid #111111;
-  box-shadow: 1.5px 1.5px 0px #111111;
-  padding: 0.14rem 0.5rem;
-  margin-bottom: clamp(0.55rem, 1.4vh, 0.9rem);
+  gap: 0.45rem;
+  background: var(--bg-surface-elevated);
+  border: 1.5px solid var(--panel-border);
+  box-shadow: var(--shadow-xs);
+  padding: 0.16rem 0.56rem;
+  margin-bottom: 0.72rem;
 }
 
 .hero-issue-tag {
-  background-color: #FF2E63;
+  background-color: var(--comic-pink);
   color: #FFFFFF;
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 0.72rem;
+  font-family: var(--font-condensed);
+  font-size: 0.78rem;
   letter-spacing: 0.08em;
-  padding: 0.04rem 0.36rem;
-  border: 1px solid #111111;
+  padding: 0.05rem 0.42rem;
+  border: 1px solid var(--comic-ink);
 }
 
 .hero-issue-edition {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  color: #111111;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
 }
 
 .hero-display-title {
-  font-family: 'Bangers', cursive;
-  font-size: clamp(2.1rem, 3.8vw, 2.95rem);
-  line-height: 1.02;
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  line-height: 0.98;
   letter-spacing: 0.04em;
-  color: #FF2E63;
-  margin: 0 0 0.4rem;
+  color: var(--comic-pink);
+  margin: 0 0 0.45rem;
   text-shadow:
-    2px 2px 0px #FFE600,
-    3px 3px 0px #111111;
+    2.5px 2.5px 0px var(--comic-yellow),
+    4.5px 4.5px 0px var(--comic-ink);
+}
+
+[data-theme="dark"] .hero-display-title {
+  color: #FF4F7D;
+  text-shadow:
+    2.5px 2.5px 0px var(--comic-yellow),
+    5px 5px 0px #020408;
 }
 
 .hero-display-subtitle {
-  font-family: 'Outfit', sans-serif;
-  font-size: clamp(0.72rem, 1.1vw, 0.82rem);
+  font-family: var(--font-body);
+  font-size: clamp(0.78rem, 1.05vw, 0.88rem);
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #1E293B;
-  margin: 0 0 0.65rem;
+  color: var(--text-secondary);
+  margin: 0 0 0.68rem;
 }
 
 .hero-lead-copy {
-  font-family: 'Outfit', sans-serif;
-  font-size: clamp(0.86rem, 1.2vw, 0.94rem);
-  line-height: 1.55;
-  color: #334155;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--text-secondary);
   margin: 0 0 0.95rem;
-  max-width: 44ch;
+  max-width: 48ch;
 }
 
 .hero-lead-copy strong {
-  color: #111111;
-  background-color: #FFF4B8;
-  padding: 0 0.2rem;
+  color: var(--text-primary);
+  background-color: var(--comic-yellow-soft);
+  padding: 0.02rem 0.24rem;
+  border-radius: 2px;
 }
 
 .hero-stack-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.38rem;
-  margin-bottom: clamp(0.95rem, 2vh, 1.35rem);
+  gap: 0.42rem;
+  margin-bottom: 0.9rem;
 }
 
 .hero-stack-pill {
-  background-color: #F8FAFC;
-  color: #1E293B;
-  border: 1px solid rgba(17, 17, 17, 0.28);
-  box-shadow: none;
-  padding: 0.14rem 0.52rem;
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 0.78rem;
+  background-color: var(--bg-surface-sunken);
+  color: var(--text-primary);
+  border: 1.5px solid var(--panel-border-subtle);
+  padding: 0.18rem 0.58rem;
+  font-family: var(--font-condensed);
+  font-size: 0.84rem;
   letter-spacing: 0.06em;
   border-radius: 2px;
 }
 
 .hero-stack-pill.highlight {
-  background-color: #FFE600;
-  color: #111111;
-  border: 1.5px solid #111111;
-  box-shadow: 1.5px 1.5px 0px #111111;
+  background-color: var(--comic-yellow);
+  color: var(--comic-ink);
+  border: 1.5px solid var(--comic-ink);
+  box-shadow: 2px 2px 0px var(--comic-ink);
   cursor: pointer;
-  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
-              background-color 0.16s ease,
-              color 0.16s ease,
-              box-shadow 0.16s ease;
+  transition:
+    transform 0.16s var(--ease-comic),
+    background-color 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease;
 }
 
 .hero-stack-pill.highlight:hover {
-  background-color: #FF2E63;
+  background-color: var(--comic-pink);
   color: #FFFFFF;
   transform: translate(-1px, -1px);
-  box-shadow: 2.5px 2.5px 0px #111111;
+  box-shadow: 3px 3px 0px var(--comic-ink);
 }
 
 .hero-stack-pill.highlight:active {
   transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0px #111111;
+  box-shadow: 1px 1px 0px var(--comic-ink);
 }
 
 .hero-role-lens {
-  margin-bottom: clamp(0.7rem, 1.5vh, 1rem);
+  margin-bottom: 0.95rem;
 }
 
 .hero-cta-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.65rem;
+  gap: 0.72rem;
+  margin-bottom: 1.05rem;
 }
 
 .hero-primary-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  background-color: #FFE600;
-  color: #111111;
-  border: 1.5px solid #111111;
-  box-shadow: 2.5px 2.5px 0px #111111;
-  padding: 0.44rem 1.05rem;
-  font-family: 'Bangers', cursive;
-  font-size: 1rem;
+  gap: 0.45rem;
+  min-height: 44px;
+  background-color: var(--comic-yellow);
+  color: var(--comic-ink);
+  border: 2px solid var(--comic-ink);
+  box-shadow: 3px 3px 0px var(--comic-ink);
+  padding: 0.52rem 1.2rem;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
   letter-spacing: 0.06em;
-  cursor: pointer;
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.18s ease,
-              background-color 0.18s ease,
-              color 0.18s ease;
+  transition:
+    transform 0.18s var(--ease-comic),
+    box-shadow 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+[data-theme="dark"] .hero-primary-btn {
+  border-color: var(--panel-border);
+  box-shadow: 3px 3px 0px var(--comic-pink);
 }
 
 .hero-primary-btn:hover {
-  background-color: #FF2E63;
+  background-color: var(--comic-pink);
   color: #FFFFFF;
-  transform: translate(-1px, -1.5px);
-  box-shadow: 3.5px 3.5px 0px #111111;
+  transform: translate(-2px, -2px);
+  box-shadow: 4.5px 4.5px 0px var(--comic-ink);
 }
 
 .hero-primary-btn:active {
-  transform: translate(1px, 1px);
-  box-shadow: 1.5px 1.5px 0px #111111;
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 1.5px 1.5px 0px var(--comic-ink);
 }
 
 .hero-secondary-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  background-color: #FFFFFF;
-  color: #111111;
-  border: 1.5px solid #111111;
-  box-shadow: 2.5px 2.5px 0px #111111;
-  padding: 0.44rem 1rem;
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 0.94rem;
+  gap: 0.38rem;
+  min-height: 44px;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 2px solid var(--panel-border);
+  box-shadow: var(--shadow-sm);
+  padding: 0.52rem 1.12rem;
+  font-family: var(--font-condensed);
+  font-size: 1rem;
   letter-spacing: 0.07em;
-  cursor: pointer;
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.18s ease,
-              background-color 0.18s ease;
+  transition:
+    transform 0.18s var(--ease-comic),
+    box-shadow 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease;
 }
 
 .hero-secondary-btn:hover {
-  background-color: #00C2FF;
-  color: #111111;
-  transform: translate(-1px, -1.5px);
-  box-shadow: 3.5px 3.5px 0px #111111;
+  background-color: var(--comic-cyan);
+  color: var(--comic-ink);
+  border-color: var(--comic-ink);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-md);
 }
 
 .hero-secondary-btn:active {
-  transform: translate(1px, 1px);
-  box-shadow: 1.5px 1.5px 0px #111111;
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 1px 1px 0px var(--shadow-ink);
 }
 
-/* ============================================================
-   4. RIGHT ARTWORK PANEL (CLEAN HALFTONE + PORTRAIT)
-   ============================================================ */
+/* Balanced Left-Panel Key Highlights Strip */
+.hero-metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  width: 100%;
+  padding-top: 0.85rem;
+  border-top: 1.5px dashed var(--panel-border-dashed);
+}
+
+.hero-metric-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.06rem;
+  padding: 0.38rem 0.55rem;
+  background: var(--bg-surface-sunken);
+  border: 1px solid var(--panel-border-subtle);
+  border-left: 3px solid var(--comic-cyan);
+  border-radius: 2px;
+}
+
+.hero-metric-cell:nth-child(2) {
+  border-left-color: var(--comic-pink);
+}
+
+.hero-metric-cell:nth-child(3) {
+  border-left-color: var(--comic-green);
+}
+
+.hero-metric-value {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.hero-metric-label {
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  line-height: 1.25;
+}
+
+/* ==========================================================================
+   4. RIGHT ARTWORK PANEL (SPEED LINES, SUNBURST DOME & PORTRAIT)
+   ========================================================================== */
 .hero-right-zone {
   position: relative;
-  background: linear-gradient(155deg, #38C9FF 0%, #0EA5E9 100%);
+  background: linear-gradient(155deg, #38C9FF 0%, #0284C7 100%);
   overflow: hidden;
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  transition: background 0.3s ease;
+}
+
+.hero-right-zone.lens-uiux {
+  background: linear-gradient(155deg, #FF5CA8 0%, #7C3AED 100%);
+}
+
+.hero-right-zone.lens-pm {
+  background: linear-gradient(155deg, #FF8A00 0%, #E01E52 100%);
+}
+
+.hero-right-zone.lens-fullstack {
+  background: linear-gradient(155deg, #00D2FF 0%, #0F766E 100%);
+}
+
+[data-theme="dark"] .hero-right-zone {
+  background: linear-gradient(155deg, #0D2F5E 0%, #071730 100%);
+}
+
+[data-theme="dark"] .hero-right-zone.lens-uiux {
+  background: linear-gradient(155deg, #3E104E 0%, #150C38 100%);
+}
+
+[data-theme="dark"] .hero-right-zone.lens-pm {
+  background: linear-gradient(155deg, #4D161C 0%, #180912 100%);
+}
+
+[data-theme="dark"] .hero-right-zone.lens-fullstack {
+  background: linear-gradient(155deg, #063046 0%, #041622 100%);
 }
 
 .hero-diagonal-seam {
@@ -303,54 +420,114 @@
   top: 0;
   bottom: 0;
   left: -1px;
-  width: 56px;
+  width: 58px;
   height: 100%;
-  z-index: 4;
+  z-index: 6;
   pointer-events: none;
 }
 
-/* Electric Yellow Halftone Sunburst Dome behind Portrait */
+.hero-seam-paper {
+  fill: var(--bg-surface);
+}
+
+.hero-speed-lines {
+  position: absolute;
+  inset: -25%;
+  background: repeating-conic-gradient(
+    from 12deg at 56% 72%,
+    rgba(255, 255, 255, 0.14) 0deg 3deg,
+    transparent 3deg 12deg
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+[data-theme="dark"] .hero-speed-lines {
+  background: repeating-conic-gradient(
+    from 12deg at 56% 72%,
+    rgba(0, 194, 255, 0.16) 0deg 3deg,
+    transparent 3deg 12deg
+  );
+}
+
+.hero-right-rim-glow {
+  position: absolute;
+  bottom: 18%;
+  left: 52%;
+  transform: translateX(-50%);
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.42) 0%, transparent 70%);
+  z-index: 1;
+  pointer-events: none;
+}
+
 .hero-right-halftone-dome {
   position: absolute;
-  bottom: -18%;
+  bottom: -16%;
   left: 8%;
   width: 92%;
-  height: 92%;
+  height: 90%;
   border-radius: 50% 50% 0 0;
   background:
-    radial-gradient(#F0BA00 18%, transparent 19%),
+    radial-gradient(#EBB300 18%, transparent 19%),
     linear-gradient(180deg, #FFE600 0%, #FFD400 100%);
   background-size: 14px 14px, 100% 100%;
-  border-top: 2px solid #111111;
-  z-index: 1;
+  border-top: 2.5px solid #111111;
+  z-index: 2;
 }
 
 .hero-comic-star {
   position: absolute;
-  z-index: 3;
+  z-index: 4;
   filter: drop-shadow(1.5px 1.5px 0px #111111);
   pointer-events: none;
 }
 
 .star-1 {
-  width: 22px;
-  height: 22px;
-  top: 13%;
-  right: 12%;
+  width: 24px;
+  height: 24px;
+  top: 12%;
+  right: 11%;
   transform: rotate(10deg);
 }
 
 .star-2 {
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
   top: 22%;
   left: 22%;
   transform: rotate(-12deg);
 }
 
+.star-3 {
+  width: 16px;
+  height: 16px;
+  top: 34%;
+  right: 8%;
+  transform: rotate(18deg);
+}
+
+.hero-portrait-caption {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 4;
+  background: var(--comic-ink);
+  color: var(--comic-yellow);
+  border: 1.5px solid #FFFFFF;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.14rem 0.45rem;
+}
+
 .hero-portrait-stage {
   position: relative;
-  z-index: 3;
+  z-index: 4;
   width: 100%;
   height: 100%;
   display: flex;
@@ -360,17 +537,235 @@
   pointer-events: none;
 }
 
+/* ==========================================================================
+   4B. LENS-REACTIVE ILLUSTRATED COMIC VECTOR STAGE
+   ========================================================================== */
+@keyframes scenePropIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.hero-scene-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-scene-skyline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 98px;
+  z-index: 1;
+  opacity: 0.24;
+}
+
+.scene-skyline-fill {
+  fill: #071A33;
+}
+
+[data-theme="dark"] .scene-skyline-fill {
+  fill: rgba(56, 210, 255, 0.32);
+}
+
+.hero-scene-aura {
+  position: absolute;
+  bottom: 10%;
+  left: 53%;
+  transform: translateX(-50%);
+  width: 248px;
+  height: 248px;
+  z-index: 2;
+  opacity: 0.72;
+}
+
+.hero-scene-aura-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.scene-aura-ring {
+  stroke: rgba(17, 17, 17, 0.45);
+}
+
+.scene-aura-ring-alt {
+  stroke: rgba(255, 255, 255, 0.65);
+}
+
+[data-theme="dark"] .scene-aura-ring {
+  stroke: rgba(56, 210, 255, 0.55);
+}
+
+[data-theme="dark"] .scene-aura-ring-alt {
+  stroke: rgba(255, 230, 0, 0.55);
+}
+
+.hero-scene-prop {
+  position: absolute;
+  width: 96px;
+  z-index: 5;
+  filter: drop-shadow(2.5px 2.5px 0px #111111);
+  animation: scenePropIn 260ms var(--ease-comic) both;
+}
+
+[data-theme="dark"] .hero-scene-prop {
+  filter: drop-shadow(2.5px 2.5px 0px #020408);
+}
+
+.hero-scene-prop-left {
+  left: 54px;
+  top: 28%;
+  transform-origin: bottom right;
+}
+
+.hero-scene-prop-right {
+  right: 12px;
+  top: 44%;
+  transform-origin: bottom left;
+}
+
+.scene-svg-art {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.scene-card-surface {
+  fill: var(--bg-surface);
+  stroke: var(--panel-border);
+}
+
+.scene-ink-stroke {
+  stroke: var(--panel-border);
+}
+
+.scene-stroke-cyan {
+  stroke: var(--comic-cyan);
+}
+
+.scene-stroke-pink {
+  stroke: var(--comic-pink);
+}
+
+.scene-fill-ink {
+  fill: #111111;
+}
+
+.scene-fill-sunken {
+  fill: var(--bg-surface-sunken);
+}
+
+.scene-fill-yellow {
+  fill: var(--comic-yellow);
+}
+
+.scene-fill-pink {
+  fill: var(--comic-pink);
+}
+
+.scene-fill-cyan {
+  fill: var(--comic-cyan);
+}
+
+.scene-fill-cyan-soft {
+  fill: rgba(0, 194, 255, 0.25);
+}
+
+.scene-fill-green {
+  fill: var(--comic-green);
+}
+
+.scene-header-text,
+.scene-header-white {
+  fill: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.scene-header-ink {
+  fill: #111111;
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.scene-header-yellow {
+  fill: #FFE600;
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.scene-label-mono {
+  fill: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.scene-code-cyan {
+  fill: #38D2FF;
+  font-family: var(--font-mono);
+  font-size: 7.2px;
+  font-weight: 700;
+}
+
+.scene-code-green {
+  fill: #34D399;
+  font-family: var(--font-mono);
+  font-size: 7.2px;
+  font-weight: 700;
+}
+
+.scene-code-white {
+  fill: #F8FAFC;
+  font-family: var(--font-mono);
+  font-size: 7px;
+  font-weight: 700;
+}
+
+.hero-scene-stamp {
+  position: absolute;
+  left: 60px;
+  bottom: 10px;
+  z-index: 6;
+  background: var(--comic-ink);
+  color: var(--comic-yellow);
+  border: 1.5px solid #FFFFFF;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  padding: 0.12rem 0.44rem;
+  animation: scenePropIn 240ms var(--ease-comic) both;
+}
+
 .hero-portrait-sprite {
   margin-bottom: -2px;
 }
 
-/* ============================================================
-   5. CLEAN COMIC CARD FOOTER BAR
-   ============================================================ */
+/* ==========================================================================
+   5. HERO CARD FOOTER BAR
+   ========================================================================== */
 .hero-card-footer {
-  background-color: #FFFDF9;
-  border-top: 1.5px solid rgba(17, 17, 17, 0.16);
-  padding: 0.5rem clamp(1.35rem, 2.8vw, 2.35rem);
+  background-color: var(--bg-surface-elevated);
+  border-top: 2px solid var(--panel-border-subtle);
+  padding: 0.6rem clamp(1.35rem, 2.8vw, 2.4rem);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -381,92 +776,83 @@
 .hero-status-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 0.84rem;
+  gap: 0.48rem;
+  font-family: var(--font-condensed);
+  font-size: 0.9rem;
   letter-spacing: 0.08em;
-  color: #334155;
+  color: var(--text-secondary);
 }
 
 .status-pulse-dot {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background-color: #00C853;
-  border: 1px solid #111111;
+  background-color: var(--comic-green);
+  border: 1.5px solid var(--comic-ink);
 }
 
 .hero-social-icons {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.42rem;
+  gap: 0.45rem;
 }
 
 .hero-resume-pill {
-  height: 29px;
-  padding: 0 0.65rem;
-  background-color: #FFE600;
-  color: #111111;
-  border: 1.5px solid #111111;
-  box-shadow: 1.5px 1.5px 0px #111111;
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 0.8rem;
+  min-height: 34px;
+  padding: 0 0.72rem;
+  background-color: var(--comic-yellow);
+  color: var(--comic-ink);
+  border: 1.5px solid var(--comic-ink);
+  box-shadow: 2px 2px 0px var(--comic-ink);
+  font-family: var(--font-condensed);
+  font-size: 0.86rem;
   letter-spacing: 0.06em;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+  gap: 0.28rem;
+  transition: transform 0.16s var(--ease-comic), box-shadow 0.16s ease, background-color 0.16s ease, color 0.16s ease;
 }
 
 .hero-resume-pill:hover {
-  background-color: #FF2E63;
+  background-color: var(--comic-pink);
   color: #FFFFFF;
   transform: translate(-1px, -1px);
-  box-shadow: 2.5px 2.5px 0px #111111;
-}
-
-.hero-resume-pill:active {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0px #111111;
+  box-shadow: 3px 3px 0px var(--comic-ink);
 }
 
 .hero-social-circle {
-  width: 29px;
-  height: 29px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background-color: #FFFFFF;
-  color: #111111;
-  border: 1.5px solid #111111;
-  box-shadow: 1.5px 1.5px 0px #111111;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1.5px solid var(--panel-border);
+  box-shadow: var(--shadow-xs);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  cursor: pointer;
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.18s ease,
-              background-color 0.18s ease,
-              color 0.18s ease;
+  transition: transform 0.18s var(--ease-comic), box-shadow 0.18s ease, background-color 0.18s ease, color 0.18s ease;
 }
 
 .hero-social-circle:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 2.5px 2.5px 0px #111111;
-  background-color: #FFE600;
-  color: #111111;
+  box-shadow: var(--shadow-sm);
+  background-color: var(--comic-yellow);
+  color: var(--comic-ink);
 }
 
-.hero-social-circle:active {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0px #111111;
-}
-
-/* ============================================================
-   6. RESPONSIVE LAYOUTS
-   ============================================================ */
+/* ==========================================================================
+   6. RESPONSIVE HERO LAYOUTS
+   ========================================================================== */
 @media (max-width: 920px) {
+  .comic-hero-section {
+    min-height: 0;
+    padding: 1.25rem 1rem 2rem;
+  }
+
   .hero-split-body {
     grid-template-columns: minmax(0, 1fr);
     min-height: auto;
@@ -474,8 +860,8 @@
 
   .hero-right-zone {
     order: -1;
-    height: 245px;
-    border-bottom: 3.5px solid #111111;
+    height: 235px;
+    border-bottom: 2.5px solid var(--panel-border);
   }
 
   .hero-diagonal-seam {
@@ -486,23 +872,45 @@
     padding-left: 0;
   }
 
-  .hero-portrait-img {
-    height: 94%;
-    max-height: 230px;
+  .hero-scene-prop {
+    width: 84px;
+  }
+
+  .hero-scene-prop-left {
+    left: 14px;
+    top: 22%;
+  }
+
+  .hero-scene-prop-right {
+    right: 14px;
+    top: 30%;
+  }
+
+  .hero-scene-stamp {
+    left: 10px;
+    bottom: 8px;
   }
 
   .hero-left-zone {
-    padding: 1.5rem 1.35rem;
+    padding: 1.35rem 1.35rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero-resume-pill {
+    min-height: 44px;
+    padding: 0 0.85rem;
+  }
+
+  .hero-social-circle {
+    width: 44px;
+    height: 44px;
   }
 }
 
 @media (max-width: 600px) {
   .comic-hero-section {
-    height: auto;
-    min-height: calc(100vh - 56px);
-    max-height: none;
-    overflow-y: visible;
-    padding: 0.75rem 1rem 4.75rem;
+    padding: 0.9rem 0.9rem 1.75rem;
     align-items: flex-start;
   }
 
@@ -515,54 +923,35 @@
   }
 
   .hero-poster-frame {
-    border-width: 2px;
-    box-shadow: 3px 3px 0px #111111;
+    box-shadow: var(--shadow-md);
     max-width: min(100%, 460px);
     margin: 0 auto;
-    height: auto;
-    max-height: none;
-  }
-
-  .hero-split-body {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-left-zone {
-    padding: 0.85rem 0.9rem 0.85rem;
-    min-width: 0;
-  }
-
-  .hero-issue-badge {
-    margin-bottom: 0.45rem;
-    font-size: 0.74rem;
+    padding: 1rem 0.95rem 1.05rem;
   }
 
   .hero-display-title {
-    font-size: clamp(1.85rem, 8.8vw, 2.45rem);
-    line-height: 0.96;
-    margin-bottom: 0.25rem;
+    font-size: clamp(2rem, 9.2vw, 2.65rem);
+    margin-bottom: 0.3rem;
   }
 
-  .hero-display-subtitle {
-    font-size: 0.8rem;
-    line-height: 1.3;
-    margin-bottom: 0.5rem;
+  .hero-metrics-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.38rem;
   }
 
-  .hero-lead-copy {
-    font-size: 0.86rem;
-    line-height: 1.42;
-    margin-bottom: 0.7rem;
+  .hero-metric-cell {
+    padding: 0.32rem 0.4rem;
   }
 
-  .hero-stack-pills {
-    gap: 0.35rem;
-    margin-bottom: 0.8rem;
+  .hero-metric-value {
+    font-size: 0.92rem;
   }
 
-  .hero-stack-pill {
-    font-size: 0.74rem;
-    padding: 0.2rem 0.48rem;
+  .hero-metric-label {
+    font-size: 0.68rem;
   }
 
   .hero-cta-row {
@@ -577,74 +966,55 @@
     width: 100%;
     justify-content: center;
     padding: 0.55rem 0.6rem;
-    font-size: 0.96rem;
-    border-width: 2px;
-    box-shadow: 2.5px 2.5px 0px #111111;
+    font-size: 0.98rem;
   }
 
   .hero-right-zone {
-    height: 185px;
-    min-height: 175px;
-    max-height: 195px;
-    border-bottom-width: 2.5px;
-    overflow: hidden;
+    height: 195px;
   }
 
-  .hero-portrait-stage {
-    height: 100%;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
+  .hero-scene-prop {
+    width: 68px;
   }
 
-  .hero-portrait-img {
-    max-height: 176px;
-    width: auto;
-    max-width: 82%;
-    object-fit: contain;
+  .hero-scene-prop-left {
+    left: 8px;
+    top: 15%;
   }
 
-  .hero-comic-star {
-    width: 24px;
-    height: 24px;
+  .hero-scene-prop-right {
+    right: 8px;
+    top: 32%;
+  }
+
+  .hero-scene-aura {
+    width: 154px;
+    height: 154px;
+  }
+
+  .hero-scene-stamp {
+    font-size: 0.54rem;
+    padding: 0.08rem 0.34rem;
+    left: 8px;
+    bottom: 6px;
   }
 
   .hero-card-footer {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.45rem;
-    padding: 0.55rem 0.85rem;
+    gap: 0.55rem;
+    padding: 0.7rem 0.9rem;
   }
 
   .hero-social-icons {
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.4rem;
   }
 }
 
-@media (max-width: 420px) {
-  .hero-issue-badge {
-    flex-wrap: wrap;
-    font-size: 0.72rem;
-  }
-
-  .hero-right-zone {
-    height: 175px;
-    min-height: 175px;
-    max-height: 185px;
-  }
-
-  .hero-portrait-img {
-    max-height: 168px;
-  }
-
-  .hero-status-pill {
-    font-size: 0.74rem;
-    text-align: center;
-    justify-content: center;
-    flex-wrap: wrap;
+@media (max-width: 390px) {
+  .hero-metrics-strip {
+    grid-template-columns: 1fr;
   }
 }
 

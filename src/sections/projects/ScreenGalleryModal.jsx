@@ -220,4 +220,4 @@ const ScreenGalleryModal = ({ project, initialIndex = 0, onClose }) => {
   );
 };
 
-export default ScreenGalleryModal;
+export default React.memo(ScreenGalleryModal);

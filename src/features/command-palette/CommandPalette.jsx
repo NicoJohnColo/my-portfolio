@@ -28,6 +28,8 @@ const CommandPalette = ({
   onOpenChat,
   sfxEnabled,
   onToggleSfx,
+  isDark,
+  onToggleTheme,
   onToast
 }) => {
   const [query, setQuery] = useState('');
@@ -76,6 +78,18 @@ const CommandPalette = ({
           onToast('Phone number copied!', 'success');
         }
       },
+      ...(onToggleTheme
+        ? [
+            {
+              id: 'act-toggle-theme',
+              group: 'ACTIONS',
+              label: `Switch to ${isDark ? 'Day Mode (Light Paper)' : 'Night Mode (Dark Ink)'}`,
+              hint: isDark ? 'DAY' : 'NIGHT',
+              keywords: 'theme dark night light mode appearance color',
+              run: () => onToggleTheme()
+            }
+          ]
+        : []),
       ...(onToggleSfx
         ? [
             {
@@ -118,7 +132,7 @@ const CommandPalette = ({
         run: () => onOpenProject(proj.id)
       }))
     ],
-    [onNavigate, onOpenChat, onOpenProject, onOpenResume, onToast, onToggleSfx, sfxEnabled]
+    [isDark, onNavigate, onOpenChat, onOpenProject, onOpenResume, onToast, onToggleSfx, onToggleTheme, sfxEnabled]
   );
 
   const filtered = useMemo(() => {

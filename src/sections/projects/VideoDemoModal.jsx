@@ -65,4 +65,4 @@ const VideoDemoModal = ({ project, onClose }) => {
   );
 };
 
-export default VideoDemoModal;
+export default React.memo(VideoDemoModal);

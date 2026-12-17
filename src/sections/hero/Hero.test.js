@@ -86,4 +86,30 @@ describe('Hero comic landing section', () => {
     );
     expect(screen.getByText(/PROJECT MANAGER • AGILE SCRUM DELIVERY/i)).toBeInTheDocument();
   });
+
+  test('morphs Hero illustrated SVG scene stage cleanly across Role Lenses', () => {
+    const { container, rerender } = render(
+      <Hero onViewWork={jest.fn()} onNavigate={jest.fn()} activeRole="all" onSelectRole={jest.fn()} />
+    );
+    expect(container.querySelector('.hero-right-zone')).toHaveAttribute('data-lens', 'all');
+    expect(container.querySelector('.hero-scene-stamp')).toHaveTextContent('ISSUE #01 • FULL DECK');
+
+    rerender(
+      <Hero onViewWork={jest.fn()} onNavigate={jest.fn()} activeRole="uiux" onSelectRole={jest.fn()} />
+    );
+    expect(container.querySelector('.hero-right-zone')).toHaveAttribute('data-lens', 'uiux');
+    expect(container.querySelector('.hero-scene-stamp')).toHaveTextContent('LENS • PIXEL CRAFT');
+
+    rerender(
+      <Hero onViewWork={jest.fn()} onNavigate={jest.fn()} activeRole="pm" onSelectRole={jest.fn()} />
+    );
+    expect(container.querySelector('.hero-right-zone')).toHaveAttribute('data-lens', 'pm');
+    expect(container.querySelector('.hero-scene-stamp')).toHaveTextContent('LENS • SHIP ON TIME');
+
+    rerender(
+      <Hero onViewWork={jest.fn()} onNavigate={jest.fn()} activeRole="fullstack" onSelectRole={jest.fn()} />
+    );
+    expect(container.querySelector('.hero-right-zone')).toHaveAttribute('data-lens', 'fullstack');
+    expect(container.querySelector('.hero-scene-stamp')).toHaveTextContent('LENS • DEPLOY 200 OK');
+  });
 });

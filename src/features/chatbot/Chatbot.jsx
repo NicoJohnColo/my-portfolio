@@ -123,7 +123,7 @@ const Chatbot = ({ isOpen, onToggle, onNavigate }) => {
   };
 
   return (
-    <div className="chatbot-widget">
+    <div className={`chatbot-widget ${isOpen ? 'is-open' : ''}`}>
       {/* Chat window */}
       <section
         id="chatbot-panel"
